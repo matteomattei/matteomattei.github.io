@@ -1,0 +1,21 @@
+{{- /* Small stroked glyphs for the share bar and post navigation: one path
+       each, drawn for this site on a 24px grid (not brand artwork files).
+       Decorative: the link or button carries a visible text label.
+       Context: icon name. */ -}}
+{{- $paths := dict
+  "linkedin" "M5 3.5h14A1.5 1.5 0 0 1 20.5 5v14a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5zM8 10.5V17M8 7.25v.01M11.75 17v-6.5M11.75 13.75a2.75 2.75 0 0 1 5.5 0V17"
+  "facebook" "M15.5 3.5h-1.75A4.25 4.25 0 0 0 9.5 7.75V20.5M6.5 11h8"
+  "x" "M4 4h4.25L20 20h-4.25zM19.5 4l-6.6 7.3M4.5 20l6.6-7.3"
+  "whatsapp" "M3.5 20.5l1.35-4.1a8.5 8.5 0 1 1 3.1 2.85zM9 8.5c0 3.6 2.9 6.5 6.5 6.5"
+  "telegram" "M21 3.5 2.5 10.75l6 2.25M21 3.5 17.75 20.5 8.5 13M21 3.5 8.5 13v6l3.25-3.75"
+  "reddit" "M12 9c4.4 0 8 2.35 8 5.25S16.4 19.5 12 19.5 4 17.15 4 14.25 7.6 9 12 9zM12 9l1.5-5 3.5 1M9.25 13.5v.01M14.75 13.5v.01M9.5 16.25c1.5.9 3.5.9 5 0M18.5 3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"
+  "email" "M3.5 5.5h17v13h-17zM3.5 5.5 12 12l8.5-6.5"
+  "link" "M10 14a4.25 4.25 0 0 0 6 0l3-3a4.25 4.25 0 0 0-6-6l-1 1M14 10a4.25 4.25 0 0 0-6 0l-3 3a4.25 4.25 0 0 0 6 6l1-1"
+  "check" "M5 12.5l4.5 4.5L19 7.5"
+  "share" "M12 3.5v11M7.75 7.75 12 3.5l4.25 4.25M5.5 11.5v9h13v-9"
+  "arrow-left" "M19 12H5M11 6l-6 6 6 6"
+  "arrow-right" "M5 12h14M13 6l6 6-6 6"
+-}}
+{{- with index $paths . -}}
+<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{{ . }}"/></svg>
+{{- end -}}

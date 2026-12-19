@@ -1,0 +1,16 @@
+{{- /* Visible trail Blog › Topic › Post. Same names and URLs as the
+       BreadcrumbList JSON-LD: both come from seo/breadcrumb-items.html.
+       Context: the page. */ -}}
+{{- $crumbs := partial "seo/breadcrumb-items.html" . -}}
+{{- $last := sub (len $crumbs) 1 }}
+<nav class="breadcrumbs" aria-label="{{ i18n "breadcrumbs_label" }}">
+  <ol>
+    {{- range $i, $c := $crumbs }}
+    {{- if eq $i $last }}
+    <li><span aria-current="page">{{ $c.name }}</span></li>
+    {{- else }}
+    <li><a href="{{ $c.item }}">{{ $c.name }}</a></li>
+    {{- end }}
+    {{- end }}
+  </ol>
+</nav>

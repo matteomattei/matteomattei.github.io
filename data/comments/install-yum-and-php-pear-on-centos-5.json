@@ -1,0 +1,51 @@
+[
+  {
+    "id": "1427121910",
+    "parent": null,
+    "name": "Paolo",
+    "date": "2011-05-26T17:00:50Z",
+    "html": "<p>Ciao,<br>ho seguito la tua guida ma alcuni pacchetti, essendosi aggiornati mi danno errore. Per la precisione yum richiede fastestmirror e fastestmirror richiede yum. nessuno dei due si installa... Come posso risolvere?</p>"
+  },
+  {
+    "id": "1427121912",
+    "parent": "1427121910",
+    "name": "Matteo Mattei",
+    "date": "2011-05-26T17:08:26Z",
+    "html": "<p>Che versione di Centos hai?</p>"
+  },
+  {
+    "id": "1427121911",
+    "parent": null,
+    "name": "Francesco",
+    "date": "2011-06-24T15:20:56Z",
+    "html": "<p>Ciao come a paolo ho seguito alla lettera il tuo procedimento ma python non si istalla richiede dipendenze...<br>non si istalla yum che richiede fastestmirror<br>ho aggiornato i link per wget ma ugualmente quanto scompatto con rpm mi da errore<br>mi puoi aiutare? grazie</p>"
+  },
+  {
+    "id": "1427122003",
+    "parent": "1427121911",
+    "name": "Francesco",
+    "date": "2011-06-24T15:26:16Z",
+    "html": "<p>Ciao per chiarezza il sistema è VPS ARUBA e la distro è centos 5<br>Grazie</p>"
+  },
+  {
+    "id": "1427122190",
+    "parent": "1427122003",
+    "name": "Francesco",
+    "date": "2011-06-24T15:27:25Z",
+    "html": "<p>il kernel è 2.6.9-023stab052.4-smp</p>"
+  },
+  {
+    "id": "1427122572",
+    "parent": "1427122190",
+    "name": "Francesco",
+    "date": "2011-06-24T15:37:48Z",
+    "html": "<p>warning: popt-1.10.2.3-22.el5.i386.rpm: Header V3 DSA signature: NOKEY, key ID e8562897<br>error: Failed dependencies:<br>libpython2.4.so.1.0 is needed by python-2.4.3-43.el5.i386<br>python-libs-i386 = 2.4.3-43.el5 is needed by python-2.4.3-43.el5.i386<br>m2crypto &gt;= 0.16-5 is needed by python-urlgrabber-3.1.0-6.el5.noarch<br>popt = 1.10.2 is needed by (installed) rpm-4.4.2-47.el5.i386<br>libpython2.4.so.1.0 is needed by (installed) libsemanage-1.9.1-3.el5.i386<br>libpython2.4.so.1.0 is needed by (installed) mod_python-3.2.8-3.1.i386<br>/usr/lib/python2.4 is needed by (installed) libxml2-python-2.6.26-2.1.2.8.el5_5.1.i386<br>questi sono gli errori quando provo a istallare python con il comando<br>rpm -Uvh py*rpm<br>resto in attesa</p>"
+  },
+  {
+    "id": "1427121914",
+    "parent": null,
+    "name": "Matteo Mattei",
+    "date": "2011-06-24T18:15:22Z",
+    "html": "<p>Prova a scaricare e installare anche questo pacchetto:</p><p><a href=\"http://mirror.centos.org/centos-5/5/os/i386/CentOS/python-libs-2.4.3-43.el5.i386.rpm\" rel=\"nofollow ugc\">http://mirror.centos.org/ce...</a></p>"
+  }
+]

@@ -1,0 +1,75 @@
+{{- /* schema.org structured data: one @graph, built with dict/slice/jsonify so
+       titles with &, quotes or < stay valid and escaped.
+       Context: (dict "page" "description" "image"). */ -}}
+{{- $p := .page -}}
+{{- $lang := $p.Language.Lang -}}
+{{- $author := site.Params.author -}}
+{{- $personID := printf "%s#person" $author.url -}}
+{{- $personRef := dict "@id" $personID -}}
+{{- $home := site.Home.Permalink -}}
+{{- $websiteID := printf "%s#website" $home -}}
+{{- $rfc3339 := "2006-01-02T15:04:05Z07:00" -}}
+
+{{- $graph := slice
+  (dict
+    "@type" "Person"
+    "@id" $personID
+    "name" $author.name
+    "url" $author.url
+    "image" ($author.image | absURL)
+    "jobTitle" $author.jobTitle
+    "sameAs" $author.sameAs)
+  (dict
+    "@type" "WebSite"
+    "@id" $websiteID
+    "name" site.Title
+    "url" $home
+    "inLanguage" $lang
+    "publisher" $personRef)
+-}}
+
+{{- if and (eq $p.Kind "page") (eq $p.Section "posts") -}}
+  {{- $topic := partial "page-topic.html" $p -}}
+  {{- $post := dict
+    "@type" "BlogPosting"
+    "@id" (printf "%s#article" $p.Permalink)
+    "headline" $p.Title
+    "datePublished" ($p.Date.Format $rfc3339)
+    "dateModified" ($p.Lastmod.Format $rfc3339)
+    "inLanguage" $lang
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" $p.Permalink)
+    "url" $p.Permalink
+    "keywords" ($p.Params.tags | default slice)
+    "author" $personRef
+    "publisher" $personRef
+    "isPartOf" (dict "@id" $websiteID)
+  -}}
+  {{- with .description }}{{ $post = merge $post (dict "description" .) }}{{ end -}}
+  {{- with .image }}{{ $post = merge $post (dict "image" .Permalink) }}{{ end -}}
+  {{- with $topic }}{{ $post = merge $post (dict "articleSection" (i18n (printf "topic_%s" .))) }}{{ end -}}
+  {{- /* Only where the archived thread is rendered (the English page). */ -}}
+  {{- $comments := partial "comments-data.html" $p -}}
+  {{- if and (eq $comments.en $p) (gt (len $comments.comments) 0) -}}
+    {{- $post = merge $post (dict "commentCount" (len $comments.comments)) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $post -}}
+
+  {{- $crumbs := partial "seo/breadcrumb-items.html" $p -}}
+  {{- $items := slice -}}
+  {{- range $i, $c := $crumbs -}}
+    {{- $items = $items | append (merge (dict "@type" "ListItem" "position" (add $i 1)) $c) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" $p.Permalink) "itemListElement" $items) -}}
+{{- end -}}
+
+{{- if and (eq $p.Kind "page") $p.File (eq $p.File.ContentBaseName "about") -}}
+  {{- $graph = $graph | append (dict
+    "@type" "ProfilePage"
+    "@id" $p.Permalink
+    "url" $p.Permalink
+    "name" $p.Title
+    "inLanguage" $lang
+    "isPartOf" (dict "@id" $websiteID)
+    "mainEntity" $personRef) -}}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

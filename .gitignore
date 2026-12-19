@@ -2,3 +2,9 @@
 /.jekyll-cache/
 /vendor/
 /.bundle/
+.private/
+tools/migrate/.venv/
+/resources/
+.hugo_build.lock
+__pycache__/
+.pytest_cache/

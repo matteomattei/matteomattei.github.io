@@ -1,0 +1,9 @@
+[
+  {
+    "id": "4363758140",
+    "parent": null,
+    "name": "Sylvain",
+    "date": "2019-03-04T17:34:48Z",
+    "html": "<p>Hi, thank you very much for sharing your knowledge. I use your scripts on my server and they allow me to keep my websites well organized. I have a question: how do you scedule SSL renewals? I used your <a href=\"http://ADD_SSL.sh\" rel=\"nofollow ugc\">ADD_SSL.sh</a> script, but when I perform a certbot --apache to renew certificates, certbot tells me that port 80 is not exposed...</p>"
+  }
+]

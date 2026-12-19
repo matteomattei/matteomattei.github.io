@@ -1,0 +1,9 @@
+{
+  "files": {
+    "direct_print.php": {
+      "content": "<?php\nfunction print_labels($files)\n{\n        $cmd = '/usr/bin/lpr -PDYMO_LabelWriter_450_Turbo -o PageSize=w102h252.1 -o PageRegion=w102h252.1 -o landscape -o page-left=10 -o page-top=10 -o page-right=0 -o page-bottom=0 -o Resolution=300dpi -o cupsDarkness=Normal -o scaling=100 '.$files;\n        $output = system($cmd, $ret);\n\n        if($ret!=0 || $output!='')\n        {\n                return 'ERR ['.$ret.']: '.$output;\n        }\n\n        $cmd = '/usr/bin/lpq -PDYMO_LabelWriter_450_Turbo | head -n1 | grep -q \"is ready$\"';\n        $idx=0;\n        while(TRUE)\n        {\n                $output = system($cmd, $ret);\n                if($idx > 120 && $ret!=0)\n                        return $output;\n                if($ret==0)\n                        return TRUE;\n                sleep(1);\n                $idx++;\n        }\n        return TRUE;\n}\n?>",
+      "filename": "direct_print.php"
+    }
+  },
+  "id": "cf4c0b2136f523160efa"
+}

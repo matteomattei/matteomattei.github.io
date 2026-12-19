@@ -1,0 +1,177 @@
+[
+  {
+    "id": "1427122189",
+    "parent": null,
+    "name": "Gerard",
+    "date": "2012-07-21T00:14:07Z",
+    "html": "<p>Are you sure it is a text file ? Cannot read it with notepad.</p>"
+  },
+  {
+    "id": "1427122233",
+    "parent": "1427122189",
+    "name": "Matteo Mattei",
+    "date": "2012-07-21T18:52:28Z",
+    "html": "<p>Hi Gerard,<br>yes it is a text file... make sure to open the *.vmx file and not the *.vmdk one.</p>"
+  },
+  {
+    "id": "1427122191",
+    "parent": null,
+    "name": "M. Pina",
+    "date": "2012-10-17T01:17:36Z",
+    "html": "<p>Hi Matteo,<br>Many thanks for share this information. It works for me! I am using MAC Leopard as guest and your modification in the .vmx file made miracles!</p>"
+  },
+  {
+    "id": "1427122234",
+    "parent": "1427122191",
+    "name": "Stephen",
+    "date": "2013-03-13T21:40:30Z",
+    "html": "<p>Just came across this post whilst searching and I want to say thank you! This has really made by VM's much faster. It is a great tip, so thank you very much. :)</p>"
+  },
+  {
+    "id": "1427122197",
+    "parent": null,
+    "name": "fabio",
+    "date": "2013-08-09T12:43:27Z",
+    "html": "<p>grazie per la dritta!<br>F</p>"
+  },
+  {
+    "id": "1427122200",
+    "parent": null,
+    "name": "Fish72",
+    "date": "2013-08-25T02:04:13Z",
+    "html": "<p>Thank you for the VM speed tip Matteo.<br>Allow me to add a tip i saw on some site with similar solution : <br>When you finish editing the .vmx file in windows 7, Choose to save the file in UTF-8 format, because windows 7 tries to automatically save it as ASCII file</p>"
+  },
+  {
+    "id": "1427122199",
+    "parent": null,
+    "name": "MCE",
+    "date": "2013-09-28T07:27:24Z",
+    "html": "<p>I get an error when trying to use this on VMWare Player 6, it says corrupted file (I' tried even saving it as a UTF-8 and also ensured it isn't repeated)</p>"
+  },
+  {
+    "id": "1427122205",
+    "parent": "1427122199",
+    "name": "Matteo Mattei",
+    "date": "2013-09-28T16:20:46Z",
+    "html": "<p>Can you try to add one line at the time and test which one corrupts the file?<br>I don't use VMPlayer 6 but, if the configuration format file is the same, they probably changed the configuration keywords.<br>Let me know.</p>"
+  },
+  {
+    "id": "1427122238",
+    "parent": "1427122205",
+    "name": "Alessandro",
+    "date": "2013-12-06T17:08:58Z",
+    "html": "<p>Ciao matteo, scusa ma dove trovo il file vmx?sotto quale cartella?Grazie ciao.</p>"
+  },
+  {
+    "id": "1427122502",
+    "parent": "1427122238",
+    "name": "Matteo Mattei",
+    "date": "2013-12-06T17:22:01Z",
+    "html": "<p>Lo trovi nella stessa cartella in cui sta l'immagine disco della macchina virtuale (*.vmdk)</p>"
+  },
+  {
+    "id": "1427122208",
+    "parent": null,
+    "name": "Vittorio",
+    "date": "2013-12-28T13:35:38Z",
+    "html": "<p>GRAZIE MILLE! mi hai risolto un gran problema</p>"
+  },
+  {
+    "id": "1427122231",
+    "parent": null,
+    "name": "Zefoln",
+    "date": "2014-05-17T19:20:01Z",
+    "html": "<p>MANY THANKS!! I'm surpised that 2 years later this still works for VMPlayer. I had bouts of high disk usage with Vmplayer 6 (latest) and Windows 8.1. Matteo...you have helped restore my development environment. I am grateful for this.</p>"
+  },
+  {
+    "id": "1611156611",
+    "parent": null,
+    "name": "M Fazel Anwari",
+    "date": "2014-09-29T16:59:42Z",
+    "html": "<p>the mentioned linez of codes already exist in my vmx file but still the vmware iz slow</p>"
+  },
+  {
+    "id": "1611203210",
+    "parent": "1611156611",
+    "name": "Matteo Mattei",
+    "date": "2014-09-29T17:07:30Z",
+    "html": "<p>The above lines don't do miracles but they actually speed your VM up.<br>Anyway, did you already increased the RAM and CPU at half of your guest system?<br>The slowness of your VM may depends also on the VM guest OS and configuration and expecially on your HD speed.</p>"
+  },
+  {
+    "id": "2318918002",
+    "parent": null,
+    "name": "NickTorton",
+    "date": "2015-10-21T12:43:52Z",
+    "html": "<p>Thank you for your tips, Matteo. As MCE, I also get 'corrupted file' error, when trying to use your tip on VMWare Player 6 (even saving vmx file it as a UTF-8). I added one line at the time and test which one corrupts the file is:</p><p>MemAllowAutoScaleDown = \"FALSE\"</p><p>The error occurred because the line was already present.<br>Very very thank you.</p>"
+  },
+  {
+    "id": "2319218535",
+    "parent": "2318918002",
+    "name": "Matteo Mattei",
+    "date": "2015-10-21T15:54:23Z",
+    "html": "<p>Welcome!</p>"
+  },
+  {
+    "id": "2502902894",
+    "parent": null,
+    "name": "John Barron",
+    "date": "2016-02-08T18:36:42Z",
+    "html": "<p>Does this speed up Mac OS X ? I'm using it on VMWare 12</p>"
+  },
+  {
+    "id": "2504094618",
+    "parent": "2502902894",
+    "name": "Matteo Mattei",
+    "date": "2016-02-09T11:40:40Z",
+    "html": "<p>I have only tested this method on Windows... not sure if it works on Mac OS X too.<br>Try and let me know! ;-)</p>"
+  },
+  {
+    "id": "2624636264",
+    "parent": null,
+    "name": "Naushad Shaikh",
+    "date": "2016-04-15T05:26:12Z",
+    "html": "<p>Dear Matteo<br>I am new to VM Player and using a VMPlayer 6.0.2 build-1744117<br>And the file which could see is WLSERVER01.vmxf</p><p>Will this help me in improving the performance<br>coz you have asked to edit *.vmx file and the file I have is *.vmxf file<br>I dont know if there is any difference in it - so just thought of confirming before applying.</p>"
+  },
+  {
+    "id": "2624733679",
+    "parent": "2624636264",
+    "name": "Matteo Mattei",
+    "date": "2016-04-15T07:46:34Z",
+    "html": "<p>It should be fine adding/changing the above lines to that file.</p>"
+  },
+  {
+    "id": "2878999291",
+    "parent": null,
+    "name": "Forest Surfer",
+    "date": "2016-09-06T15:08:44Z",
+    "html": "<p>Ciao Matteo, quelle stringhe non hanno un relazione con questa impostazione della vmware Workstation? E questa impostazione funziona anche aprendo la VM con vmware Player? Delle 3 opzioni nell'immagine, qual è la migliore per velocizzare la vm?</p><p><a href=\"https://s11.postimg.org/i9wuw0gfn/Cattura.png\" rel=\"nofollow ugc\">https://s11.postimg.org/i9w...</a></p>"
+  },
+  {
+    "id": "2879030143",
+    "parent": "2878999291",
+    "name": "Matteo Mattei",
+    "date": "2016-09-06T15:28:48Z",
+    "html": "<p>Sicuramente la prima...</p>"
+  },
+  {
+    "id": "3530772728",
+    "parent": null,
+    "name": "Aaron Franke",
+    "date": "2017-09-22T23:30:01Z",
+    "html": "<p>This doesn't seem to completely fix my VM performance but it definitely helps! Thanks!</p>"
+  },
+  {
+    "id": "3531194808",
+    "parent": "3530772728",
+    "name": "Matteo Mattei",
+    "date": "2017-09-23T06:00:47Z",
+    "html": "<p>You are welcome!</p>"
+  },
+  {
+    "id": "4247061217",
+    "parent": null,
+    "name": "Paul Haskell",
+    "date": "2018-12-18T19:54:15Z",
+    "html": "<p>This worked wonders for me!  Sped up my Windows 10 VM from almost unusable to VERY usable!  I'm so happy!  Thank YOU!</p>"
+  }
+]

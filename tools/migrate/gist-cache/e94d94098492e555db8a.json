@@ -1,0 +1,9 @@
+{
+  "files": {
+    "pyside_template_with_external_ui.py": {
+      "content": "#!/usr/bin/python\n\n# -*- coding: utf-8 -*-\n\nfrom PySide.QtGui import *\nfrom PySide.QtCore import *\nfrom myapplication_ui import *\n\nclass MyApplication(QtGui.QMainWindow, Ui_MainWindow):\n        def __init__(self, parent=None):\n                super(MyApplication, self).__init__(parent)\n                self.setupUi(self)\n\nif __name__ == \"__main__\":\n        app = QtGui.QApplication(sys.argv)\n        window = MyApplication()\n        window.show()\n        sys.exit(app.exec_())",
+      "filename": "pyside_template_with_external_ui.py"
+    }
+  },
+  "id": "e94d94098492e555db8a"
+}

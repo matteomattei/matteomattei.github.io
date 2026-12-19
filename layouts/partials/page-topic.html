@@ -1,0 +1,13 @@
+{{- /* Returns the page's topic (linux|programming|ai) or "" for generic pages.
+       Posts use front matter `topic`; /topics/<t>/ term pages use the term. */ -}}
+{{- $topic := "" -}}
+{{- $allowed := slice "linux" "programming" "ai" -}}
+{{- with .Params.topic -}}
+  {{- $topic = lower . -}}
+{{- else -}}
+  {{- if and (eq .Kind "term") (eq .Data.Plural "topics") -}}
+    {{- $topic = lower .Data.Term -}}
+  {{- end -}}
+{{- end -}}
+{{- if not (in $allowed $topic) -}}{{- $topic = "" -}}{{- end -}}
+{{- return $topic -}}

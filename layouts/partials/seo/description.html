@@ -1,0 +1,26 @@
+{{- /* Meta description (plain text, may be ""). Context: the page.
+       Order: front matter description; term pages: the i18n template with name
+       and count; other pages: the summary, plain and trimmed; last, the site bio
+       on home and About only. */ -}}
+{{- $maxLen := 155 -}}
+{{- $desc := .Description -}}
+{{- if and (not $desc) (eq .Kind "term") -}}
+  {{- $count := len .Pages -}}
+  {{- $topic := partial "page-topic.html" . -}}
+  {{- if $topic -}}
+    {{- $desc = i18n "topic_description" (dict "Name" (i18n (printf "topic_%s" $topic)) "Count" $count) -}}
+  {{- else -}}
+    {{- $desc = i18n "tag_description" (dict "Name" .Data.Term "Count" $count) -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (not $desc) (eq .Kind "page") -}}
+  {{- $summary := .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- if gt (strings.RuneCount $summary) $maxLen -}}
+    {{- $summary = truncate (sub $maxLen 1) "…" $summary -}}
+  {{- end -}}
+  {{- $desc = $summary -}}
+{{- end -}}
+{{- if and (not $desc) (or .IsHome (and .File (eq .File.ContentBaseName "about"))) -}}
+  {{- $desc = i18n "site_bio" -}}
+{{- end -}}
+{{- return (string $desc) -}}

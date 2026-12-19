@@ -1,0 +1,16 @@
+[
+  {
+    "id": "3297228141",
+    "parent": null,
+    "name": "rhoitman",
+    "date": "2017-05-09T23:15:58Z",
+    "html": "<p>sorry to say but script is unnecessarily complex, too me whole night to figure it out correctly. <a href=\"https://gist.github.com/rhoit/9573c40feaeb3cf44b4a8544dc0ae2a1\" rel=\"nofollow ugc\">https://gist.github.com/rho...</a></p>"
+  },
+  {
+    "id": "3298746804",
+    "parent": "3297228141",
+    "name": "Matteo Mattei",
+    "date": "2017-05-10T19:22:07Z",
+    "html": "<p>The complexity is relative... anyway thanks for your multipart_encoder snippet. It might help other users...</p>"
+  }
+]

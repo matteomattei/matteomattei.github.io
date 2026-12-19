@@ -1,0 +1,30 @@
+[
+  {
+    "id": "2940951571",
+    "parent": null,
+    "name": "Jacob Share",
+    "date": "2016-10-09T09:40:06Z",
+    "html": "<p>thanks for the guide, Matteo. If you remove '-d', the parsing is MUCH faster, but if you're running a cron for this anyway, you probably won't mind unless you have many logs to go through.</p>"
+  },
+  {
+    "id": "2943037648",
+    "parent": "2940951571",
+    "name": "Matteo Mattei",
+    "date": "2016-10-10T15:14:11Z",
+    "html": "<p>Yes you are right, but the IP resolver is a nice feature ;-)</p>"
+  },
+  {
+    "id": "2943234792",
+    "parent": "2943037648",
+    "name": "Jacob Share",
+    "date": "2016-10-10T17:03:38Z",
+    "html": "<p>Completely agree, and I'm using it too. But when generating a report with 2 months of logs, it's the difference between 30s and 10min</p>"
+  },
+  {
+    "id": "2943246928",
+    "parent": "2943234792",
+    "name": "Matteo Mattei",
+    "date": "2016-10-10T17:10:29Z",
+    "html": "<p>Yes, I understand ehehe :-)</p>"
+  }
+]

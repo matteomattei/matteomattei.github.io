@@ -1,0 +1,12 @@
+{{- /* Visible H1 of a list page (home excluded). Context: the page.
+       seo/title.html uses the same string, so <title> matches the H1. */ -}}
+{{- $topic := partial "page-topic.html" . -}}
+{{- $heading := .Title -}}
+{{- if eq .Kind "taxonomy" -}}
+  {{- $heading = i18n (cond (eq .Data.Plural "topics") "topics_title" "tags_title") -}}
+{{- else if $topic -}}
+  {{- $heading = i18n (printf "topic_heading_%s" $topic) -}}
+{{- else if and (eq .Kind "term") (eq .Data.Plural "tags") -}}
+  {{- $heading = i18n "tag_heading" .Data.Term -}}
+{{- end -}}
+{{- return $heading -}}

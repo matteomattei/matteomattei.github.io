@@ -1,0 +1,11 @@
+{{- /* "Need help with this?" box at the end of a post. Context: the page.
+       Its title travels to the contact form as ?from=, URL-encoded here and
+       escaped again by the template in the attribute. */ -}}
+{{- $href := printf "%s?from=%s" (relLangURL "contacts/") (urlquery .Title) -}}
+<aside class="post-help" aria-labelledby="post-help-title">
+  <div class="post-help__text">
+    <h2 id="post-help-title">{{ i18n "help_title" }}</h2>
+    <p>{{ i18n "help_body" }}</p>
+  </div>
+  <a class="button" href="{{ $href | safeURL }}" rel="nofollow">{{ i18n "help_button" }}</a>
+</aside>

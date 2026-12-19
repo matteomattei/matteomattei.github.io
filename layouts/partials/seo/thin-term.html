@@ -1,0 +1,4 @@
+{{- /* True for a term page with fewer than params.seoMinTermPosts pages in its
+       language: noindex,follow here, and no sitemap entry. Context: the page. */ -}}
+{{- $min := site.Params.seoMinTermPosts | default 3 -}}
+{{- return (and (eq .Kind "term") (lt (len .Pages) $min)) -}}

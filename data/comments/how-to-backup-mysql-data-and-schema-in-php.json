@@ -1,0 +1,30 @@
+[
+  {
+    "id": "4220481191",
+    "parent": null,
+    "name": "eddy",
+    "date": "2018-12-01T13:38:45Z",
+    "html": "<p>No reconoce el directorio y cómo seria si quiero especificarlo con una ventana de directorio?</p>"
+  },
+  {
+    "id": "5351607206",
+    "parent": null,
+    "name": "ic",
+    "date": "2021-04-20T02:56:55Z",
+    "html": "<p>i tried it and somehow the blob file went damaged. do you know why btw?</p>"
+  },
+  {
+    "id": "5351607731",
+    "parent": null,
+    "name": "ic",
+    "date": "2021-04-20T02:57:37Z",
+    "html": "<p>can't export blob(it get corrupted when i restore the backup)... do you know why?</p>"
+  },
+  {
+    "id": "5351739448",
+    "parent": "5351607206",
+    "name": "Matteo Mattei",
+    "date": "2021-04-20T07:06:37Z",
+    "html": "<p>Try to disable the compression with \"$compression = FALSE;\"</p>"
+  }
+]

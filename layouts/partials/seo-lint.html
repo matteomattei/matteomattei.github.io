@@ -1,0 +1,73 @@
+{{- /* Publishing guardrails for posts. Context: the post page. Called once from
+       posts/single.html. errorf fails the build; warnf only prints. */ -}}
+{{- $id := .File.Path -}}
+{{- $topics := slice "linux" "programming" "ai" -}}
+
+{{- /* Every post exists in both languages. */ -}}
+{{- if not .Translations -}}
+  {{- errorf "seo-lint %s: missing translation (every post needs index.en.md and index.it.md)" $id -}}
+{{- end -}}
+
+{{- /* Rendered <title>, built by the same partial the head uses. */ -}}
+{{- $title := partial "seo/title.html" (dict "page" . "pageNum" 0) -}}
+{{- $titleLen := strings.RuneCount $title -}}
+{{- if gt $titleLen 60 -}}
+  {{- errorf "seo-lint %s: rendered title is %d characters (max 60), set a shorter seoTitle: %q" $id $titleLen $title -}}
+{{- end -}}
+
+{{- /* Front matter description (not the summary fallback): 70-160 characters. */ -}}
+{{- $descLen := strings.RuneCount (.Description | default "") -}}
+{{- if or (lt $descLen 70) (gt $descLen 160) -}}
+  {{- errorf "seo-lint %s: description is %d characters (required 70-160)" $id $descLen -}}
+{{- end -}}
+
+{{- /* Topic. */ -}}
+{{- $topic := .Params.topic -}}
+{{- if not (in $topics $topic) -}}
+  {{- errorf "seo-lint %s: topic %q must be one of linux, programming, ai" $id $topic -}}
+{{- else if not (in (.Params.topics | default slice) $topic) -}}
+  {{- errorf "seo-lint %s: topics must contain the topic %q" $id $topic -}}
+{{- end -}}
+
+{{- /* Tags: 1-6, all listed in data/tags.yaml. Posts before the lint existed
+       (2026-12-19) are grandfathered on the upper limit only: eight old
+       server-setup posts carry 8-11 tags. */ -}}
+{{- $isNew := ge (.Date.Format "2006-01-02") "2026-12-19" -}}
+{{- $tags := .Params.tags | default slice -}}
+{{- if or (lt (len $tags) 1) (and $isNew (gt (len $tags) 6)) -}}
+  {{- errorf "seo-lint %s: %d tags (required 1-6)" $id (len $tags) -}}
+{{- end -}}
+{{- range $tags -}}
+  {{- if not (in site.Data.tags .) -}}
+    {{- errorf "seo-lint %s: tag %q is not in data/tags.yaml (add it there on purpose, or reuse an existing tag)" $id . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Body: the template already renders the only <h1>; images need alt text. */ -}}
+{{- $body := .Content | string -}}
+{{- if findRE `<h1[\s>]` $body -}}
+  {{- errorf "seo-lint %s: <h1> in the body (use ## headings, the title is the h1)" $id -}}
+{{- end -}}
+{{- range findRE `<img\b[^>]*>` $body -}}
+  {{- if not (findRE `\balt="[^"]+"` .) -}}
+    {{- errorf "seo-lint %s: <img> without alt text: %s" $id . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* New posts (2026-12-19 or later) should link at least 2 other posts. */ -}}
+{{- if $isNew -}}
+  {{- $self := .RelPermalink -}}
+  {{- $posts := where site.RegularPages "Section" "posts" -}}
+  {{- $count := 0 -}}
+  {{- range findRE `href="(?:https://www\.matteomattei\.com)?(/[^"#?]*)"` $body -}}
+    {{- $path := replaceRE `^href="(?:https://www\.matteomattei\.com)?|"$` "" . -}}
+    {{- if and (ne $path $self) (not (hasPrefix $path "/public/")) -}}
+      {{- if where $posts "RelPermalink" $path -}}
+        {{- $count = add $count 1 -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if lt $count 2 -}}
+    {{- warnf "seo-lint %s: only %d link(s) to other posts in the body (aim for at least 2)" $id $count -}}
+  {{- end -}}
+{{- end -}}

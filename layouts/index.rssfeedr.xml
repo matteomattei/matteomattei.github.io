@@ -1,0 +1,1 @@
+{{- partial "rss-feed.xml" (dict "page" . "format" "rssfeedr") -}}

@@ -1,0 +1,57 @@
+/* Share bar (partials/share.html): pill links in the chip shape, topic
+   colour on hover, 44px touch targets, wrapping on narrow screens. */
+.share { margin-bottom: var(--space-4); }
+.share h2 { font-size: var(--text-lg); font-weight: 700; }
+
+.share__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem 0 0.875rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.share__item[hidden] { display: none; }
+.share__item .glyph { color: var(--masthead-bg); }
+.share__item:hover {
+  color: var(--ink);
+  border-color: var(--topic-chip);
+  background: var(--topic-tint);
+  box-shadow: 0 3px 8px -4px rgba(20, 35, 43, 0.35);
+}
+.share__item:active { box-shadow: none; }
+
+/* Copy link: the check replaces the link glyph for the 2s "Copied" state. */
+.share__item .glyph + .glyph { display: none; }
+.share__item.is-done .glyph:first-child { display: none; }
+.share__item.is-done .glyph + .glyph { display: block; }
+.share__item.is-done { border-color: var(--topic-chip); background: var(--topic-tint); }
+
+/* Phones: two even columns instead of a ragged wrap. */
+@media (max-width: 29.98rem) {
+  .share__list { display: grid; grid-template-columns: 1fr 1fr; }
+  .share__item { width: 100%; }
+}
+
+/* The global focus ring squares corners to 4px: keep the pill shape. */
+.share__item:focus-visible,
+.post-tags a:focus-visible { border-radius: 999px; }

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "3836324442",
+    "parent": null,
+    "name": "Forien",
+    "date": "2018-04-03T00:03:55Z",
+    "html": "<p>Overall good and neat guide. However, I have issues with Shorewall. After doing as you did, I cannot connect to my server through SSH. When I change it a little, I can have SSH connection, but not SFTP.</p>"
+  },
+  {
+    "id": "3837323152",
+    "parent": "3836324442",
+    "name": "Matteo Mattei",
+    "date": "2018-04-03T17:36:08Z",
+    "html": "<p>Hi Forien, if you network interface is named other than \"eth0\" you need to adjust shorewall configuration.</p>"
+  },
+  {
+    "id": "3844398379",
+    "parent": null,
+    "name": "Ty Ackerman",
+    "date": "2018-04-08T05:13:54Z",
+    "html": "<p>Very descriptive and helpful tutorial, but starting the shorewall service seems to make my putty window go unresponsive and eventually causes me to have to restart my vps because the default apache webpage will not even load.</p>"
+  },
+  {
+    "id": "4018046373",
+    "parent": null,
+    "name": "Fabian Lenartz",
+    "date": "2018-08-02T09:42:10Z",
+    "html": "<p>Thanks for this whole procedure and these many scripts of yours.<br>Same issue of being ejected after restarting Shorewall but it only needed a reboot to be resolved. <br>At the very end of your procedure, I think \"/root/<a href=\"http://ADD_DOMAIN.sh\" rel=\"nofollow ugc\">ADD_DOMAIN.sh</a>\" should be \"/root/dehydrated/<a href=\"http://ADD_DOMAIN.sh\" rel=\"nofollow ugc\">ADD_DOMAIN.sh</a>\".<br>From this state, what would you recommend to manage e-mails via a web interface?</p>"
+  },
+  {
+    "id": "4018690556",
+    "parent": "4018046373",
+    "name": "Matteo Mattei",
+    "date": "2018-08-02T17:12:31Z",
+    "html": "<p>The path of <a href=\"http://ADD_DOMAIN.sh\" rel=\"nofollow ugc\">ADD_DOMAIN.sh</a> is correct to be under /root.<br>All stuff of dehydrated are located under /root/dehydrated but the managing scripts are one folder above.</p><p>For what regards managing emails through web interface I would suggest roundcube.</p>"
+  },
+  {
+    "id": "4020023356",
+    "parent": "4018690556",
+    "name": "Fabian Lenartz",
+    "date": "2018-08-03T12:28:07Z",
+    "html": "<p>Right, it was just the location from which I \"wgetted\" your script. Thanks again.</p>"
+  },
+  {
+    "id": "4477394148",
+    "parent": null,
+    "name": "nasa_et",
+    "date": "2019-05-26T13:07:06Z",
+    "html": "<p>Hi Matteo,<br>How to customize your sh scripts if all the domain was installed with VESTACP?</p><p>the web domains are in /home/admin/web/<a href=\"http://domain1.com\" rel=\"nofollow ugc\">domain1.com</a></p><p>home/admin/web/<a href=\"http://domain2.net\" rel=\"nofollow ugc\">domain2.net</a> etc.</p><p>Is it enough to replace /var/www/vhosts<br>with /home/admin/web/ ?</p><p>/I am getting Forbidden error message on the Apache 2.4 with Varnish enabled. DEBIAN 9+NGINX+APACHE2.4+VARNISH 5/</p>"
+  },
+  {
+    "id": "4563562362",
+    "parent": "3844398379",
+    "name": "Matteo Mattei",
+    "date": "2019-08-02T19:30:08Z",
+    "html": "<p>Make sure the network interface name is correctly set in /etc/shorewall/interfaces<br>The default name is eth0 but it might be different in your system</p>"
+  }
+]

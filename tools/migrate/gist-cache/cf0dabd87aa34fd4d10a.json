@@ -1,0 +1,9 @@
+{
+  "files": {
+    "backup_ftp_plesk_server1.sh": {
+      "content": "#!/bin/bash\nset -e\n\nFTP_USER=\"ftp_user\"\nFTP_PASS=\"ftp_password\"\nFTP_HOST=\"ftp_host\"\n\n# REMOVE BACKUPS OLDER THAN 7 DAYS\nFILES=$(lftp -e 'cd pleskbackup; cls --sort=\"date\"; exit;' -u ${FTP_USER},${FTP_PASS} ${FTP_HOST})\nif [ $(echo \"${FILES}\" | wc -l) -gt 7 ];\nthen\n        FILE_TO_REMOVE=$(echo \"${FILES}\" | head -n1)\n        lftp -e \"cd pleskbackup; rm -f ${FILE_TO_REMOVE}; exit;\" -u ${FTP_USER},${FTP_PASS} ${FTP_HOST}\nfi\n/usr/local/psa/bin/pleskbackup server --skip-logs --output-file=ftp://${FTP_USER}:${FTP_PASS}@${FTP_HOST}/pleskbackup/`date +%F`_full_psa_backup.raw\n",
+      "filename": "backup_ftp_plesk_server1.sh"
+    }
+  },
+  "id": "cf0dabd87aa34fd4d10a"
+}

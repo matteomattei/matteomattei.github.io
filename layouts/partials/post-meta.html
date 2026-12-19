@@ -1,0 +1,11 @@
+{{- /* Context: a post. Chip, date and reading time. On the post's own page
+       the chip links to its topic page. */ -}}
+{{- $own := eq page.RelPermalink .RelPermalink -}}
+<div class="meta">
+  {{ with .Params.topic }}{{ partial "topic-chip.html" (dict "topic" . "link" $own) }}{{ end }}
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+  {{- if .Lastmod.After .Date }}
+  <span class="meta__updated">{{ i18n "updated_on" (.Lastmod | time.Format ":date_long") }}</span>
+  {{- end }}
+  <span class="meta__minutes">{{ i18n "read_minutes" .ReadingTime }}</span>
+</div>

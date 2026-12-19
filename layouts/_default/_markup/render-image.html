@@ -1,0 +1,17 @@
+{{- /* Markdown images. Local post images (/public/posts_images/, mounted as
+       assets/posts_images in hugo.toml) get their intrinsic width and height,
+       so the page does not jump while they load. The src stays the static
+       URL. An empty alt is reported at build time. */ -}}
+{{- $src := .Destination -}}
+{{- $prefix := "/public/posts_images/" -}}
+{{- $img := false -}}
+{{- if strings.HasPrefix $src $prefix -}}
+  {{- $img = resources.Get (printf "posts_images/%s" (strings.TrimPrefix $prefix $src)) -}}
+  {{- if not $img }}{{ warnf "render-image: %q not found (page %s)" $src .Page.Path }}{{ end -}}
+{{- end -}}
+{{- if not .PlainText -}}
+  {{- warnf "render-image: empty alt for %q (page %s)" $src .Page.Path -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- with $img }}{{ if and (in (slice "image") .MediaType.MainType) (ne .MediaType.SubType "svg") }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }} loading="lazy" decoding="async">

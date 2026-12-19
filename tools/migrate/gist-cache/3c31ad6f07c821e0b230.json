@@ -1,0 +1,9 @@
+{
+  "files": {
+    "wp-content-uploads-protections-htaccess": {
+      "content": "<FilesMatch \"\\.(php|php5|php4|php3|pl|py|sh|cgi)$\">\n  order deny,allow\n  deny from all\n</FilesMatch>",
+      "filename": "wp-content-uploads-protections-htaccess"
+    }
+  },
+  "id": "3c31ad6f07c821e0b230"
+}

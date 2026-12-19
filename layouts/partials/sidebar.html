@@ -1,0 +1,12 @@
+<aside class="sidebar">
+  <section class="side-box side-box--help help-box" aria-labelledby="side-help-title">
+    <h2 id="side-help-title">{{ i18n "help_title_home" }}</h2>
+    <p>{{ i18n "help_body_home" }}</p>
+    <a class="button" href="{{ "contacts/" | relLangURL }}">{{ i18n "help_button" }}</a>
+  </section>
+  <section class="side-box side-box--weekly" aria-labelledby="side-weekly-title">
+    <h2 id="side-weekly-title">{{ i18n "weekly_title" }}</h2>
+    <p>{{ i18n "weekly_body" }}</p>
+    <a href="{{ partial "feed-url.html" . }}">{{ partial "icon.html" "rss" }}{{ i18n "weekly_link" }}</a>
+  </section>
+</aside>

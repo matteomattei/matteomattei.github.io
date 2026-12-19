@@ -1,0 +1,268 @@
+[
+  {
+    "id": "1688991732",
+    "parent": null,
+    "name": "MadQori",
+    "date": "2014-11-12T03:59:48Z",
+    "html": "<p>Hello Matero. Im interesting with this tutorial. But i found a little problem<br>that paramter $cmd is access into /usr/bin directory. And i think the directory is only on linux system<br>But im using windows 7, and i using Canon 2700 as my printer. What command should i write at $cmd parameter??<br>Thanks in advice</p>"
+  },
+  {
+    "id": "1689359658",
+    "parent": "1688991732",
+    "name": "Matteo Mattei",
+    "date": "2014-11-12T11:35:33Z",
+    "html": "<p>Hi MadQori,<br>this tutorial is only intended to be used under Linux where you have access to lpd and lpr commands. On Windows I suppose you should talk directly with the Canon driver but I don't know if it exposes some binaries to call for printing or only some dlls. In the first case you can use the path of the binaries, in the second case you can't.</p>"
+  },
+  {
+    "id": "2357511125",
+    "parent": null,
+    "name": "stefanojoomla",
+    "date": "2015-11-13T10:16:47Z",
+    "html": "<p>Ciao Matteo :-)</p><p>I'm writing a small webapp on PHP that run on a small linux server (ubuntu) and I would like to print a webpage directly to the network printer from chrome opened in an Ipad.</p><p>With your second solution I have the problem to launch chrome in a kiosk mode on Safari and with your first exemple I some problem to understand it... Can you help me?</p>"
+  },
+  {
+    "id": "2359194865",
+    "parent": "2357511125",
+    "name": "Matteo Mattei",
+    "date": "2015-11-14T08:51:26Z",
+    "html": "<p>Ciao Stefano,</p><p>given you have a Linux server I think you can use the first example... basically you need to configure the printer on the linux server (and make sure it works). Then from your webapp you can call a server-side script similar to the one I copied above that uses a system() call to talk with cups daemon directly. In my case I used lpr and lpq applications.</p>"
+  },
+  {
+    "id": "2364848576",
+    "parent": "2359194865",
+    "name": "stefanojoomla",
+    "date": "2015-11-17T18:36:12Z",
+    "html": "<p>it works! thanks! One problem left: with a php/html file it prints the code and not the render page... I'm trying to use html2ps but I have some problem... Any suggestions?</p>"
+  },
+  {
+    "id": "2365013083",
+    "parent": "2359194865",
+    "name": "stefanojoomla",
+    "date": "2015-11-17T19:53:19Z",
+    "html": "<p>it works properly with lpr and html2ps! thanks!</p>"
+  },
+  {
+    "id": "2367825342",
+    "parent": "2364848576",
+    "name": "Matteo Mattei",
+    "date": "2015-11-19T08:45:02Z",
+    "html": "<p>lpr command accepts a rendered file not a buffer string so you have to convert your output to be a file (pdf, jpg, etc...).</p>"
+  },
+  {
+    "id": "2557529961",
+    "parent": null,
+    "name": "Jamdowner",
+    "date": "2016-03-08T10:30:03Z",
+    "html": "<p>Hi Matteo,  I have a big problem.  I have a JavaScript web app that prints to a dot matrix printer.  The output is converted to a pdf which is then printed.  Unfortunately the print quality is very poor. Any ideas?</p><p>Thanks</p>"
+  },
+  {
+    "id": "2677089920",
+    "parent": null,
+    "name": "Sofia Kerky",
+    "date": "2016-05-15T17:03:57Z",
+    "html": "<p>Hi, i have w webpage for online restaurant ordering, i have the same problem, i want when user push the print button send directly to default printer, i use mozilla i have had read everything the only solution is about:config in mozilla?<br>any other solution to php or javascript?<br>thanks</p>"
+  },
+  {
+    "id": "2679847056",
+    "parent": "2557529961",
+    "name": "Matteo Mattei",
+    "date": "2016-05-17T10:08:31Z",
+    "html": "<p>Hi Jamdowner, sorry if I reply to you so late but I totally missed your comment. Can you describe a little bit your scenario and environment?</p>"
+  },
+  {
+    "id": "2679852721",
+    "parent": "2677089920",
+    "name": "Matteo Mattei",
+    "date": "2016-05-17T10:15:53Z",
+    "html": "<p>I don't understand whether the printer where you want to print is connected to the server where the application is hosted or to the client's pc. In the first case you can use the first \"Direct printing using a system call\" method described above. In the second case there is nothing you can do unless you have full control of the user browsers as I explained in the second paragraph: \"Direct printing using browser options\".</p>"
+  },
+  {
+    "id": "2687844944",
+    "parent": null,
+    "name": "Alex",
+    "date": "2016-05-21T12:38:50Z",
+    "html": "<p>Hi, do you know how I can make it work on windows machine with same dymo printer?</p><p>Regards,<br>Alex</p>"
+  },
+  {
+    "id": "2690429736",
+    "parent": "2687844944",
+    "name": "Matteo Mattei",
+    "date": "2016-05-23T07:31:21Z",
+    "html": "<p>For Dymo printers there is another option (that I am using on a project I am working on). Basically Dymo drivers for windows come with an internal webservice that is callable from a javascript. For more info: <a href=\"http://developers.dymo.com/\" rel=\"nofollow ugc\">http://developers.dymo.com/</a></p>"
+  },
+  {
+    "id": "3017754627",
+    "parent": null,
+    "name": "Dharam Pal",
+    "date": "2016-11-24T06:42:14Z",
+    "html": "<p>Hi Matteo Mattei,<br>I have developing a web page that will be auto print on page load without showing print preview of page could you help me</p>"
+  },
+  {
+    "id": "3017768536",
+    "parent": "3017754627",
+    "name": "Matteo Mattei",
+    "date": "2016-11-24T07:04:32Z",
+    "html": "<p>The two methods reported above are the only one I am aware of... mostly depends on the technology you are using and where the web server (and the printer) is located.</p>"
+  },
+  {
+    "id": "3129818673",
+    "parent": null,
+    "name": "Milind Pasi",
+    "date": "2017-01-31T11:05:06Z",
+    "html": "<p>Hey, I need to the same for one of my project.</p><p>I am developing a POS system, in which i need to print receipts for the transaction as the transaction completes. I am using windows system with php. How can i do the same for my project. could you help me on this.</p>"
+  },
+  {
+    "id": "3130477249",
+    "parent": "3129818673",
+    "name": "Matteo Mattei",
+    "date": "2017-01-31T17:20:19Z",
+    "html": "<p>Given you are on windows I don't know... anyway since you have full control of the browser you can follow the \"Direct printing using browser options\" way.</p>"
+  },
+  {
+    "id": "3318401270",
+    "parent": null,
+    "name": "Paradise Tester",
+    "date": "2017-05-22T06:06:00Z",
+    "html": "<p>hi i i'm creating POS system using angular and codeigniter. can you please explain me how can i send the data to the printers. i have 10+ printers. and all installed on my server with different ports.<br>i'm sending different data to different printers</p>"
+  },
+  {
+    "id": "3320656187",
+    "parent": "3318401270",
+    "name": "Matteo Mattei",
+    "date": "2017-05-23T14:52:35Z",
+    "html": "<p>Looking at the lpr manual you can use the -P option:</p><p>       -P destination[/instance]<br>            Prints files to the named printer.</p><p>As you can see, you can specify the printer name.</p>"
+  },
+  {
+    "id": "3607592743",
+    "parent": null,
+    "name": "Anshul Basandani",
+    "date": "2017-11-09T07:13:21Z",
+    "html": "<p>Hi Matteo Mattei,</p><p>I have used window.print() but it is showing me a popup to select printer and other settings, please find attachment for screenshot.</p><p>Please let me know how to remove that.<br> (  <a href=\"https://uploads.disquscdn.com/images/6c6e81c27ae0e7b417143d238c16f72c7c5e6ce63b568e4937a3209bc6e254c6.png\" rel=\"nofollow ugc\">https://uploads.disquscdn.c...</a> <br> )</p>"
+  },
+  {
+    "id": "3607892992",
+    "parent": "3607592743",
+    "name": "Matteo Mattei",
+    "date": "2017-11-09T13:22:31Z",
+    "html": "<p>You can't remove it if you use window.print() since this is the default action of the browser. The two methods described in the post let you bypass the popup.</p>"
+  },
+  {
+    "id": "3736951837",
+    "parent": null,
+    "name": "Raj Gupta",
+    "date": "2018-02-01T11:55:13Z",
+    "html": "<p>Thank you so much Matteo Mattei.  Good Work man ... it is working.</p>"
+  },
+  {
+    "id": "3736952686",
+    "parent": "3736951837",
+    "name": "Matteo Mattei",
+    "date": "2018-02-01T11:56:11Z",
+    "html": "<p>You are welcome! ;-)</p>"
+  },
+  {
+    "id": "3757499233",
+    "parent": null,
+    "name": "farhad surani",
+    "date": "2018-02-14T11:36:24Z",
+    "html": "<p>Hi,</p><p>I am using 2 printer 1 for receipt and 1 for barcode and they are conflicting. Let me know that how to call printer name through javascript so window.print() print with correct printer.</p><p>Thanks</p>"
+  },
+  {
+    "id": "3757505070",
+    "parent": "3757499233",
+    "name": "Matteo Mattei",
+    "date": "2018-02-14T11:43:36Z",
+    "html": "<p>window.print() opens a popup in the browser where you can choose the printer...</p>"
+  },
+  {
+    "id": "3757508959",
+    "parent": "3757505070",
+    "name": "farhad surani",
+    "date": "2018-02-14T11:48:08Z",
+    "html": "<p>I am using silent printer and the window will not pop up in this.</p>"
+  },
+  {
+    "id": "3757606632",
+    "parent": "3757508959",
+    "name": "Matteo Mattei",
+    "date": "2018-02-14T13:07:50Z",
+    "html": "<p>What is a \"silent printer\"? Can you post an example?</p>"
+  },
+  {
+    "id": "3757623696",
+    "parent": "3757606632",
+    "name": "farhad surani",
+    "date": "2018-02-14T13:22:53Z",
+    "html": "<p>Check this <a href=\"https://addons.mozilla.org/en-US/firefox/addon/js-print-setup/\" rel=\"nofollow ugc\">https://addons.mozilla.org/...</a></p><p>My all code working perfectly just conflicting while using 2 printers :(</p>"
+  },
+  {
+    "id": "3758037965",
+    "parent": "3757623696",
+    "name": "Matteo Mattei",
+    "date": "2018-02-14T17:42:34Z",
+    "html": "<p>OK, now I understand: it is an extension for Firefox, not a standard javascript code that works on every browser...<br>Because window.print() usually opens a pop-up window where you can choose the printer and send the printing job.<br>In your case give a look to these methods: <a href=\"https://github.com/edabg/jsprintsetup/wiki#printers-handling\" rel=\"nofollow ugc\">https://github.com/edabg/js...</a></p>"
+  },
+  {
+    "id": "3803060138",
+    "parent": null,
+    "name": "Pax Obi",
+    "date": "2018-03-14T12:45:06Z",
+    "html": "<p>Dear Matteo, <br>how can I change this  $cmd = '/usr/bin/lpr -PDYMO_LabelWriter_450_Turbo -o PageSize=w102h252.1 -o PageRegion=w102h252.1 -o landscape -o page-left=10 -o page-top=10 -o page-right=0 -o page-bottom=0 -o Resolution=300dpi -o cupsDarkness=Normal -o scaling=100 '.$files;<br>for a Printer EPSON TM-T88V</p>"
+  },
+  {
+    "id": "3804209400",
+    "parent": "3803060138",
+    "name": "Matteo Mattei",
+    "date": "2018-03-14T19:17:08Z",
+    "html": "<p>Look at cups (https://localhost:631) how the printer is named and change -PDYMO_LabelWriter_450_Turbo with yours. You will probably also need to change PageSize, PageRegion, margins, etc...</p>"
+  },
+  {
+    "id": "3805206339",
+    "parent": "3804209400",
+    "name": "Pax Obi",
+    "date": "2018-03-15T06:07:40Z",
+    "html": "<p>I'm on a windows computer. This is a Linux command run on php. Can I use the same on Windows?</p>"
+  },
+  {
+    "id": "3807227062",
+    "parent": "3804209400",
+    "name": "Matteo Mattei",
+    "date": "2018-03-15T20:56:55Z",
+    "html": "<p>The articles are intended to be used on Linux... I don't know on windows.</p>"
+  },
+  {
+    "id": "3837320113",
+    "parent": "3805206339",
+    "name": "Matteo Mattei",
+    "date": "2018-04-03T17:34:28Z",
+    "html": "<p>No, it works only on Linux... since you need cups daemon.</p>"
+  },
+  {
+    "id": "3921539042",
+    "parent": null,
+    "name": "Angelo Fernandez",
+    "date": "2018-05-29T01:56:36Z",
+    "html": "<p>Hello Matteo Mattei,<br>Is it posible that I can disable print preview dialog using a script ? like jquery or js ?</p>"
+  },
+  {
+    "id": "4338582734",
+    "parent": null,
+    "name": "Syam Hansamu",
+    "date": "2019-02-15T08:42:19Z",
+    "html": "<p>how to do this sir \"A printer directly connected to the web server.\" ???<br>I want make function direct print from my web hosting to client,.</p>"
+  },
+  {
+    "id": "4338591181",
+    "parent": "3607592743",
+    "name": "Syam Hansamu",
+    "date": "2019-02-15T08:54:47Z",
+    "html": "<p>Anshul Basandani : how to make page size like your picture brother,.<br>i'm only failed, always showing default size A4, but im already change \"size : 100mm 100mm\"</p>"
+  },
+  {
+    "id": "6223973887",
+    "parent": null,
+    "name": "Kapil",
+    "date": "2023-07-05T12:18:18Z",
+    "html": "<p>Hi,<br>I am new bee, i got this requirement on searching many times on google i did not found any useful resources. need your help what to reply him? your suggestion will be highly appreciated. thankyou.<br>note: using windows.</p><p>below is the requirment details:<br>We are looking for a solution to print documents directly from a web server.   Usually when we generate dispatch documents we are printing them from the local instance, which opens a print dialog box.   We want to tell the web server to print a document and use the drivers on the web server to perform the printing, or print directly to the IP of the printer.</p>"
+  }
+]

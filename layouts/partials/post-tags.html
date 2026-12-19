@@ -1,0 +1,14 @@
+{{- /* Tag links of a post, only for tags whose page is indexed (at least
+       params.seoMinTermPosts posts: the same test as seo/thin-term.html).
+       Context: the post. */ -}}
+{{- $tags := slice -}}
+{{- range .GetTerms "tags" -}}
+  {{- if not (partial "seo/thin-term.html" .) }}{{ $tags = $tags | append . }}{{ end -}}
+{{- end -}}
+{{- with $tags }}
+<ul class="post-tags" aria-label="{{ i18n "post_tags_label" }}">
+  {{- range . }}
+  <li><a href="{{ .RelPermalink }}">{{ .Data.Term }}</a></li>
+  {{- end }}
+</ul>
+{{- end -}}

@@ -1,0 +1,9 @@
+{{- /* Target path of a legacy /pageN/ URL: /page/N/, the last page when N is
+       past the end, or / for page 1. Context: the redirect page. */ -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $perPage := site.Params.pagerSize -}}
+{{- $total := math.Ceil (div (float (sub (len $posts) 1)) $perPage) | int -}}
+{{- $n := .Params.page | int -}}
+{{- $target := "/" -}}
+{{- if and (gt $n 1) (gt $total 1) -}}{{- $target = printf "/page/%d/" (cond (gt $n $total) $total $n) -}}{{- end -}}
+{{- return $target -}}

@@ -2,10 +2,29 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "jekyll",
-      "runtimeExecutable": "bundle",
-      "runtimeArgs": ["exec", "jekyll", "serve", "--host", "127.0.0.1", "--port", "4000", "--livereload"],
-      "port": 4000
+      "name": "hugo",
+      "runtimeExecutable": "hugo",
+      "runtimeArgs": [
+        "server",
+        "--bind",
+        "127.0.0.1",
+        "--port",
+        "1313",
+        "-D"
+      ],
+      "port": 1313
+    },
+    {
+      "name": "mockups",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 8765
     }
   ]
 }

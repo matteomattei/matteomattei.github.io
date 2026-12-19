@@ -1,0 +1,12 @@
+{{- /* Returns the pager of a paginated list page, or nil (the posts archive is
+       one page, and so are personal and projects).
+       Hugo caches the first .Paginate call per page, so head.html, index.html and
+       _default/list.html must all get the pager from here (same arguments). */ -}}
+{{- $pager := false -}}
+{{- if .IsHome -}}
+  {{- $posts := where site.RegularPages "Section" "posts" -}}
+  {{- if $posts -}}{{- $pager = .Paginate (after 1 $posts) -}}{{- end -}}
+{{- else if and (in (slice "section" "term") .Kind) (not (in (slice "personal" "posts" "projects") .Section)) .Pages -}}
+  {{- $pager = .Paginate .Pages -}}
+{{- end -}}
+{{- return $pager -}}

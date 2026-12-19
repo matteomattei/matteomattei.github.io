@@ -1,0 +1,9 @@
+{
+  "files": {
+    "clone_mysql_schema_with_mysqli.php": {
+      "content": "<?php\n \n/********************* START CONFIGURATION *********************/\n$DB_SRC_HOST='localhost';\n$DB_SRC_USER='root';\n$DB_SRC_PASS='password';\n$DB_SRC_NAME='database1';\n$DB_DST_HOST='localhost';\n$DB_DST_USER='root';\n$DB_DST_PASS='password';\n$DB_DST_NAME='dateabase2';\n\n/*********************** GRAB OLD SCHEMA ***********************/\n$db1 = new mysqli ($DB_SRC_HOST,$DB_SRC_USER,$DB_SRC_PASS) or die($db1->error);\nmysqli_select_db($db1,$DB_SRC_NAME) or die($db1->error);\n$result = mysqli_query($db1,\"SHOW TABLES;\") or die($db1->error);\n$buf=\"set foreign_key_checks = 0;\\n\";\n$constraints='';\nwhile($row = mysqli_fetch_array($result))\n{\n    $result2 = mysqli_query($db1,\"SHOW CREATE TABLE \".$row[0].\";\") or die($db1->error);\n    $res = mysqli_fetch_array($result2);\n    if(preg_match(\"/[ ]*CONSTRAINT[ ]+.*\\n/\",$res[1],$matches))\n    {\n        $res[1] = preg_replace(\"/,\\n[ ]*CONSTRAINT[ ]+.*\\n/\",\"\\n\",$res[1]);\n        $constraints.=\"ALTER TABLE \".$row[0].\" ADD \".trim($matches[0]).\";\\n\";\n    }\n    $buf.=$res[1].\";\\n\";\n}\n$buf.=$constraints;\n$buf.=\"set foreign_key_checks = 1\";\n\n/**************** CREATE NEW DB WITH OLD SCHEMA ****************/\n$db2 = new mysqli($DB_DST_HOST,$DB_DST_USER,$DB_DST_PASS) or die($db2->error);\n$sql = 'CREATE DATABASE '.$DB_DST_NAME;\nif(!mysqli_query($db2,$sql)) die($db2->error);\nmysqli_select_db($db2,$DB_DST_NAME) or die($db2->error);\n$queries = explode(';',$buf);\nforeach($queries as $query)\n{\n    if(!mysqli_query($db2,$query)) die($db2->error);\n}\n",
+      "filename": "clone_mysql_schema_with_mysqli.php"
+    }
+  },
+  "id": "867f600bba88318730e7d23202d94722"
+}

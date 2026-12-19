@@ -1,0 +1,6 @@
+{{- /* Feed for the current language: legacy /atom.xml in English (Task 8), RSS under /it/. */ -}}
+{{- $url := "/atom.xml" -}}
+{{- if ne site.Language.Lang "en" -}}
+  {{- with site.Home.OutputFormats.Get "rss" -}}{{- $url = .RelPermalink -}}{{- end -}}
+{{- end -}}
+{{- return $url -}}

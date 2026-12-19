@@ -1,0 +1,170 @@
+[
+  {
+    "id": "1427121710",
+    "parent": null,
+    "name": "articles of organization",
+    "date": "2011-01-13T05:16:01Z",
+    "html": "<p>Thanks for some quality points there. I am kind of new to online , so I printed this off to put in my file, any better way to go about keeping track of it then printing?</p>"
+  },
+  {
+    "id": "1427121711",
+    "parent": null,
+    "name": "Thorley",
+    "date": "2011-01-16T02:53:37Z",
+    "html": "<p>Do you people have a facebook fan page? I looked for one on twitter but could not discover one, I would really like to become a fan!</p>"
+  },
+  {
+    "id": "1427121712",
+    "parent": null,
+    "name": "PixHell",
+    "date": "2011-01-23T07:10:02Z",
+    "html": "<p>Thank for this! I was looking this long time!</p>"
+  },
+  {
+    "id": "1427121716",
+    "parent": null,
+    "name": "andrea",
+    "date": "2011-03-12T21:27:04Z",
+    "html": "<p>It worked! Thank you</p>"
+  },
+  {
+    "id": "1427121715",
+    "parent": null,
+    "name": "Job",
+    "date": "2011-03-17T13:30:26Z",
+    "html": "<p>Using this method.. no need to edit the php.ini?</p>"
+  },
+  {
+    "id": "1427121915",
+    "parent": "1427121715",
+    "name": "Matteo Mattei",
+    "date": "2011-03-17T13:40:51Z",
+    "html": "<p>You don't need to edit php.ini directly.<br>The module inclusion is done in /etc/php.d/imagick.ini</p>"
+  },
+  {
+    "id": "1427121720",
+    "parent": null,
+    "name": "Curtis",
+    "date": "2011-05-02T08:27:55Z",
+    "html": "<p>Just went through this. Just a note for those on CentOS 5.6 (probably more), you'll want to run 'yum install ImageMagick-devel' (for some reason yum install ImageMagick-devel.i386 didn't work) to avoid the following error: 'configure: error: not found. Please provide a path to MagickWand-config or Wand-config program.'</p><p>Also, incase you don't have it, if pecl doesn't work, run 'yum install php-pear'. I know, noobish, but pertinent.</p>"
+  },
+  {
+    "id": "1427121721",
+    "parent": null,
+    "name": "yandalf",
+    "date": "2011-06-23T13:50:57Z",
+    "html": "<p>@Curtis Just install ImageMagick from source and re-try pecl install.</p>"
+  },
+  {
+    "id": "1427121722",
+    "parent": null,
+    "name": "doświadczenia",
+    "date": "2011-07-01T19:20:28Z",
+    "html": "<p>I needed this to run my ne webstie ;) Thanks in advance!</p>"
+  },
+  {
+    "id": "1427121723",
+    "parent": null,
+    "name": "xinwei",
+    "date": "2011-09-06T05:47:21Z",
+    "html": "<p>This web site is truly a walk-through for all of the information you wanted about this and didnt know who to ask and my seotons. Glimpse here, and youll definitely discover it.</p>"
+  },
+  {
+    "id": "1427121728",
+    "parent": null,
+    "name": "Parikshit",
+    "date": "2012-01-10T06:20:22Z",
+    "html": "<p>Hello,<br> I am running the command but as soon as I run it, it is giving me a weird error:</p><p>pecl install imagick<br>downloading imagick-3.0.1.tgz ...<br>Starting to download imagick-3.0.1.tgz (93,920 bytes)<br>..................done: 93,920 bytes<br>13 source files, building<br>running: phpize<br>grep: /usr/include/php/main/php.h: No such file or directory<br>grep: /usr/include/php/Zend/zend_modules.h: No such file or directory<br>grep: /usr/include/php/Zend/zend_extensions.h: No such file or directory<br>Configuring for:<br>PHP Api Version:<br>Zend Module Api No:<br>Zend Extension Api No:<br>cp: cannot stat `mkdep.awk': No such file or directory<br>cp: cannot stat `scan_makefile_in.awk': No such file or directory<br>cp: cannot stat `shtool': No such file or directory<br>cp: cannot stat `libtool.m4': No such file or directory<br>cp: cannot stat `acinclude.m4': No such file or directory<br>cp: cannot stat `<a href=\"http://Makefile.global\" rel=\"nofollow ugc\">Makefile.global</a>': No such file or directory<br>cp: cannot stat `config.sub': No such file or directory<br>cp: cannot stat `config.guess': No such file or directory<br>cp: cannot stat `<a href=\"http://ltmain.sh\" rel=\"nofollow ugc\">ltmain.sh</a>': No such file or directory<br>cp: cannot stat `run-tests*.php': No such file or directory<br>cat: acinclude.m4: No such file or directory<br>cat: ./build/libtool.m4: No such file or directory<br>/usr/bin/phpize: line 154: /usr/lib64/php/build/phpize.m4: No such file or directory<br>chmod: cannot access `/var/tmp/imagick/build/shtool': No such file or directory<br>shtool at '/var/tmp/imagick/build/shtool' does not exist or is not executable.<br>Make sure that the file exists and is executable and then rerun this script.</p><p>ERROR: `phpize' failed.</p><p>Can anyone help me with this issue?</p><p>Thanks for looking.</p><p>Parikshit</p>"
+  },
+  {
+    "id": "1427121726",
+    "parent": null,
+    "name": "Matteo Mattei",
+    "date": "2012-01-20T20:53:26Z",
+    "html": "<p>Parikshit, you need to install also autoconf and m4 to fix your issue.</p>"
+  },
+  {
+    "id": "1427121732",
+    "parent": null,
+    "name": "gps",
+    "date": "2012-03-14T21:16:43Z",
+    "html": "<p>Hello,<br>I'm running to install imagik with pecl with command: pecl install imagik<br>Then error occurs as you describe: <br>ERROR: `/root/tmp/pear/imagick/configure --with-imagick' failed<br>I'm tried to: <br>mount -o remount,rw /tmp<br>But system return:<br>mount: can't find /tmp in /etc/fstab or /etc/mtab<br>What can I do now? Please help me.<br>Sorry about my English :)</p>"
+  },
+  {
+    "id": "1427121917",
+    "parent": "1427121732",
+    "name": "Matteo Mattei",
+    "date": "2012-03-15T12:46:10Z",
+    "html": "<p>Usually that error is reported when the /tmp is mounted with -noexec flag.<br>Can you post the output of the mount command?</p>"
+  },
+  {
+    "id": "1427121734",
+    "parent": null,
+    "name": "Brian Mark",
+    "date": "2012-09-06T19:21:59Z",
+    "html": "<p>Why not just</p><p>yum install php-pecl-imagick</p><p>Seems like it saves a lot of headaches.</p>"
+  },
+  {
+    "id": "1427121918",
+    "parent": "1427121734",
+    "name": "Kadirou",
+    "date": "2012-10-07T14:33:50Z",
+    "html": "<p>Hi Mikko,Web site is great. i was using imagemagick cmomand line tool, now i want to use imagick api. i am currently working an online shop (about printing, similar to <a href=\"http://shutterfly.com\" rel=\"nofollow ugc\">shutterfly.com</a>). My question is;could i use imagick without any restriction, like imagemagick? Performance is very important. Many high resolution (5000px etc) images are using to create a template, often used crop, resize (at reading  image.tif[300x500], composite vs at single line cmomand like convert  background[780x560] ( image[200x305.2] ) -geometry +10+10 -crop 5 5+10+10 -composite( image[200x157.92] ) -geometry +237.12+358.96 -composite-draw  rectangle 10,10 10,10   .. .. . . longerthank you. realy great source.</p>"
+  },
+  {
+    "id": "1427121735",
+    "parent": null,
+    "name": "harmonie mutuelle",
+    "date": "2012-10-24T06:14:07Z",
+    "html": "<p>Encore merci. J ai vraiment apprecié de lire cette article</p>"
+  },
+  {
+    "id": "1427121736",
+    "parent": "1427121721",
+    "name": "Jass",
+    "date": "2012-12-26T15:50:41Z",
+    "html": "<p>I have a problem gaeiretnng PDF files resulting in a completely blank page when using setResolution, if I switch to writing a JPG file everything works fine.If I skip setResolution my target PDF will be generated but ofc with very poor quality so I need the setResolution functionality.I have done some testing with various different sources/templates both JPG, PNG and PDF files, some will result in blank PDF files others will work fine, I can't find a common attribute that should provoke this, neither filetype, colorspace, resolution or DPI have anything in common with the tests I've done code looks something like this:      $file =  files/card_templates/random.pdf[1] ;      $template = new Imagick();      $template-&gt;setResolution(300, 300); //Skip this to generate PDF, results in poor quality though      $template-&gt;readImage($file);      $template-&gt;setImageFormat( pdf );      //Doing some manipulation here but it doesn't have any effect on the problem.      $template-&gt;setImageCompressionQuality(100);      $path =  img/tmp/final.png';      $template-&gt;writeImages($path, true); //Works fine, high quality png      $path =  img/tmp/final.pdf';      $template-&gt;writeImages($path, true);  //Results in blank PDFAny help would be appreciated, thanks</p>"
+  },
+  {
+    "id": "1427121738",
+    "parent": null,
+    "name": "Roberto",
+    "date": "2013-05-19T12:29:06Z",
+    "html": "<p>Simple and clear</p>"
+  },
+  {
+    "id": "1427121740",
+    "parent": null,
+    "name": "Andy Carloff",
+    "date": "2013-05-30T20:38:52Z",
+    "html": "<p>Interesting guide!  Those steps did not work for me at all, and when I run the test code with \"grep imagick,\" I get:</p><p>PHP Warning: PHP Startup: Unable to load dynamic library ‘/usr/lib64/php/modules/<a href=\"http://imagick.so\" rel=\"nofollow ugc\">imagick.so</a>’ – /usr/lib64/php/modules/<a href=\"http://imagick.so\" rel=\"nofollow ugc\">imagick.so</a>: undefined symbol: MagickGetImageBluePrimary in Unknown on line 0<br>PHP Warning: PHP Startup: Unable to load dynamic library ‘/usr/lib64/php/modules/<a href=\"http://imagick.so\" rel=\"nofollow ugc\">imagick.so</a>’ – /usr/lib64/php/modules/<a href=\"http://imagick.so\" rel=\"nofollow ugc\">imagick.so</a>: undefined symbol: MagickGetImageBluePrimary in Unknown on line 0</p><p>The real problem is that there is no <a href=\"http://imagick.so\" rel=\"nofollow ugc\">imagick.so</a> file within the php.d folder.  (Problematic.)</p><p>However, I did get it working 100%!!!  (After almost a week of working on this.)  My solution, from scratch:</p><p>1. Install CentOS 6.4.<br>2. Install PHP, PHP-Common, PHP-extensions, etc., from standard Application Package Manager.<br>3. From admin mode (\"su\" command), command: yum install ImageMagick ImageMagick-devel<br>4. Command: pecl install imagick<br>5. Modify php.ini and include the line \"extension=<a href=\"http://imagick.so\" rel=\"nofollow ugc\">imagick.so</a>\".<br>6. Command: service httpd restart</p>"
+  },
+  {
+    "id": "1427121745",
+    "parent": null,
+    "name": "malcolmsager",
+    "date": "2013-07-06T20:18:38Z",
+    "html": "<p>Hi, everything is going fine here and ofcourse every one <br>is sharing data, that's truly fine, keep up writing.</p>"
+  },
+  {
+    "id": "1427121742",
+    "parent": null,
+    "name": "Lewis",
+    "date": "2013-09-27T03:40:05Z",
+    "html": "<p>I will just leave a not for others that might be as stupid as me. If you are running a 64 bit server, a x86_64 architecture don't run these commands as is because .i386 isn't the same. So just do:</p><p>yum install ImageMagick-devel<br>pecl install imagick</p><p>The system will identify the x86_64 and install it. Maybe the author should update this post and remove .i386 from the command.</p><p>Thanks!</p>"
+  },
+  {
+    "id": "1427121746",
+    "parent": "1427121742",
+    "name": "Matteo Mattei",
+    "date": "2013-09-27T13:13:30Z",
+    "html": "<p>Post updated. Thanks Lewis...</p>"
+  },
+  {
+    "id": "1427121753",
+    "parent": "1427121716",
+    "name": "Megaturroo",
+    "date": "2014-01-03T05:08:15Z",
+    "html": "<p>I have got: Fatal error: Uncaught exception  ImagickException' with msagese PostscriptDelegateFailed  No such file or directory' in  The thing is that from the command line it's working (meaning running  PATH/convert -density AxB -quality 100 PATH/from.pdf PATH/to.jpg ) but NOT with Imagick PHP extension.NOTE: This is happening ONLY from some PDF's, meaning for others (with the same number of pages, if it matters   ) it's working just fine.I only saw a really strange thing, when converting from CMD the PDF's that are not working from within PHP with  images-&gt;readImage($pdfPath)  there is a STRANGE behavior meaning there is a 80% conversion time where the processor it's not heavily loaded.Of course the same not-working PDF can be converted ok from PHP with  exec  (it takes the same amount of time as from CMD, but much more to complete as the one working with Imagick).It's not a  path  issue as I'm always using full paths. Just replacing that non-working (I mean within PHP Imagick extension) PDF with one who always was ok and I get my pictures  .All this on a Windows platform as a Linux one too (really don't know what version has the Linux one  ). Seems to be something about that PDF's (because I have more); don't know what, could be the fonts used?Help!</p>"
+  }
+]

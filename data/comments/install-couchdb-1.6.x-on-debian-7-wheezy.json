@@ -1,0 +1,65 @@
+[
+  {
+    "id": "1833416601",
+    "parent": null,
+    "name": "Mateusz Wu",
+    "date": "2015-02-03T22:35:24Z",
+    "html": "<p>I was installing 2h this database... because all time i catch \"mozdev-js\" problem with jsapi.h, but i have this header and I was put this into ./configure... i don't know why but in your sec, it's work :) Thank you! :)</p><p>Now i have:<br>You have configured Apache CouchDB, time to relax.</p>"
+  },
+  {
+    "id": "1834016596",
+    "parent": "1833416601",
+    "name": "Matteo Mattei",
+    "date": "2015-02-04T08:12:59Z",
+    "html": "<p>Glad it helped ;-)</p>"
+  },
+  {
+    "id": "1948903176",
+    "parent": null,
+    "name": "Marc",
+    "date": "2015-04-06T13:16:08Z",
+    "html": "<p>hi, followed your guide. when it comes to \"curl http://127.0.0.1:5984/\" it says: \"curl: (7) couldn't connect to host\". any idea how to fix this?</p>"
+  },
+  {
+    "id": "2175345198",
+    "parent": null,
+    "name": "Thiébaut",
+    "date": "2015-08-05T09:56:33Z",
+    "html": "<p>Great,<br>It works perfectly with a jessie distribution, but it must stay with the source in wheezy for</p><p>deb <a href=\"http://packages.erlang-solutions.com/debian\" rel=\"nofollow ugc\">http://packages.erlang-solu...</a> wheezy contrib<br>I try in jessie but the version doens't macth with couchdb.<br>A good solution, because in the jessie debian there is no package for couchdb, the package exist<br>for the testing distribution with couchdb 1.4.</p><p>thanks olivier</p>"
+  },
+  {
+    "id": "2240209361",
+    "parent": null,
+    "name": "weezilla",
+    "date": "2015-09-07T09:02:28Z",
+    "html": "<p>You are my hero. I already spent hours to figure out that coubdb1.2 wouldn't configure cors properly. Finding this guide was really a godsend after all of that. As a side note, do you know why I had to change the bind address in default.ini?</p>"
+  },
+  {
+    "id": "2240251475",
+    "parent": "2240209361",
+    "name": "Matteo Mattei",
+    "date": "2015-09-07T09:55:22Z",
+    "html": "<p>The default bind_address is 127.0.0.1 so that your couchdb server is only accessible from the same server. Changing to 0.0.0.0 enables connections from outside.</p>"
+  },
+  {
+    "id": "2241392204",
+    "parent": "2240251475",
+    "name": "weezilla",
+    "date": "2015-09-07T21:04:20Z",
+    "html": "<p>I mean that changing bind_address in local.ini had no effect, however changing it in default.ini to 0.0.0.0 allows remote access (I even tested it leaving local.ini as 127.0.0.1).</p><p>Apparently I was delusional late last night though, because pouchDB is still throwing a CORS error even though I tested CORS from the host using <a href=\"http://client.cors-api.appspot.com/client#?client_method=GET&amp;client_credentials=false&amp;server_url=http%3A%2F%2F192.168.1.4%3A5984&amp;server_enable=true&amp;server_status=200&amp;server_credentials=false&amp;server_tabs=remote\" rel=\"nofollow ugc\">http://client.cors-api.apps...</a> .</p><p>I took a screenshot of the only http response throwing an error 404. <a href=\"https://www.dropbox.com/s/vok8rih830tsodq/cors.png?dl=0\" rel=\"nofollow ugc\">https://www.dropbox.com/s/v...</a></p>"
+  },
+  {
+    "id": "2476894768",
+    "parent": null,
+    "name": "Julien",
+    "date": "2016-01-25T14:14:55Z",
+    "html": "<p>Works on debian 6 Squeeze after installing spidermonkey</p>"
+  },
+  {
+    "id": "2476947813",
+    "parent": "2476894768",
+    "name": "Matteo Mattei",
+    "date": "2016-01-25T14:53:56Z",
+    "html": "<p>Glad to know it ;-)</p>"
+  }
+]

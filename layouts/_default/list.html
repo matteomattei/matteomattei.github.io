@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- $topic := partial "page-topic.html" . }}
+{{- $title := partial "list-heading.html" . }}
+<div class="page">
+  {{- if or $topic (eq .Section "posts") }}
+  {{ partial "topic-filters.html" (cond (ne $topic "") $topic "all") }}
+  {{- end }}
+  <div class="layout">
+    <div class="feed">
+      <header class="list-head">
+        <h1>{{ $title }}</h1>
+        {{- with .Content }}<div class="list-head__intro">{{ . }}</div>{{ end }}
+        {{- with .Pages }}<p>{{ i18n "posts_count" (len .) }}</p>{{ end }}
+      </header>
+      {{- if .Pages }}
+      {{- $pager := partial "list-pager.html" . }}
+      <ul class="post-list">
+        {{- range $pager.Pages }}
+        {{ partial "post-item.html" (dict "page" . "featured" false) }}
+        {{- end }}
+      </ul>
+      {{ partial "pager.html" $pager }}
+      {{- else }}
+      {{ partial "empty-state.html" . }}
+      {{- end }}
+    </div>
+    {{ partial "sidebar.html" . }}
+  </div>
+</div>
+{{ end }}

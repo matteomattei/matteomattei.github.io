@@ -1,0 +1,9 @@
+{
+  "files": {
+    "wget_build.sh": {
+      "content": "#!/bin/bash\n\nVERSION=\"1.17\"\nif [ ! -f wget-${VERSION}.tar.xz ]; then\n\twget http://ftp.gnu.org/gnu/wget/wget-${VERSION}.tar.xz\nfi\n\nrm -rf wget-${VERSION} build\ntar xJf wget-${VERSION}.tar.xz\n\nexport ROOTDIR=\"${PWD}\"\ncd wget-${VERSION}\nexport CROSS_COMPILE=\"arm-none-linux-gnueabi\"\nexport CPPFLAGS=\"-I${ROOTDIR}/openssl/include -I${ROOTDIR}/zlib/include\"\nexport LDFLAGS=\"-L${ROOTDIR}/openssl/libs -L${ROOTDIR}/zlib/libs\"\nexport AR=${CROSS_COMPILE}-ar\nexport AS=${CROSS_COMPILE}-as\nexport LD=${CROSS_COMPILE}-ld\nexport RANLIB=${CROSS_COMPILE}-ranlib\nexport CC=${CROSS_COMPILE}-gcc\nexport NM=${CROSS_COMPILE}-nm\nexport LIBS=\"-static -lc -lssl -lcrypto -lz -ldl\"\n\n./configure \\\n\t--prefix=${ROOTDIR}/build \\\n\t--target=${CROSS_COMPILE} \\\n\t--host=${CROSS_COMPILE} \\\n\t--build=i586-pc-linux-gnu \\\n\t--with-ssl=openssl --with-zlib \\\n\t--without-included-regex \\\n\t--enable-nls \\\n\t--enable-dependency-tracking \\\n\t--with-metalink \\\n\t--sysconfdir=${ROOTDIR}/build/etc \\\n\t--localedir=${ROOTDIR}/build/usr/share/locale \\\n\t--mandir=${ROOTDIR}/build/usr/share/man \\\n\t--infodir=${ROOTDIR}/build/usr/share/info \\\n\t--bindir=${ROOTDIR}/build/usr/bin\n\nmake\nmake install",
+      "filename": "wget_build.sh"
+    }
+  },
+  "id": "fa5ad16c920e28a7f416b8165edcd84d"
+}

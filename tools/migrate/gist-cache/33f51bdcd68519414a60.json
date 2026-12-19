@@ -1,0 +1,13 @@
+{
+  "files": {
+    "env.php": {
+      "content": "<?php\nputenv(\"HTTP_HOST=\".@$_SERVER[\"HTTP_HOST\"]);\nputenv(\"SCRIPT_NAME=\".@$_SERVER[\"SCRIPT_NAME\"]);\nputenv(\"SCRIPT_FILENAME=\".@$_SERVER[\"SCRIPT_FILENAME\"]);\nputenv(\"DOCUMENT_ROOT=\".@$_SERVER[\"DOCUMENT_ROOT\"]);\nputenv(\"REMOTE_ADDR=\".@$_SERVER[\"REMOTE_ADDR\"]);\n?>",
+      "filename": "env.php"
+    },
+    "sendmail-wrapper": {
+      "content": "#!/bin/sh\nlogger -p mail.info sendmail-wrapper.sh: \\\n  site=${HTTP_HOST}, \\\n  client=${REMOTE_ADDR}, \\\n  script=${SCRIPT_NAME}, \\\n  pwd=${PWD}, \\\n  uid=${UID}, \\\n  user=$(whoami)\n/usr/sbin/sendmail -t -i $*",
+      "filename": "sendmail-wrapper"
+    }
+  },
+  "id": "33f51bdcd68519414a60"
+}

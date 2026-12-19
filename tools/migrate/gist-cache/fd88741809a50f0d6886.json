@@ -1,0 +1,9 @@
+{
+  "files": {
+    "svn_stats.sh": {
+      "content": "#!/bin/bash\n\nFIRST_REV=${1}\nLAST_REV=${2}\nREPO_ROOT=${3}\n\nif [ -z \"${FIRST_REV}\" ] || [ -z \"${LAST_REV}\" ] || [ -z \"${REPO_ROOT}\" ]\nthen\n  echo \"usage: ${0} first_revision last_revision repository_root\"\n  exit 1\nfi\n\nSTAT=$(svn diff -r${FIRST_REV}:${LAST_REV} ${REPO_ROOT} 2> /dev/null | diffstat -m -t)\n\nINS=0\nDEL=0\nMOD=0\n\nfor f in ${STAT}\ndo\n  ins=$(echo ${f} | awk -F',' '{print $1}')\n  del=$(echo ${f} | awk -F',' '{print $2}')\n  mod=$(echo ${f} | awk -F',' '{print $3}')\n\n  INS=$((${INS}+${ins}))\n  DEL=$((${DEL}+${del}))\n  MOD=$((${MOD}+${mod}))\ndone\n\necho \"INSERTED=${INS}\"\necho \"DELETE=${DEL}\"\necho \"MODIFIED=${MOD}\"",
+      "filename": "svn_stats.sh"
+    }
+  },
+  "id": "fd88741809a50f0d6886"
+}

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "90-ssh.conf": {
+      "content": "if $programname == 'sshd' and $msg contains 'session opened for user' then {\n    ^/usr/local/bin/log_access.py\n}",
+      "filename": "90-ssh.conf"
+    }
+  },
+  "id": "ff1286c839775fb3ffb4a27a2de8d1f5"
+}

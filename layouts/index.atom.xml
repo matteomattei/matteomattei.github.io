@@ -1,0 +1,30 @@
+{{- /* Legacy /atom.xml: Atom feed with the 10 newest posts of the current language. */ -}}
+{{- $posts := first 10 (where site.RegularPages "Section" "posts") -}}
+{{- $lastmod := time.AsTime "1970-01-01" -}}
+{{- range $posts }}{{ if .Lastmod.After $lastmod }}{{ $lastmod = .Lastmod }}{{ end }}{{ end -}}
+{{ "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<feed xmlns="http://www.w3.org/2005/Atom">
+ <title>{{ site.Title }}</title>
+ <link href="{{ "atom.xml" | absURL }}" rel="self"/>
+ <link href="{{ "/" | absURL }}"/>
+ <updated>{{ $lastmod.Format "2006-01-02T15:04:05Z07:00" }}</updated>
+ <id>{{ "/" | absURL }}</id>
+ <author>
+   <name>Matteo Mattei</name>
+   <email>info@matteomattei.com</email>
+ </author>
+ {{- range $posts }}
+ <entry>
+   <title>{{ .Title }}</title>
+   <link href="{{ .Permalink }}"/>
+   <published>{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}</published>
+   <updated>{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</updated>
+   <id>{{ .Permalink }}</id>
+   <content type="html">{{ .Content | transform.XMLEscape }}</content>
+   <author>
+     <name>Matteo Mattei</name>
+     <uri>{{ "about/" | absURL }}</uri>
+   </author>
+ </entry>
+ {{- end }}
+</feed>

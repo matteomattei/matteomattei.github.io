@@ -1,0 +1,9 @@
+[
+  {
+    "id": "2802108218",
+    "parent": null,
+    "name": "Asd Asd",
+    "date": "2016-07-25T13:03:47Z",
+    "html": "<p>Hi, I'm trying to follow your instructions to make a static wget (will be used in a toolbox/script to install custom firmwares in ARM embedded devices) but I'm not sure about what you mean with the first part.</p><p>\"You need openssl and zlib already present in the current $ROOTPATH directory with related libraries and included respectively inside libs and include folders.\"</p><p>you mean them already compiled? and how do I find out what are the \"related libraries\"?</p><p>Thanks for any answer.</p>"
+  }
+]

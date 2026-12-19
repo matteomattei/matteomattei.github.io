@@ -1,0 +1,366 @@
+[
+  {
+    "id": "2167143800",
+    "parent": null,
+    "name": "twixi",
+    "date": "2015-07-31T13:26:47Z",
+    "html": "<p>tlk</p>"
+  },
+  {
+    "id": "2167305212",
+    "parent": null,
+    "name": "twixi",
+    "date": "2015-07-31T15:03:02Z",
+    "html": "<p>script backup my folders in tar, but not upload!</p>"
+  },
+  {
+    "id": "2167704827",
+    "parent": "2167305212",
+    "name": "Matteo Mattei",
+    "date": "2015-07-31T18:49:58Z",
+    "html": "<p>Try to remove \"&amp;&gt; /dev/null\" in line 46and see if MegaFuse reports an error...</p>"
+  },
+  {
+    "id": "2275356150",
+    "parent": null,
+    "name": "uama2397",
+    "date": "2015-09-26T15:33:41Z",
+    "html": "<p>Hi, sorry for the noob question and for my English (not main language), but I'm still getting to know Linux. I'm using ubuntu server and have managed to follow your instructions. However, when I start the MegaFuse in /home/user/Megafuse with the ./Megafuse command, and enter the information (user/password/path) the program starts, tells me that it has found the folders etc but does not let me check the content. When I try and access the folder which I specified at the time of executing the program the folder is gone. I normally use ssh to alter the server and use a mac to copy items on the folders. Am I correct to assume that with MegaFuse I would be able to see the folders in whatever computer I needed?</p><p>What I am trying to do  is to upload files on the ubuntu server to Mega using a third computer (mac OS or Windows). Is it possible?</p><p>Thank you so much. Cheers</p>"
+  },
+  {
+    "id": "2278934872",
+    "parent": "2275356150",
+    "name": "Matteo Mattei",
+    "date": "2015-09-28T20:43:41Z",
+    "html": "<p>Probably I don't well understand what you are trying to do... however megafuse uses the storage of <a href=\"http://Mega.co.nz\" rel=\"nofollow ugc\">Mega.co.nz</a> with its directory structure. So it is not important from which pc you are trying to connect it to (windows/linux/macosx). What you will see will be always the structure of the files on your <a href=\"http://Mega.co.nz\" rel=\"nofollow ugc\">Mega.co.nz</a> share.</p>"
+  },
+  {
+    "id": "2278950678",
+    "parent": "2278934872",
+    "name": "uama2397",
+    "date": "2015-09-28T20:49:05Z",
+    "html": "<p>thanks</p>"
+  },
+  {
+    "id": "2325115837",
+    "parent": null,
+    "name": "Luis Urbina",
+    "date": "2015-10-24T21:20:22Z",
+    "html": "<p>Hi Matteo, thanks for your post!, excelent!</p><p>Matt, I have a VPS with Debian 7 x64 and follow your receipt and works fine!, but when I try to make backup with megafuse and not receive answer from the server, I remove \"&amp;&gt; /dev/null\" in line 46 of <a href=\"http://megafusebackup.sh\" rel=\"nofollow ugc\">megafusebackup.sh</a> and try again and only receive this:</p><p>root@srv1:~# nano <a href=\"http://megafusebackup.sh\" rel=\"nofollow ugc\">megafusebackup.sh</a><br>root@srv1:~# sh <a href=\"http://megafusebackup.sh\" rel=\"nofollow ugc\">megafusebackup.sh</a><br><a href=\"http://megafusebackup.sh\" rel=\"nofollow ugc\">megafusebackup.sh</a>: line 46: /root/MegaFuse: Is a directory<br>^C<br>You have new mail in /var/mail/root<br>root@srv1:~# pwd<br>/root<br>root@srv1:~#</p><p>How I can read this new mail? and how I can resolve this?</p><p>The another option works fine, but I think that MegaFuse maybe better.<br>Thanks.</p>"
+  },
+  {
+    "id": "2327546773",
+    "parent": "2325115837",
+    "name": "Matteo Mattei",
+    "date": "2015-10-26T16:01:49Z",
+    "html": "<p>On line 46 make sure to use the path of MegaFuse application and not the directory that contains it... (/root/MegaFuse/MegaFuse might work with your installation).<br>Let me know.</p>"
+  },
+  {
+    "id": "2331786486",
+    "parent": null,
+    "name": "Luis Urbina",
+    "date": "2015-10-28T20:00:50Z",
+    "html": "<p>Hi Matteo,</p><p>The installation with megatools 1.9.95 dosen't work, but with 1.9.94 works fine!.</p><p>In my server with Debian 8, the instalation without MegaFuse works fine, but when I try to do with MegaFuse, give me this errors:</p><p>When I try to do step 1: install megafuse this happen:</p><p>root@srv1:/# apt-get install libcrypto++-dev libcurl4-openssl-dev libdb5.1++-dev libfreeimage-dev libreadline-dev libfuse-dev make<br>Reading package lists... Done<br>Building dependency tree<br>Reading state information... Done<br>Package libdb5.1++-dev is not available, but is referred to by another package.<br>This may mean that the package is missing, has been obsoleted, or<br>is only available from another source<br>E: Package 'libdb5.1++-dev' has no installation candidate</p><p>Step 2: Download Megafuse this happend<br>root@srv1:/# git clone <a href=\"https://github.com/matteoserva/MegaFuse\" rel=\"nofollow ugc\">https://github.com/matteose...</a><br>Cloning into 'MegaFuse'...<br>remote: Counting objects: 796, done.<br>remote: Total 796 (delta 0), reused 0 (delta 0), pack-reused 796<br>Receiving objects: 100% (796/796), 331.44 KiB | 0 bytes/s, done.<br>Resolving deltas: 100% (565/565), done.<br>Checking connectivity... done.<br>root@srv1:/# cd MegaFuse<br>root@srv1:/MegaFuse# make<br>g++ -I inc -I /usr/include/cryptopp -I sdk -std=c++0x -O0 -g -fstack-protector-all -Wall  -D_FILE_OFFSET_BITS=64 -I/usr/include/fuse  -D_GLIBCXX_DEBUG  -c src/MegaFuseApp.cpp -o src/MegaFuseApp.o<br>In file included from src/MegaFuseApp.cpp:7:0:<br>sdk/megacrypto.h:24:22: fatal error: cryptlib.h: No such file or directory<br>#include &lt;cryptlib.h&gt;<br>^<br>compilation terminated.</p><p>Makefile:43: recipe for target 'src/MegaFuseApp.o' failed<br>make: *** [src/MegaFuseApp.o] Error 1</p><p>Do you have any idea?<br>Thanks.</p>"
+  },
+  {
+    "id": "2333016358",
+    "parent": "2331786486",
+    "name": "Matteo Mattei",
+    "date": "2015-10-29T13:53:03Z",
+    "html": "<p>libdb5.1++-dev is not available in debian 8.<br>Install libdb5.3++-dev instead.</p>"
+  },
+  {
+    "id": "2333822210",
+    "parent": "2327546773",
+    "name": "Luis Urbina",
+    "date": "2015-10-29T21:49:28Z",
+    "html": "<p>Hi Matteo, I made this change in the script and received this:</p><p>root@srv1:~# sh /root/<a href=\"http://megafusebackup.sh\" rel=\"nofollow ugc\">megafusebackup.sh</a><br>Echo added calling Megafuse<br>ss /root/.megafuse.conf<br>caricata la variabile USERNAME con il valore myMegaUsername<br>caricata la variabile PASSWORD con il valore myMegaPassword<br>caricata la variabile MOUNTPOINT con il valore /mnt<br>66 files and 14 folders added or updated<br>1 user received or updated<br>[17:12:44] MegaFuse is ready<br>fuse: device not found, try 'modprobe fuse' first</p><p>And 15 minutes later not respond.</p><p>Later I wrote the command modprobe fuse and give me this error<br>root@srv1:~# modprobe fuse<br>modprobe: ERROR: ../libkmod/libkmod.c:508 kmod_lookup_alias_from_builtin_file() could not open builtin file '/lib/modules/3.16.0-042stab093.5/modules.builtin.bin'<br>modprobe: FATAL: Module fuse not found.</p><p>What can be happend?<br>Thanks you so much!.</p>"
+  },
+  {
+    "id": "2334364573",
+    "parent": "2333822210",
+    "name": "Matteo Mattei",
+    "date": "2015-10-30T07:48:14Z",
+    "html": "<p>This is what I have on my debian 7 VPS:</p><p>root@debian:~# cat /etc/debian_version <br>7.8</p><p>root@debian:~# locate fuse.ko<br>/lib/modules/3.2.0-4-amd64/kernel/fs/fuse/fuse.ko</p><p>root@debian:~# dpkg -l | grep fuse<br>ii  fuse                                  2.9.0-2+deb7u1                     amd64        Filesystem in Userspace<br>ii  libfuse-dev                           2.9.0-2+deb7u1                     amd64        Filesystem in Userspace (development)<br>ii  libfuse2:amd64                        2.9.0-2+deb7u1                     amd64        Filesystem in Userspace (library)</p><p>root@debian:~# uname -a<br>Linux debian 3.2.0-4-amd64 #1 SMP Debian 3.2.65-1 x86_64 GNU/Linux</p><p>root@debian:~# modprobe fuse<br>root@debian:~# lsmod | grep fuse<br>fuse                   62012  1</p><p>Please check your and see what are the differences</p>"
+  },
+  {
+    "id": "2334581309",
+    "parent": "2334364573",
+    "name": "Luis Urbina",
+    "date": "2015-10-30T12:07:24Z",
+    "html": "<p>Hi</p><p>Ok, I follow your steps and give this:</p><p>root@srv1:~#  cat /etc/debian_version<br>8.2</p><p>root@srv1:~# locate fuse.ko<br>-bash: locate: command not found</p><p>root@srv1:~# dpkg -l | grep fuse<br>ii  libfuse-dev                       2.9.3-15+deb8u1              amd64        Filesystem in Userspace (development)<br>ii  libfuse2:amd64                    2.9.3-15+deb8u1              amd64        Filesystem in Userspace (library)</p><p>root@srv1:~# uname -a<br>Linux srv1 3.16.0-042stab093.5 #1 SMP Wed Sep 10 17:39:49 MSK 2014 x86_64 GNU/Linux</p><p>root@srv1:~# modprobe fuse<br>modprobe: ERROR: ../libkmod/libkmod.c:508 kmod_lookup_alias_from_builtin_file() could not open builtin file '/lib/modules/3.16.0-042stab093.5/modules.builtin.bin'</p><p>modprobe: FATAL: Module fuse not found.<br>root@srv1:~#  lsmod | grep fuse</p><p>I see that the fuse.ko file was not found and modprobe fuse give me Error and lsmod | grep fuse don't produce anything. <br>Any idea?<br>thanks.</p>"
+  },
+  {
+    "id": "2334669318",
+    "parent": "2334581309",
+    "name": "Matteo Mattei",
+    "date": "2015-10-30T13:17:24Z",
+    "html": "<p>OK so you are using debian 8... this is the list of the same commands on my Debian 8 VPS:</p><p>root@web2:~# cat /etc/debian_version<br>8.2</p><p>root@web2:~# locate fuse.ko<br>/lib/modules/3.16.0-0.bpo.4-amd64/kernel/fs/fuse/fuse.ko<br>/lib/modules/3.16.0-4-amd64/kernel/fs/fuse/fuse.ko</p><p>root@web2:~# dpkg -l | grep fuse<br>ii  libfuse-dev                      2.9.3-15+deb8u1              amd64        Filesystem in Userspace (development)<br>ii  libfuse2:amd64                   2.9.3-15+deb8u1              amd64        Filesystem in Userspace (library)</p><p>root@web2:~# uname -a<br>Linux web2 3.16.0-4-amd64 #1 SMP Debian 3.16.7-ckt11-1+deb8u3 (2015-08-04) x86_64 GNU/Linux</p><p>root@web2:~# modprobe fuse<br>root@web2:~# lsmod | grep fuse<br>fuse                   83350  1</p><p>I see that you don't have a kernel coming from Debian repos... probably your VPS is using it's own kernel that does not have support for fuse.</p>"
+  },
+  {
+    "id": "2334900443",
+    "parent": "2334669318",
+    "name": "Luis Urbina",
+    "date": "2015-10-30T15:46:55Z",
+    "html": "<p>How I can try to install a kernel of debian from repos?</p><p>I try this:</p><p>root@srv1:~# whereis fuse<br>fuse: /usr/include/fuse /usr/include/fuse.h</p><p>root@srv1:~# ls /usr/include/fuse<br>/usr/include/fuse:<br>cuse_lowlevel.h       fuse_common.h  fuse.h                  fuse_lowlevel.h<br>fuse_common_compat.h  fuse_compat.h  fuse_lowlevel_compat.h  fuse_opt.h</p><p>root@srv1:~# apt-get update<br>Hit <a href=\"http://security.debian.org\" rel=\"nofollow ugc\">http://security.debian.org</a> jessie/updates InRelease<br>Ign <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie InRelease<br>Hit <a href=\"http://security.debian.org\" rel=\"nofollow ugc\">http://security.debian.org</a> jessie/updates/main amd64 Packages<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie-updates InRelease<br>Hit <a href=\"http://security.debian.org\" rel=\"nofollow ugc\">http://security.debian.org</a> jessie/updates/contrib amd64 Packages<br>Hit <a href=\"http://security.debian.org\" rel=\"nofollow ugc\">http://security.debian.org</a> jessie/updates/non-free amd64 Packages<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie Release.gpg<br>Hit <a href=\"http://security.debian.org\" rel=\"nofollow ugc\">http://security.debian.org</a> jessie/updates/contrib Translation-en<br>Hit <a href=\"http://security.debian.org\" rel=\"nofollow ugc\">http://security.debian.org</a> jessie/updates/main Translation-en<br>Get:1 <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie-updates/main amd64 Packages/DiffIndex [367 B]<br>Hit <a href=\"http://security.debian.org\" rel=\"nofollow ugc\">http://security.debian.org</a> jessie/updates/non-free Translation-en<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie-updates/contrib amd64 Packages<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie-updates/non-free amd64 Packages<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie-updates/contrib Translation-en<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie-updates/main Translation-en<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie-updates/non-free Translation-en<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie Release<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie/main amd64 Packages<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie/contrib amd64 Packages<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie/non-free amd64 Packages<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie/contrib Translation-en<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie/main Translation-en<br>Hit <a href=\"http://ftp.debian.org\" rel=\"nofollow ugc\">http://ftp.debian.org</a> jessie/non-free Translation-en<br>Fetched 367 B in 3s (111 B/s)<br>Reading package lists... Done</p><p>root@srv1:~# apt-get install linux-source<br>Reading package lists... Done<br>Building dependency tree<br>Reading state information... Done<br>The following extra packages will be installed:<br>bc linux-source-3.16<br>Suggested packages:<br>libncurses-dev ncurses-dev libqt4-dev<br>The following NEW packages will be installed:<br>bc linux-source linux-source-3.16<br>0 upgraded, 3 newly installed, 0 to remove and 23 not upgraded.<br>Need to get 83.7 MB of archives.<br>After this operation, 83.9 MB of additional disk space will be used.<br>Do you want to continue? [Y/n] y<br>Get:1 <a href=\"http://security.debian.org/\" rel=\"nofollow ugc\">http://security.debian.org/</a> jessie/updates/main linux-source-3.16 all 3.16                           .7-ckt11-1+deb8u5 [83.6 MB]<br>Get:2 <a href=\"http://ftp.debian.org/debian/\" rel=\"nofollow ugc\">http://ftp.debian.org/debian/</a> jessie/main bc amd64 1.06.95-9 [103 kB]<br>Get:3 <a href=\"http://ftp.debian.org/debian/\" rel=\"nofollow ugc\">http://ftp.debian.org/debian/</a> jessie/main linux-source all 3.16+63 [5,014                            B]<br>Fetched 83.7 MB in 8s (9,496 kB/s)<br>debconf: delaying package configuration, since apt-utils is not installed<br>Selecting previously unselected package bc.<br>(Reading database ... 46648 files and directories currently installed.)<br>Preparing to unpack .../bc_1.06.95-9_amd64.deb ...<br>Unpacking bc (1.06.95-9) ...<br>Selecting previously unselected package linux-source-3.16.<br>Preparing to unpack .../linux-source-3.16_3.16.7-ckt11-1+deb8u5_all.deb ...<br>Unpacking linux-source-3.16 (3.16.7-ckt11-1+deb8u5) ...<br>Selecting previously unselected package linux-source.<br>Preparing to unpack .../linux-source_3.16+63_all.deb ...<br>Unpacking linux-source (3.16+63) ...<br>Processing triggers for man-db (2.7.0.2-5) ...<br>Processing triggers for install-info (5.2.0.dfsg.1-6) ...<br>Setting up bc (1.06.95-9) ...<br>Setting up linux-source-3.16 (3.16.7-ckt11-1+deb8u5) ...<br>Setting up linux-source (3.16+63) ...<br>root@srv1:~# apt-cache search linux-headers-$(uname -r)<br>root@srv1:~# apt-get install linux-headers-$(uname -r)<br>Reading package lists... Done<br>Building dependency tree<br>Reading state information... Done<br>E: Unable to locate package linux-headers-3.16.0-042stab093.5<br>E: Couldn't find any package by regex 'linux-headers-3.16.0-042stab093.5'<br>root@srv1:~# apt-get install dpkg-dev<br>Reading package lists... Done<br>Building dependency tree<br>Reading state information... Done<br>dpkg-dev is already the newest version.<br>dpkg-dev set to manually installed.<br>0 upgraded, 0 newly installed, 0 to remove and 23 not upgraded.<br>root@srv1:~# apt-get source linux-image-$(uname -r)<br>Reading package lists... Done<br>Building dependency tree<br>Reading state information... Done<br>E: You must put some 'source' URIs in your sources.list<br>root@srv1:~# sudo apt-cache search linux-image<br>linux-headers-3.16.0-4-amd64 - Header files for Linux 3.16.0-4-amd64<br>linux-image-3.16.0-4-amd64 - Linux 3.16 for 64-bit PCs<br>linux-image-3.16.0-4-amd64-dbg - Debugging symbols for Linux 3.16.0-4-amd64<br>linux-image-amd64 - Linux for 64-bit PCs (meta-package)<br>linux-image-amd64-dbg - Debugging symbols for Linux amd64 configuration (meta-pa                           ckage)<br>nvidia-kernel-3.16.0-4-amd64 - NVIDIA binary kernel module for Linux 3.16.0-4-am                           d64<br>root@srv1:~# sudo apt-get install linux-image-3.16-3-amd64<br>Reading package lists... Done<br>Building dependency tree<br>Reading state information... Done<br>E: Unable to locate package linux-image-3.16-3-amd64<br>E: Couldn't find any package by regex 'linux-image-3.16-3-amd64'<br>root@srv1:~# sudo apt-get install linux-image-3.16-3<br>Reading package lists... Done<br>Building dependency tree<br>Reading state information... Done<br>E: Unable to locate package linux-image-3.16-3<br>E: Couldn't find any package by regex 'linux-image-3.16-3'<br>root@srv1:~# aptitude install linux-image-amd64<br>-bash: aptitude: command not found<br>root@srv1:~# deb <a href=\"http://ftp.us.debian.org/debian/\" rel=\"nofollow ugc\">http://ftp.us.debian.org/de...</a> jessie main<br>-bash: deb: command not found<br>root@srv1:~# apt-cache search linux-headers<br>linux-headers-3.16.0-4-all - All header files for Linux 3.16 (meta-package)<br>linux-headers-3.16.0-4-all-amd64 - All header files for Linux 3.16 (meta-package                           )<br>linux-headers-3.16.0-4-amd64 - Header files for Linux 3.16.0-4-amd64<br>linux-headers-3.16.0-4-common - Common header files for Linux 3.16.0-4<br>linux-headers-amd64 - Header files for Linux amd64 configuration (meta-package)<br>root@srv1:~# sudo apt-get install linux-image-3.16-0-4-all<br>Reading package lists... Done<br>Building dependency tree<br>Reading state information... Done<br>E: Unable to locate package linux-image-3.16-0-4-all<br>E: Couldn't find any package by regex 'linux-image-3.16-0-4-all'<br>root@srv1:~# sudo apt-get install linux-headers-3.16-0-4-all<br>Reading package lists... Done<br>Building dependency tree<br>Reading state information... Done<br>E: Unable to locate package linux-headers-3.16-0-4-all<br>E: Couldn't find any package by regex 'linux-headers-3.16-0-4-all'</p><p>I think that something else maybe happend, I am newby with linux but I am learning searching on Internet, Do you have any idea?<br>Thx</p>"
+  },
+  {
+    "id": "2335542230",
+    "parent": "2334900443",
+    "name": "Matteo Mattei",
+    "date": "2015-10-30T21:06:35Z",
+    "html": "<p>As I said, it is very probable that your VPS provider is using its own kernel and does not allow to install other kernels... I would suggest to check with your hosting company if changing the kernel is possible or not.</p>"
+  },
+  {
+    "id": "2345851900",
+    "parent": null,
+    "name": "Luis Urbina",
+    "date": "2015-11-06T14:51:38Z",
+    "html": "<p>Hi Matteo</p><p>The script to make a backup on Mega work fine, but not delete a 7 days old files.</p><p>I has received all days an server email to root for an error with script of <a href=\"http://megabackup.sh\" rel=\"nofollow ugc\">megabackup.sh</a> in 47 line, I copied a received email:</p><p>From r***@srv1.XXXXX.com Mon Nov  2 02:17:37 2015<br>X-Original-To: r***@srv1.XXXXX.com<br>X-Virus-Scanned: Debian amavisd-new at <a href=\"http://srv1.XXXX.com\" rel=\"nofollow ugc\">srv1.XXXX.com</a><br>From: r***@srv1.XXXX.com (Cron Daemon)<br>To: r***@srv1.XXXX.xom<br>Subject: Cron &lt;root@srv1&gt; /root/<a href=\"http://megabackup.sh\" rel=\"nofollow ugc\">megabackup.sh</a> 2&gt;&amp;1 &gt; /dev/null<br>MIME-Version: 1.0<br>Content-Type: text/plain; charset=UTF-8<br>Content-Transfer-Encoding: 8bit<br>X-Cron-Env: &lt;shell= bin=\"\" sh=\"\"&gt;<br>X-Cron-Env: &lt;path= usr=\"\" local=\"\" sbin:=\"\" usr=\"\" local=\"\" bin:=\"\" sbin:=\"\" bin:=\"\" usr=\"\" sbin:=\"\" usr=\"\" bin=\"\"&gt;<br>X-Cron-Env: &lt;home= root=\"\"&gt;<br>X-Cron-Env: &lt;logname=root&gt;<br>Date: Mon,  2 Nov 2015 02:17:36 <br>tar: clients/client2/web2/dev/log: socket ignored<br>tar: clients/client1/web8/dev/log: socket ignored<br>/root/<a href=\"http://megabackup.sh\" rel=\"nofollow ugc\">megabackup.sh</a>: line 47: dbus-launch: command not found<br>kill: usage: kill [-s sigspec | -n signum | -sigspec] pid | jobspec ... or kill -l [sigspec]</p><p>Tanti Grazie</p>"
+  },
+  {
+    "id": "2346142940",
+    "parent": "2345851900",
+    "name": "Matteo Mattei",
+    "date": "2015-11-06T17:48:20Z",
+    "html": "<p>You don't have \"dbus-launch\" application...<br>In this case I think you can comment that line.</p>"
+  },
+  {
+    "id": "2403638808",
+    "parent": null,
+    "name": "Ivan",
+    "date": "2015-12-10T19:41:48Z",
+    "html": "<p>Porblem install in Centos 7:</p><p>/usr/include/fuse/fuse_common.h:33:2: error: #error Please add -D_FILE_OFFSET_BITS=64 to your compile flags!</p><p> #error Please add -D_FILE_OFFSET_BITS=64 to your compile flags!</p>"
+  },
+  {
+    "id": "2403646940",
+    "parent": null,
+    "name": "Ivan Oliveira",
+    "date": "2015-12-10T19:46:34Z",
+    "html": "<p>Problem install in Centos 7</p><p>/usr/include/fuse/fuse_common.h:33:2: error: #error Please add -D_FILE_OFFSET_BITS=64 to your compile flags!</p><p> #error Please add -D_FILE_OFFSET_BITS=64 to your compile flags!</p>"
+  },
+  {
+    "id": "2403773968",
+    "parent": "2403646940",
+    "name": "Matteo Mattei",
+    "date": "2015-12-10T20:56:33Z",
+    "html": "<p>Try with:<br>CXXFLAGS=\"-D_FILE_OFFSET_BiTS=64\" CFLAGS=\"-D_FILE_OFFSET_BiTS=64\" make</p>"
+  },
+  {
+    "id": "2404647529",
+    "parent": "2403773968",
+    "name": "Ivan Oliveira",
+    "date": "2015-12-11T12:29:03Z",
+    "html": "<p>The version is: <br>CentOS Linux release 7.1.1503 (Core)</p>"
+  },
+  {
+    "id": "2404952802",
+    "parent": "2403773968",
+    "name": "Ivan Oliveira",
+    "date": "2015-12-11T16:19:37Z",
+    "html": "<p>The error persists :</p><p>CXXFLAGS=\"-D_FILE_OFFSET_BiTS=64\" CFLAGS=\"-D_FILE_OFFSET_BiTS=64\" make</p><p>Package libcurl was not found in the pkg-config search path.</p><p>Perhaps you should add the directory containing `libcurl.pc'</p><p>to the PKG_CONFIG_PATH environment variable</p><p>No package 'libcurl' found</p><p>g++ -I inc -I /usr/include/cryptopp -I sdk -std=c++0x -O0 -g -fstack-protector-all -Wall   -D_GLIBCXX_DEBUG  -c src/MegaFuseApp.cpp -o src/MegaFuseApp.o</p><p>In file included from /usr/include/fuse/fuse.h:26:0,</p><p>                 from /usr/include/fuse.h:9,</p><p>                 from inc/megafusemodel.h:7,</p><p>                 from src/MegaFuseApp.cpp:9:</p><p>/usr/include/fuse/fuse_common.h:33:2: error: #error Please add -D_FILE_OFFSET_BITS=64 to your compile flags!</p><p> #error Please add -D_FILE_OFFSET_BITS=64 to your compile flags!</p>"
+  },
+  {
+    "id": "2405010185",
+    "parent": "2404952802",
+    "name": "Matteo Mattei",
+    "date": "2015-12-11T16:56:23Z",
+    "html": "<p>Look at this link <a href=\"https://github.com/tialaramex/sparql-query/issues/4\" rel=\"nofollow ugc\">https://github.com/tialaram...</a> for CentOS specific issue with libcurl</p>"
+  },
+  {
+    "id": "2405284119",
+    "parent": "2405010185",
+    "name": "Ivan Oliveira",
+    "date": "2015-12-11T19:48:22Z",
+    "html": "<p>Thanks, I worked installed the lib-curl</p>"
+  },
+  {
+    "id": "2448328169",
+    "parent": null,
+    "name": "Key",
+    "date": "2016-01-09T13:52:21Z",
+    "html": "<p>Thanks for this tutorial. I'm a newbie and i tried it on Ubuntu 14.04.3. There is problem with backup. I'm getting this error.</p><p>tar: <a href=\"http://domain.com/public_html/wp-content:\" rel=\"nofollow ugc\">domain.com/public_html/wp-c...</a> file changed as we read it<br><a href=\"http://megafusebackup.sh\" rel=\"nofollow ugc\">megafusebackup.sh</a>: 46: <a href=\"http://megafusebackup.sh\" rel=\"nofollow ugc\">megafusebackup.sh</a>: /root/MegaFuse: Permission denied</p><p>Script created backup for all databases and 2 other domains which are not active but I think this one website cache plugin is creating files on new visits and script stop working because of this, while process is still running in terminal. I tried it twice and same result.</p><p>And how can i check if my username and password is properly connected with mega?</p><p>Thanks</p>"
+  },
+  {
+    "id": "2449205320",
+    "parent": "2448328169",
+    "name": "Matteo Mattei",
+    "date": "2016-01-10T01:10:33Z",
+    "html": "<p>\"Permission denied\" means that you are executing the script with a wrong user. Try to become root (sudo -i) and then retry.<br>Let me know if you have other errors.</p>"
+  },
+  {
+    "id": "2449435542",
+    "parent": "2449205320",
+    "name": "Key",
+    "date": "2016-01-10T04:41:37Z",
+    "html": "<p>I'm logged in as root and just tried it with sudo -i as well but same error on the same spot again (around 600MB size backup of this particular domain).</p><p>root@23:~# sudo -i sh <a href=\"http://megafusebackup.sh\" rel=\"nofollow ugc\">megafusebackup.sh</a><br>tar: <a href=\"http://domain.com/public_html/wp-content:\" rel=\"nofollow ugc\">domain.com/public_html/wp-c...</a> file changed as we read it<br><a href=\"http://megafusebackup.sh\" rel=\"nofollow ugc\">megafusebackup.sh</a>: 46: <a href=\"http://megafusebackup.sh\" rel=\"nofollow ugc\">megafusebackup.sh</a>: /root/MegaFuse: Permission denied</p><p>Any other suggestion?</p><p>Thanks</p>"
+  },
+  {
+    "id": "2503845336",
+    "parent": null,
+    "name": "Manu",
+    "date": "2016-02-09T06:33:51Z",
+    "html": "<p>Hi,</p><p>Thanks for your tutorial. I'm using Centos 6 64bit and when i try to compile I get this error:</p><p>[root@sv1 MegaFuse]# make</p><p>g++ -I inc -I /usr/include/cryptopp -I sdk -std=c++0x -O0 -g -fstack-protector-all -Wall  -D_FILE_OFFSET_BITS=64 -I/usr/include/fuse   -D_GLIBCXX_DEBUG  -c src/MegaFuseApp.cpp -o src/MegaFuseApp.o</p><p>src/MegaFuseApp.cpp: In member function 'virtual void MegaFuseApp::transfer_update(int, m_off_t, m_off_t, dstime)':</p><p>src/MegaFuseApp.cpp:363: warning: comparison between signed and unsigned integer expressions</p><p>In file included from /usr/include/cryptopp/modes.h:12,</p><p>                 from sdk/megacrypto.h:25,</p><p>                 from src/MegaFuseApp.cpp:7:</p><p>/usr/include/cryptopp/algparam.h: In constructor 'CryptoPP::ConstByteArrayParameter::ConstByteArrayParameter(const T&amp;, bool) [with T = std::basic_string&lt;char, std::char_traits&lt;char=\"\"&gt;, std::allocator&lt;char&gt; &gt;]':</p><p>/usr/include/cryptopp/filters.h:793:   instantiated from here</p><p>/usr/include/cryptopp/algparam.h:26: warning: unused variable 'cryptopp_assert_26'</p><p>In file included from /usr/include/cryptopp/modes.h:12,</p><p>                 from sdk/megacrypto.h:25,</p><p>                 from src/MegaFuseApp.cpp:7:</p><p>/usr/include/cryptopp/algparam.h: In member function 'void CryptoPP::AlgorithmParametersTemplate&lt;t&gt;::MoveInto(void*) const [with T = CryptoPP::RandomNumberGenerator*]':</p><p>src/MegaFuseApp.cpp:380:   instantiated from here</p><p>/usr/include/cryptopp/algparam.h:322: warning: unused variable 'p'</p><p>/usr/include/cryptopp/misc.h: At global scope:</p><p>/usr/include/cryptopp/misc.h:548: warning: 'std::string CryptoPP::StringNarrow(const wchar_t*, bool)' defined but not used</p><p>g++ -I inc -I /usr/include/cryptopp -I sdk -std=c++0x -O0 -g -fstack-protector-all -Wall  -D_FILE_OFFSET_BITS=64 -I/usr/include/fuse   -D_GLIBCXX_DEBUG  -c src/file_cache_row.cpp -o src/file_cache_row.o</p><p>src/file_cache_row.cpp: In static member function 'static int CacheManager::numChunks(size_t)':</p><p>src/file_cache_row.cpp:71: error: 'ceil' was not declared in this scope</p><p>In file included from /usr/include/cryptopp/modes.h:12,</p><p>                 from sdk/megacrypto.h:25,</p><p>                 from sdk/megaclient.h:23,</p><p>                 from src/file_cache_row.cpp:10:</p><p>/usr/include/cryptopp/algparam.h: In constructor 'CryptoPP::ConstByteArrayParameter::ConstByteArrayParameter(const T&amp;, bool) [with T = std::basic_string&lt;char, std::char_traits&lt;char=\"\"&gt;, std::allocator&lt;char&gt; &gt;]':</p><p>/usr/include/cryptopp/filters.h:793:   instantiated from here</p><p>/usr/include/cryptopp/algparam.h:26: warning: unused variable 'cryptopp_assert_26'</p><p>In file included from /usr/include/cryptopp/modes.h:12,</p><p>                 from sdk/megacrypto.h:25,</p><p>                 from sdk/megaclient.h:23,</p><p>                 from src/file_cache_row.cpp:10:</p><p>/usr/include/cryptopp/algparam.h: In member function 'void CryptoPP::AlgorithmParametersTemplate&lt;t&gt;::MoveInto(void*) const [with T = CryptoPP::RandomNumberGenerator*]':</p><p>src/file_cache_row.cpp:155:   instantiated from here</p><p>/usr/include/cryptopp/algparam.h:322: warning: unused variable 'p'</p><p>/usr/include/cryptopp/misc.h: At global scope:</p><p>/usr/include/cryptopp/misc.h:548: warning: 'std::string CryptoPP::StringNarrow(const wchar_t*, bool)' defined but not used</p><p>make: *** [src/file_cache_row.o] Error 1</p><p>I've not any idea why.</p>"
+  },
+  {
+    "id": "2504092649",
+    "parent": "2503845336",
+    "name": "Matteo Mattei",
+    "date": "2016-02-09T11:38:24Z",
+    "html": "<p>The first error seems \"src/file_cache_row.cpp:71: error: 'ceil' was not declared in this scope\".<br>ceil is a function included in math.h that should be part of glibc.</p><p>Did you already see if a similar issue is reported in the \"known issues\" page <a href=\"https://github.com/matteoserva/MegaFuse/issues\" rel=\"nofollow ugc\">https://github.com/matteose...</a> ?</p>"
+  },
+  {
+    "id": "2659405228",
+    "parent": "2167143800",
+    "name": "Allen",
+    "date": "2016-05-05T06:09:05Z",
+    "html": "<p>make<br>g++ -I inc -I /usr/include/cryptopp -I sdk -std=c++0x -O0 -g -fstack-protector-all -Wall  -D_FILE_OFFSET_BITS=64 -I/usr/include/fuse   -D_GLIBCXX_DEBUG  -c src/MegaFuse.cpp -o src/MegaFuse.o<br>src/MegaFuse.cpp:15:20: fatal error: db_cxx.h: No such file or directory<br> #include &lt;db_cxx.h&gt;<br>                    ^<br>compilation terminated.<br>make: *** [src/MegaFuse.o] Error 1</p><p>centos 7 wtf?)</p>"
+  },
+  {
+    "id": "2660537693",
+    "parent": "2659405228",
+    "name": "Matteo Mattei",
+    "date": "2016-05-05T19:58:58Z",
+    "html": "<p>You need libdb5.1++-dev. I don't know in CentOS 7 how that package is called...</p>"
+  },
+  {
+    "id": "2742382346",
+    "parent": null,
+    "name": "krot4u",
+    "date": "2016-06-21T12:20:49Z",
+    "html": "<p>Can you help with this?<br> (Debian GNU/Linux 6.0)<br>Problem #1<br>/usr/bin/megasync --reload --no-progress -l /home -r /Root<br>megasync: cannot connect to X server<br>Problem #2<br>collect2: error: ld returned 1 exit status<br>Makefile:40: recipe for target 'MegaFuse' failed<br>make: *** [MegaFuse] Error 1<br>Thanx in advance!</p>"
+  },
+  {
+    "id": "2742630191",
+    "parent": "2742382346",
+    "name": "Matteo Mattei",
+    "date": "2016-06-21T15:07:12Z",
+    "html": "<p>You are probably using megasync (the official client that uses X) vs megatools.<br>I also have to highlight that the last version of megatools (1.9.97) does not have megasync tool any more. I will update the script using megacopy/megaput instead.</p>"
+  },
+  {
+    "id": "2754559739",
+    "parent": "2742630191",
+    "name": "krot4u",
+    "date": "2016-06-28T10:01:16Z",
+    "html": "<p>Thanx! This is megatools on headless debian actually. But there was megasync included.<br>I can not use megacopy becase it is add folders (create new copy) on destination every time I run it. But I need to sync between local and remote.</p>"
+  },
+  {
+    "id": "2894975365",
+    "parent": "2660537693",
+    "name": "Gerry Jr. Gohil",
+    "date": "2016-09-15T03:35:08Z",
+    "html": "<p>Hi sir matteo, can u post a sample script to backup postgresql database...</p>"
+  },
+  {
+    "id": "3141034472",
+    "parent": "2660537693",
+    "name": "berzas",
+    "date": "2017-02-07T00:22:53Z",
+    "html": "<p>Hi,</p><p>E: Package 'libdb5.1++-dev' has no installation candidate</p><p>I'm using Debian 8 instead I installed libdb5.3++-dev but when I try to compile Megafuse I get: Makefile:43: recipe for target 'src/MegaFuseApp.o' failed<br>make: *** [src/MegaFuseApp.o] Error 1</p><p>I tried: <a href=\"https://github.com/matteoserva/MegaFuse/issues/62#issuecomment-261684851\" rel=\"nofollow ugc\">https://github.com/matteose...</a><br>but couldn't find all those lines on misc.h</p><p>Can you point how to solve this? thanks</p>"
+  },
+  {
+    "id": "3141507578",
+    "parent": "3141034472",
+    "name": "Matteo Mattei",
+    "date": "2017-02-07T09:16:40Z",
+    "html": "<p>Try to look at this video <a href=\"https://www.youtube.com/watch?v=3QenWp0jNrE\" rel=\"nofollow ugc\">https://www.youtube.com/wat...</a></p>"
+  },
+  {
+    "id": "3165054784",
+    "parent": "2503845336",
+    "name": "Dylan B",
+    "date": "2017-02-20T09:46:04Z",
+    "html": "<p>I have same problem on Centos 6.x <br>error while loading shared libraries: libcrypto++.so.6: cannot open shared object file: No such file or directory<br>I'm trying to install libcrypto++.so.6 , but i could not find the source on internet</p>"
+  },
+  {
+    "id": "3290042625",
+    "parent": null,
+    "name": "philantro",
+    "date": "2017-05-05T13:53:00Z",
+    "html": "<p>Hi, how do I uninstall megafuse? megatools had an uninstall script that worked well.<br>With these instructions with megafuse, I can't seem to uninstall with \"sudo make uninstall\" from the install directory.</p><p>I'm also getting permission issues. Going to try to install via root with sudo su.<br>megafuse works for me, except for the permission. The folders and files get copied to the temporary folder, but won't execute over to mega. Could be because of the permission issues. I have no idea.</p><p>Any help would be appreciated.</p><p>Thanks.</p>"
+  },
+  {
+    "id": "3290202079",
+    "parent": "3290042625",
+    "name": "Matteo Mattei",
+    "date": "2017-05-05T15:35:48Z",
+    "html": "<p>I don't see the \"uninstall\" target in the Megafuse Makefile and I am not the author of Megafuse, anyway reading \"install\" target of the Makefile you can do the following to uninstall it:</p><p>rm -rf /usr/share/doc/MegaFuse<br>rm -f /lib/systemd/system/megafuse*<br>rm -f /usr/bin/MegaFuse</p><p>That should remove every trace of Megafuse from your pc.</p>"
+  },
+  {
+    "id": "3290304754",
+    "parent": "3290202079",
+    "name": "philantro",
+    "date": "2017-05-05T16:39:57Z",
+    "html": "<p>Thank you for the reply!<br>Also, thank you for this blog post!</p>"
+  },
+  {
+    "id": "3290309208",
+    "parent": "3290304754",
+    "name": "Matteo Mattei",
+    "date": "2017-05-05T16:42:46Z",
+    "html": "<p>You are welcome! ;-)</p>"
+  },
+  {
+    "id": "3328093450",
+    "parent": null,
+    "name": "Cabuli J.",
+    "date": "2017-05-28T00:43:12Z",
+    "html": "<p>Thanks for your helpful post. I successfully connected mega with megafuse. ( CentOS 7 )<br>I put some media files in mount point, but httpd can't show them up even though I set <br>httpd_use_fusefs on. Files in mount point still access denied. Any suggestion would be appreciated and thanks again.</p>"
+  },
+  {
+    "id": "3525985883",
+    "parent": null,
+    "name": "Michal Vaňo",
+    "date": "2017-09-20T09:24:34Z",
+    "html": "<p># make<br>g++ -I inc -I /usr/include/cryptopp -I sdk -std=c++0x -O0 -g -fstack-protector-all -Wall  -D_FILE_OFFSET_BITS=64 -I/usr/include/fuse   -D_GLIBCXX_DEBUG  -c src/MegaFuseApp.cpp -o src/MegaFuseApp.o<br>In file included from src/MegaFuseApp.cpp:7:0:<br>sdk/megacrypto.h:24:22: fatal error: cryptlib.h: No such file or directory<br> #include &lt;cryptlib.h&gt;<br>                      ^<br>compilation terminated.<br>make: *** [src/MegaFuseApp.o] Error 1</p><p>I got this issue on Centos 7 please help</p>"
+  },
+  {
+    "id": "3528753422",
+    "parent": "3525985883",
+    "name": "Matteo Mattei",
+    "date": "2017-09-21T19:20:14Z",
+    "html": "<p>Install \"cryptopp-devel\" and retry</p>"
+  },
+  {
+    "id": "3849974454",
+    "parent": null,
+    "name": "Daan Seegers",
+    "date": "2018-04-11T13:57:46Z",
+    "html": "<p>What is you only want to sync/backup /home/backup and nothing else :)?<br>We have zip files in the /home/backup</p>"
+  },
+  {
+    "id": "3850218820",
+    "parent": "3849974454",
+    "name": "Matteo Mattei",
+    "date": "2018-04-11T16:14:27Z",
+    "html": "<p>You have to adjust the script to backup only that folder... basically change WORKING_DIR with your folder (/home/backup) and remove all these sections:</p><p># Backup /etc folder<br># Backup MySQL<br># Backup domains</p><p>It should work...</p>"
+  },
+  {
+    "id": "4259475587",
+    "parent": null,
+    "name": "nasum",
+    "date": "2018-12-28T11:22:35Z",
+    "html": "<p>megafuse README file recommends using just about any linux sync app, unfortunatly rsync doesn't work with it. What are we supposed to use?</p>"
+  },
+  {
+    "id": "4303328294",
+    "parent": null,
+    "name": "Piotr",
+    "date": "2019-01-23T16:03:53Z",
+    "html": "<p>I got this, what is wrong?:<br>make: pkg-config: Command not found<br>g++<br> -I inc -I /usr/include/cryptopp -I sdk -std=c++0x -O0 -g <br>-fstack-protector-all -Wall   -D_GLIBCXX_DEBUG  -c src/MegaFuseApp.cpp <br>-o src/MegaFuseApp.o<br>In file included from /usr/include/fuse/fuse.h:26:0,<br>                 from /usr/include/fuse.h:9,<br>                 from inc/megafusemodel.h:7,<br>                 from src/MegaFuseApp.cpp:9:<br>/usr/include/fuse/fuse_common.h:33:2: error: #error Please add -D_FILE_OFFSET_BITS=64 to your compile flags!<br> #error Please add -D_FILE_OFFSET_BITS=64 to your compile flags!<br>  ^~~~~<br>src/MegaFuseApp.cpp: In member function ‘virtual void MegaFuseApp::transfer_update(int, m_off_t, m_off_t, dstime)’:<br>src/MegaFuseApp.cpp:360:46: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]</p><p> } else if(endChunk &gt; startChunk &amp;&amp; endChunk &lt; <br>it-&gt;second.availableChunks.size() &amp;&amp; <br>it-&gt;second.availableChunks[endChunk]) {<br>                                     ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>Makefile:43: recipe for target 'src/MegaFuseApp.o' failed<br>make: *** [src/MegaFuseApp.o] Error 1</p>"
+  },
+  {
+    "id": "4303482818",
+    "parent": "4303328294",
+    "name": "Matteo Mattei",
+    "date": "2019-01-23T17:31:46Z",
+    "html": "<p>You need some dependencies...<br>try with apt-get install build-essentials<br>or separately apt-get install pkg-config g++ (but then probably you will need more)</p>"
+  },
+  {
+    "id": "4916952952",
+    "parent": null,
+    "name": "Lex Luther",
+    "date": "2020-05-17T09:09:39Z",
+    "html": "<p>mysqldump: Couldn't execute 'show events': Cannot proceed, because event scheduler is disabled (1577)  for 1st version</p>"
+  }
+]

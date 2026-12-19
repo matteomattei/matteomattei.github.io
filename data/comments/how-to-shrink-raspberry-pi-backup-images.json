@@ -1,0 +1,79 @@
+[
+  {
+    "id": "3845695539",
+    "parent": null,
+    "name": "MisterPi",
+    "date": "2018-04-09T02:31:26Z",
+    "html": "<p>Thank you very much for simplifying my Raspberry-Pi-Life with this script.  I've done the shrinking process a couple of times successfully by hand but this is a huge help.  As I am not as concerned about file size as you, I may make a couple of changes to speed things up.  Or maybe not (don't fix what's not broken).<br>If we could only find a way to make dd run faster...<br>Greetings from Texas.</p>"
+  },
+  {
+    "id": "3846921351",
+    "parent": "3845695539",
+    "name": "Matteo Mattei",
+    "date": "2018-04-09T20:36:14Z",
+    "html": "<p>dd is known to be slow... but it is the only way to be sure to backup everything including the partition tables.<br>Another approach would be using rsync but in this case you will need to prepare the partitions (and the bootloader) before.</p>"
+  },
+  {
+    "id": "4131595707",
+    "parent": null,
+    "name": "Matteo Mattei",
+    "date": "2018-10-06T07:06:12Z",
+    "html": "<p>Thank you!</p>"
+  },
+  {
+    "id": "4174127882",
+    "parent": null,
+    "name": "damned",
+    "date": "2018-11-01T22:30:30Z",
+    "html": "<p>looks good..but i got this error</p><p>/dev/loop0: Non collegato inode 62626</p><p>/dev/loop0: INCONSISTENZA INASPETTATA: ESEGUIRE fsck MANUALMENTE.<br>        (es., senza le opzioni -a o -p)<br>ERROR: filesystem seems corrupted</p>"
+  },
+  {
+    "id": "4174505770",
+    "parent": "4174127882",
+    "name": "Matteo Mattei",
+    "date": "2018-11-02T05:28:15Z",
+    "html": "<p>It might be your filesystem is actually corrupted. Try to manually execute fsck as suggested before running the script.</p>"
+  },
+  {
+    "id": "4178635298",
+    "parent": "4174505770",
+    "name": "damned",
+    "date": "2018-11-04T23:28:15Z",
+    "html": "<p>did another backup image..now works..thanks!</p>"
+  },
+  {
+    "id": "4348819253",
+    "parent": null,
+    "name": "Ewan Yates",
+    "date": "2019-02-22T02:19:04Z",
+    "html": "<p>This works perfectly on Ubuntu, but how would I run this on MacOSX?</p>"
+  },
+  {
+    "id": "4374337461",
+    "parent": null,
+    "name": "Luis Felipe",
+    "date": "2019-03-12T02:22:15Z",
+    "html": "<p>Hi, does the script work with a dd image of more than one partition (boot, rootfs) ?</p>"
+  },
+  {
+    "id": "6008945368",
+    "parent": null,
+    "name": "brice3010",
+    "date": "2022-10-10T22:06:11Z",
+    "html": "<p>running the script gives \"<a href=\"http://raspberry_image_resize.sh\" rel=\"nofollow ugc\">raspberry_image_resize.sh</a>: 47 raspberry_image_resize: Bad substitution\"</p><p>What is wrong?</p><p>EDIT: solved. I have to set cd to where the script resides else script not found.</p>"
+  },
+  {
+    "id": "6013728654",
+    "parent": null,
+    "name": "brice3010",
+    "date": "2022-10-16T04:32:23Z",
+    "html": "<p>What does it mean to get this error message, almost right after sending the compress command:<br>sudo dd if=/dev/mmcblk0 of=/path/to/image.img bs=1M</p><p></p><blockquote><br>rootfs: recovering journal<br>rootfs: Inode 37873 extent tree (at level 1) could be shorter:    IGNORED<br>rootfs: 196302/647168 files (0.4% non-contiguous), 1959840/250000 blocks<br>ERROR: filesystem seems corrupted<br></blockquote><p></p><p>The image had been prepared with the first command here above:<br>sudo ./<a href=\"http://raspberrypi_image_resize.sh\" rel=\"nofollow ugc\">raspberrypi_image_resize.sh</a> /path/to/image.img</p><p>with \"path to image\" pointing to the image location on the relevant SD card in USB connector.</p>"
+  },
+  {
+    "id": "6016432501",
+    "parent": "6013728654",
+    "name": "brice3010",
+    "date": "2022-10-19T05:54:49Z",
+    "html": "<p>Issue here SOLVED: but some caveats on this program:</p><p>1. when making the image never use a boot card that has its size been reduced with for example Gparted. Make sure the full boot SD card size is in use (check with Gparted)<br>2. when making the image make sure that the destination card is larger than the origin card.<br>   I found that destination card size errors disappeared when using a 64GB destination card with a 32GB source card worked.<br>3. Destination card must be mounted, hence ext4 or ntfs formatting is useful; the destination card will be overwritten anyway</p><p>This is what I did find to solve some errors, but please correct me where/if I am wrong at any instance?<br>Erik</p>"
+  }
+]

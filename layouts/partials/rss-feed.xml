@@ -1,0 +1,30 @@
+{{- /* Context: (dict "page" <home> "format" <output format name>). RSS 2.0 with posts
+       only (never static pages), newest first. Its self link is its own file. */ -}}
+{{- $home := .page -}}
+{{- $limit := 20 -}}
+{{- $posts := first $limit (where site.RegularPages "Section" "posts") -}}
+{{- $self := ($home.OutputFormats.Get .format).Permalink -}}
+{{- $lastmod := time.AsTime "1970-01-01" -}}
+{{- range $posts }}{{ if .Lastmod.After $lastmod }}{{ $lastmod = .Lastmod }}{{ end }}{{ end -}}
+{{ "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.Title }}</title>
+    <description>{{ i18n "site_bio" }}</description>
+    <link>{{ "/" | absLangURL }}</link>
+    <language>{{ site.Language.LanguageCode | default site.Language.Lang }}</language>
+    <atom:link href="{{ $self }}" rel="self" type="application/rss+xml"/>
+    {{- if $posts }}
+    <lastBuildDate>{{ $lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{- end }}
+    {{- range $posts }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <description>{{ .Content | transform.XMLEscape }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

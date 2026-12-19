@@ -1,0 +1,23 @@
+[
+  {
+    "id": "4136859643",
+    "parent": null,
+    "name": "Josc Valtierra",
+    "date": "2018-10-09T16:47:46Z",
+    "html": "<p>You have and unmatched quote at the end of file</p><p>echo \"MaxClients=\"${MAX_CLIENT}\"</p><p>must be:</p><p>echo \"MaxClients=\"${MAX_CLIENT}\"\"</p><p>regards</p>"
+  },
+  {
+    "id": "4137089832",
+    "parent": "4136859643",
+    "name": "Matteo Mattei",
+    "date": "2018-10-09T19:04:47Z",
+    "html": "<p>Fixed, thanks!</p>"
+  },
+  {
+    "id": "4278090874",
+    "parent": null,
+    "name": "Tiv Khuon",
+    "date": "2019-01-10T03:00:04Z",
+    "html": "<p>These lines should be changed from:</p><p>StartServer =&gt; StartServers<br>MaxRequestPerChild =&gt; MaxRequestsPerChild</p><p>if not Apache2 config. test will not be OK. ;-)</p><p>Kind regards<br>TK</p>"
+  }
+]

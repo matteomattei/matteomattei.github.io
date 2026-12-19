@@ -1,0 +1,64 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $pager := partial "list-pager.html" . -}}
+{{- $pageNum := 0 -}}
+{{- with $pager }}{{ if gt .PageNumber 1 }}{{ $pageNum = .PageNumber }}{{ end }}{{ end -}}
+{{- $is404 := eq .Kind "404" -}}
+{{- $title := partial "seo/title.html" (dict "page" . "pageNum" $pageNum) -}}
+{{- $desc := partial "seo/description.html" . -}}
+{{- $canonical := .Permalink -}}
+{{- if $pageNum }}{{ $canonical = $pager.URL | absURL }}{{ end -}}
+{{- $noindex := or $is404 .Params.robotsNoIndex (partial "seo/thin-term.html" .) }}
+<title>{{ $title }}</title>
+{{- with $desc }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+{{- if $noindex }}
+<meta name="robots" content="noindex, follow">
+{{- end }}
+{{- if not $is404 }}
+<link rel="canonical" href="{{ $canonical }}">
+{{- end }}
+{{- if and (not $is404) (not $pageNum) }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- if gt (len .AllTranslations) 1 }}
+{{- range .AllTranslations }}{{ if eq .Language.Lang "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}{{ end }}
+{{- end }}
+{{- end }}
+{{- if eq .Language.Lang "en" }}
+<link rel="alternate" type="application/atom+xml" title="{{ site.Title }}" href="{{ "atom.xml" | absURL }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }} (RSS)" href="{{ "feed.xml" | absURL }}">
+{{- else }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "it/index.xml" | absURL }}">
+{{- end }}
+{{- /* Social card: the generated site card shows the home title. */ -}}
+{{- $image := false -}}
+{{- $imageAlt := .Title -}}
+{{- if not $is404 -}}
+  {{- $image = partial "seo/og-image.html" . -}}
+  {{- if not (or .Params.images (and (eq .Kind "page") (eq .Section "posts"))) -}}
+    {{- $imageAlt = i18n "seo_home_title" -}}
+  {{- end }}
+{{ partial "seo/meta.html" (dict "page" . "title" $title "description" $desc "canonical" $canonical "image" $image "imageAlt" $imageAlt) }}
+{{- end }}
+{{ partial "seo/jsonld.html" (dict "page" . "description" $desc "image" $image) }}
+<meta name="theme-color" content="#033649">
+<link rel="icon" href="/public/favicon.ico">
+<link rel="apple-touch-icon" href="/public/touch-icon-144-precomposed.png">
+<link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/abril-fatface-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+{{- $css := slice
+  (resources.Get "css/tokens.css")
+  (resources.Get "css/base.css")
+  (resources.Get "css/masthead.css")
+  (resources.Get "css/home.css")
+  (resources.Get "css/post.css")
+  (resources.Get "css/share.css")
+  (resources.Get "css/pages.css")
+  (resources.Get "css/chroma.css")
+  | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

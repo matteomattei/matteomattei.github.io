@@ -1,0 +1,16 @@
+{{- /* Context: a topic string. Optional dict form: (dict "topic" "linux" "link" true). */ -}}
+{{- $topic := . -}}
+{{- $link := false -}}
+{{- if reflect.IsMap . -}}
+  {{- $topic = .topic -}}
+  {{- $link = .link | default false -}}
+{{- end -}}
+{{- $topic = lower (string $topic) -}}
+{{- if in (slice "linux" "programming" "ai") $topic -}}
+  {{- $label := i18n (printf "topic_%s" $topic) -}}
+  {{- if $link -}}
+<a class="chip chip--{{ $topic }}" href="{{ printf "topics/%s/" $topic | relLangURL }}">{{ $label }}</a>
+  {{- else -}}
+<span class="chip chip--{{ $topic }}">{{ $label }}</span>
+  {{- end -}}
+{{- end -}}

@@ -1,0 +1,121 @@
+[
+  {
+    "id": "1427121929",
+    "parent": null,
+    "name": "marinz",
+    "date": "2011-01-10T17:51:02Z",
+    "html": "<p>Ottimo articolo !</p>"
+  },
+  {
+    "id": "1427121928",
+    "parent": null,
+    "name": "Matteo Mattei",
+    "date": "2011-01-10T18:09:23Z",
+    "html": "<p>Thanks!</p>"
+  },
+  {
+    "id": "1427121927",
+    "parent": null,
+    "name": "stele",
+    "date": "2011-01-11T11:51:27Z",
+    "html": "<p>Io stò aspettando la mia che ho appena sollecitato. I miei bimbi ce l'hanno già ma devo ancora chiedere la password (aspettavo di fare tutto iniseme) quando vado per abilitarle chiederò il lettore e applico il tutto. Grazie per la accuratezza ed esaustività dell'articolo</p>"
+  },
+  {
+    "id": "1427121933",
+    "parent": null,
+    "name": "Giovanni Scafora",
+    "date": "2011-01-12T21:49:37Z",
+    "html": "<p>Ho messo ccid, pcsclite, pcsc-tools e pcsc-perl in community<br>Per quanto riguarda, invece, libminilector38u-bit4id e libasecnsp11, temo che saranno loro destino restare in AUR per sempre.<br>Complimenti per l'ottimo articolo!</p>"
+  },
+  {
+    "id": "1427121935",
+    "parent": "1427121933",
+    "name": "Cayden",
+    "date": "2011-04-13T07:39:09Z",
+    "html": "<p>Ppl like you get all the brains. I just get to say tanshk for he answer.</p>"
+  },
+  {
+    "id": "1427121934",
+    "parent": null,
+    "name": "Matteo",
+    "date": "2013-08-17T18:29:25Z",
+    "html": "<p>Salve, ho seguito le Sue istruzioni, ma non sono in grado di far funzionare il lettore sulla mia Arch. Il demone pcscd non la riconosce e sembra sempre alla ricerca di driver: quando inserisco il lettore alla porta USB il demone (lanciato con \"sudo pcscd -a -d -f\") dice:</p><p>hotplug_libudev.c:260:get_driver() Looking for a driver for VID: 0x072F, PID: 0x9000, path: /dev/bus/usb/005/007</p><p>come se non trovasse il driver (installato da AUR).</p><p>Il mio lettore ha S/N: 38UR-1130158, che a quanto dicono sul sito della bit4id sembra essere non-ccid (<a href=\"http://tinyurl.com/kn7mr6v)\" rel=\"nofollow ugc\">http://tinyurl.com/kn7mr6v)</a>, ma i driver disponibili sul loro sito sono solo per WIndows o MAC, non linux....</p><p>Il sito della carta (<a href=\"http://tinyurl.com/ktncr6j)\" rel=\"nofollow ugc\">http://tinyurl.com/ktncr6j)</a> fornisce solo supporto per Debian, RedHat, Fedora e Ubuntu con pacchetti già compilati...</p><p>ha qualche suggerimento per me?</p>"
+  },
+  {
+    "id": "1427121937",
+    "parent": "1427121934",
+    "name": "Matteo",
+    "date": "2013-09-04T23:15:42Z",
+    "html": "<p>Segnalo che sono riuscito a far funzionare il lettore installando il pacchetto aur \"acsccid\". Peccato che la mia carta sembra danneggiata... \"Error powering up card\" detto dal demone pcscd e \"Unresponsive card\" segnalto da \"pcsc_scan\" non sono messaggi incoraggianti...</p>"
+  },
+  {
+    "id": "1427121940",
+    "parent": null,
+    "name": "sacarde",
+    "date": "2013-10-16T12:40:35Z",
+    "html": "<p>ciao,<br>   sapete se fosse possibile accedere al fascicolo senza tessera...<br>cioe' soltanto con codice utente e pin</p><p>grazie</p>"
+  },
+  {
+    "id": "1427121942",
+    "parent": null,
+    "name": "sacarde",
+    "date": "2013-10-21T13:16:44Z",
+    "html": "<p>ciao,<br>   mi spiego meglio ...</p><p>cioe', posso copiare i dati del device \"card\"<br>per poi accedere senza averla fisicamente ?</p><p>grazie</p>"
+  },
+  {
+    "id": "1427122009",
+    "parent": "1427121942",
+    "name": "Matteo Mattei",
+    "date": "2013-10-24T10:52:06Z",
+    "html": "<p>Ciao Sacarde... sinceramente non lo so, ma non credo.<br>Le carte chip di solito non sono <em>totalmente</em> leggibili.<br>Comunque potrei sbagliarmi...</p>"
+  },
+  {
+    "id": "1986527014",
+    "parent": null,
+    "name": "sacarde",
+    "date": "2015-04-25T09:41:23Z",
+    "html": "<p>ciao,</p><p>   sai se potrebbe essere installata su un linux su powerpc ?</p><p>libasecnsp11 mi pare che sia solo per 32 o 64 bit</p><p>grazie</p>"
+  },
+  {
+    "id": "1986639974",
+    "parent": "1986527014",
+    "name": "Matteo Mattei",
+    "date": "2015-04-25T12:05:05Z",
+    "html": "<p>mmm non ho mai provato... comunque se si riesce a trovare tutte le varie librerie per ppc ok altrimenti la vedo dura. In alternativa puoi sempre creare qualche patch per rendere compilabile cio' che per ppc non e' ancora compilabile ;-)</p>"
+  },
+  {
+    "id": "1988025068",
+    "parent": "1986639974",
+    "name": "sacarde",
+    "date": "2015-04-26T09:02:38Z",
+    "html": "<p>il fatto che ci sia il software per ppc per mac-osx potrebbe servire ?</p>"
+  },
+  {
+    "id": "2016389803",
+    "parent": "1986639974",
+    "name": "sacarde",
+    "date": "2015-05-10T07:11:09Z",
+    "html": "<p>per osx 10.5 o superiore il software c'e'...</p><p><a href=\"http://www.regione.toscana.it/-/guida-all-uso-della-carta-numero-2\" rel=\"nofollow ugc\">http://www.regione.toscana....</a></p><p>ma non credo che si possa utilizzare su linux</p>"
+  },
+  {
+    "id": "2016920483",
+    "parent": "2016389803",
+    "name": "Matteo Mattei",
+    "date": "2015-05-10T16:34:32Z",
+    "html": "<p>se l'unica lib che ti manca e' la libasecnsp11 puoi provare a compilarla per ppc...</p>"
+  },
+  {
+    "id": "2028394765",
+    "parent": "2016920483",
+    "name": "sacarde",
+    "date": "2015-05-16T08:28:48Z",
+    "html": "<p>allora, se ho capito bene:</p><p>- non sono disponibili i sorgenti della libreria</p><p>- la libreria per osx ppc c'e', ma non credo si posa utilizzare in linux</p>"
+  },
+  {
+    "id": "2028408152",
+    "parent": "2028394765",
+    "name": "Matteo Mattei",
+    "date": "2015-05-16T08:50:29Z",
+    "html": "<p>Dato che i sorgenti non sono disponibili mi sa che e' un bel casino... potresti provare a sentire gli sviluppatori (sempre che si riesca a capire chi sono).</p>"
+  }
+]

@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{- /* Archive of every post in this language, newest year first. Never
+       paginated: one page, so /posts/ stays its own canonical. */ -}}
+{{- $title := partial "list-heading.html" . }}
+<div class="page">
+  {{ partial "topic-filters.html" "all" }}
+  <div class="layout">
+    <div class="feed">
+      <header class="list-head">
+        <h1>{{ $title }}</h1>
+        {{- with .Content }}<div class="list-head__intro">{{ . }}</div>{{ end }}
+        {{- with .Pages }}<p>{{ i18n "posts_count" (len .) }}</p>{{ end }}
+      </header>
+      {{- if .Pages }}
+      {{- range .Pages.GroupByDate "2006" "desc" }}
+      <section class="archive-year" aria-labelledby="year-{{ .Key }}">
+        <h2 class="archive-year__title" id="year-{{ .Key }}">{{ .Key }}</h2>
+        <ul class="archive-list">
+          {{- range .Pages }}
+          <li class="archive-item">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+            <a class="archive-item__title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{- with .Params.topic }}{{ partial "topic-chip.html" . }}{{ end }}
+          </li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+      {{- else }}
+      {{ partial "empty-state.html" . }}
+      {{- end }}
+    </div>
+    {{ partial "sidebar.html" . }}
+  </div>
+</div>
+{{ end }}

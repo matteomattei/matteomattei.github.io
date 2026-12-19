@@ -1,0 +1,9 @@
+{
+  "files": {
+    "crc32.py": {
+      "content": "#!/usr/bin/env python\n\nimport binascii\n\ndef CRC32_from_file(filename):\n    buf = open(filename,'rb').read()\n    buf = (binascii.crc32(buf) & 0xFFFFFFFF)\n    return \"%08X\" % buf",
+      "filename": "crc32.py"
+    }
+  },
+  "id": "160c1198682e92f6f2a0"
+}

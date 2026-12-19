@@ -1,0 +1,9 @@
+{
+  "files": {
+    "phpsendmail.php": {
+      "content": "#!/usr/bin/php\n<?php\n$sendmail = '/usr/sbin/sendmail';\n$logfile = '/var/log/mail_php.log';\n\n/* Get email content */\n$logline = '';\n$mail = '';\n$fp = fopen('php://stdin', 'r');\n\nwhile ($line = fgets($fp))\n{\n  if(preg_match('/^to:/i', $line) || preg_match('/^from:/i', $line))\n  {\n    $logline .= trim($line).' ';\n  }\n  $mail .= $line;\n}\n\n/* Build sendmail command */\n$cmd = 'echo ' . escapeshellarg($mail) . ' | '.$sendmail.' -t -i';\nfor ($i = 1; $i &lt; $_SERVER['argc']; $i++)\n{\n  $cmd .= escapeshellarg($_SERVER['argv'][$i]).' ';\n}\n\n/* Log line */\n$path = isset($_ENV['PWD']) ? $_ENV['PWD'] : $_SERVER['PWD'];\nfile_put_contents($logfile, date('Y-m-d H:i:s') . ' ' . $logline .'  ==> ' .$path.\"\\n\", FILE_APPEND);\n\n/* Call sendmail */\nreturn shell_exec($cmd);\n?>",
+      "filename": "phpsendmail.php"
+    }
+  },
+  "id": "f362f7902a0084934dfb"
+}

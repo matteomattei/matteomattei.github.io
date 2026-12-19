@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1427122064",
+    "parent": null,
+    "name": "Timothy",
+    "date": "2011-09-18T02:27:03Z",
+    "html": "<p>That seems to be a pretty standard approach, but I think it's better to use fgetcsv() which automatically handles quoting and separators for you. It results in less code, is faster (since its underlying implementation is in C), there's less chance of incorrect quoting, etc. My colleague Daniel Cousineau wrote about this same topic you might like to read. <a href=\"http://www.toosweettobesour.com/2008/10/10/outputting-csv-as-a-downloadable-file-in-php/\" rel=\"nofollow ugc\">http://www.toosweettobesour...</a></p>"
+  },
+  {
+    "id": "1427122069",
+    "parent": null,
+    "name": "Marco Fioramonti",
+    "date": "2013-10-17T16:18:11Z",
+    "html": "<p>Ciao,<br>Ho utilizzato il tuo script e, a quanto pare, se la tabella da esportare è molto grande non forza il download e mostra il contenuto su browser (provato su IE e FF). C'è un'impostazione da cambiare, magari su php.ini? O è un limite del codice?</p><p>Grazie,</p><p>--<br>Hello, <br>i used your code and if the table i want to export is big there is no download and i see the output CSV file on the web browser (i've tried on IE and FF). Is there a particular setting to change, on php.ini maybe? Or is it a problem for this code?</p><p>Thanks!</p><p>Ciao</p>"
+  },
+  {
+    "id": "1427122079",
+    "parent": "1427122069",
+    "name": "Matteo Mattei",
+    "date": "2013-10-19T10:20:48Z",
+    "html": "<p>Try to add <strong>set_time_limite(0);</strong> at the top of the script.</p>"
+  },
+  {
+    "id": "1427122075",
+    "parent": null,
+    "name": "leonardo",
+    "date": "2014-02-10T22:52:15Z",
+    "html": "<p>grazie, ho usato il tuo codice e devo dire che funziona, ho settato anche il set_time_limite(0); dato che dovrò estrapolare dati da un db che arriva ad avere 54000 righe... ti ringrazio perchè ad ora funziona tutto egregiamente ed io nn essendo un programmatore \"vero\" mi hai salvato da un grosso impiccio  ;) grazie ancora per il tuo tempo</p>"
+  }
+]

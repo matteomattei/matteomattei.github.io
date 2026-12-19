@@ -1,0 +1,21 @@
+{{- /* Older and newer post in the same language. Checked against the dates:
+       PrevInSection is the older post, NextInSection the newer one.
+       Context: the post. */ -}}
+{{- $older := .PrevInSection -}}
+{{- $newer := .NextInSection -}}
+{{- if or $older $newer }}
+<nav class="post-nav" aria-label="{{ i18n "post_nav_label" }}">
+  {{- with $older }}
+  <a class="post-nav__link post-nav__link--older" href="{{ .RelPermalink }}" rel="prev">
+    <span class="post-nav__label">{{ partial "share-icon.html" "arrow-left" }}{{ i18n "post_nav_older" }}</span>
+    <span class="post-nav__title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with $newer }}
+  <a class="post-nav__link post-nav__link--newer" href="{{ .RelPermalink }}" rel="next">
+    <span class="post-nav__label">{{ i18n "post_nav_newer" }}{{ partial "share-icon.html" "arrow-right" }}</span>
+    <span class="post-nav__title">{{ .Title }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end -}}

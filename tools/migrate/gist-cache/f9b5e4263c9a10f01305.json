@@ -1,0 +1,9 @@
+{
+  "files": {
+    "mac_x919.py": {
+      "content": "#!/usr/bin/env python2\n\nimport Crypto.Cipher.DES as des\nimport Crypto.Cipher.DES3 as des3\n\ndef mac_x919(key,data):\n  while len(data) % 8 != 0:\n    data += '\\x00'\n  des_key1 = des.new(key[0:8],des.MODE_CBC)\n  des_key2 = des.new(key[0:8],des.MODE_ECB)\n  buf = des_key1.encrypt(data)\n  buf = buf[len(buf)-8:]\n  buf = des_key2.decrypt(buf)\n  des3_key = des3.new(key,des3.MODE_ECB)\n  buf = des3_key.encrypt(buf)\n  return buf[0:4]\n\nmac = mac_x919('0123456789abcdef','test data to be encrypted')",
+      "filename": "mac_x919.py"
+    }
+  },
+  "id": "f9b5e4263c9a10f01305"
+}

@@ -1,0 +1,268 @@
+[
+  {
+    "id": "2268665101",
+    "parent": null,
+    "name": "przemas_k",
+    "date": "2015-09-23T07:44:38Z",
+    "html": "<p>Hi, thanks for great backup script. Very helpful in automating backup on my servers.</p><p>But I find one \"bug\" in crontab command ;)  After copying the command to crontab, today in the morning I was wondering why it does not work ;)<br>It's: 32 4  *  *  *   root    /root/<a href=\"http://backup_mysql.sh\" rel=\"nofollow ugc\">backup_mysql.sh</a>, it should be rather: 32 4  *  *  *   root    /root/<a href=\"http://mysql_backup.sh\" rel=\"nofollow ugc\">mysql_backup.sh</a> because file name is: <a href=\"http://mysql_backup.sh\" rel=\"nofollow ugc\">mysql_backup.sh</a> :)</p><p>Greetings</p>"
+  },
+  {
+    "id": "2268669799",
+    "parent": "2268665101",
+    "name": "Matteo Mattei",
+    "date": "2015-09-23T07:51:22Z",
+    "html": "<p>Thanks! I just corrected the file name ;-)</p>"
+  },
+  {
+    "id": "2273853463",
+    "parent": null,
+    "name": "Eduardo N",
+    "date": "2015-09-25T16:18:21Z",
+    "html": "<p>Hi, This script performs backups of one database at a time? (I want to use this in my cpanel server, have many databases and I worry about the CPU load that can generate)</p>"
+  },
+  {
+    "id": "2274301124",
+    "parent": "2273853463",
+    "name": "Matteo Mattei",
+    "date": "2015-09-25T20:35:09Z",
+    "html": "<p>Yes, it performs one database backup at a time (lines 9-20) and then a single file with all databases (lines 22-29) . If you want to run the script with low priority add a nice value of 19 before the cron call:</p><p>32 4  *  *  *   root nice -n 19 /root/<a href=\"http://mysql_backup.sh\" rel=\"nofollow ugc\">mysql_backup.sh</a><br></p>"
+  },
+  {
+    "id": "2282100925",
+    "parent": "2268669799",
+    "name": "przemas_k",
+    "date": "2015-09-30T15:33:33Z",
+    "html": "<p>Hi, The script works great but only when run manually. Run from cron does not work. <br>The syslog entry exists for the script is executed but does not backup database.</p><p>Cron entry:<br>#mysql_backup<br>0 2  *  *  *   root    /root/<a href=\"http://mysql_backup.sh\" rel=\"nofollow ugc\">mysql_backup.sh</a></p>"
+  },
+  {
+    "id": "2282155012",
+    "parent": "2282100925",
+    "name": "Matteo Mattei",
+    "date": "2015-09-30T16:01:27Z",
+    "html": "<p>The cron syntax depends on the version of cron you have installed in the system. Try to export the PATH explicitly at the top of the script so that mysql and mysqldump application are visible to your cron daemon.</p>"
+  },
+  {
+    "id": "2283395089",
+    "parent": "2282155012",
+    "name": "przemas_k",
+    "date": "2015-10-01T08:05:57Z",
+    "html": "<p>This is my 1 i 2 line in the script - didn't work</p><p>#!/bin/sh<br>PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root:/bin:/usr/bin/mysqldump:/usr/bin/mysql</p><p>When run on terminal - works very well:<br>v:~# ./<a href=\"http://test_utf.sh\" rel=\"nofollow ugc\">test_utf.sh</a></p><p>processing koha_bib<br>processing koha_lib<br>processing zabbix</p>"
+  },
+  {
+    "id": "2283461095",
+    "parent": "2282155012",
+    "name": "przemas_k",
+    "date": "2015-10-01T09:20:57Z",
+    "html": "<p>Hi.</p><p>My script have a PATH and  it doesn't function when it is run from cron:<br>First and second line in script:</p><p>#!/bin/sh<br>PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root:/bin:/usr/bin/mysqldump:/usr/bin/mysql</p><p>When run on terminal - works very well:<br>:~# ./<a href=\"http://test_utf.sh\" rel=\"nofollow ugc\">test_utf.sh</a><br>processing koha_bib<br>processing koha_lib<br>processing zabbix</p><p>There is an entry in syslog that script was launched<br>Sep 30 11:25:01 biblioserv CRON[31216]: (root) CMD (root    /root/<a href=\"http://test_utf.sh\" rel=\"nofollow ugc\">test_utf.sh</a>)<br>but don't created backup.<br>(sorry but I think I repeated posts ;)</p>"
+  },
+  {
+    "id": "2283994243",
+    "parent": "2283461095",
+    "name": "Matteo Mattei",
+    "date": "2015-10-01T16:18:58Z",
+    "html": "<p>I am seeing you are using /bin/sh instead of /bin/bash<br>Please check the SHELL used by cron.</p>"
+  },
+  {
+    "id": "2284421919",
+    "parent": "2283994243",
+    "name": "przemas_k",
+    "date": "2015-10-01T20:11:59Z",
+    "html": "<p>I add SHELL=/bin/sh in crontab - but it's still not working - Cron launch script but backup does not create.<br>I'm running out of ideas what could be wrong.</p>"
+  },
+  {
+    "id": "2284501336",
+    "parent": "2284421919",
+    "name": "Matteo Mattei",
+    "date": "2015-10-01T20:58:20Z",
+    "html": "<p>mmm strange. I would try to create a simple shell script that touch a file in /tmp <br>and put it in crontab. Just to make sure cron is working as expected. Something like this:</p><p>------------------------------------------------<br>#!/bin/bash<br>date \"+%F_%T\" &gt;&gt; /tmp/helloworld.txt<br>------------------------------------------------</p><p>make it executable (chmod +x)  and call it from /etc/crontab every minute in this way:</p><p>* * * * * root /root/<a href=\"http://testscript.sh\" rel=\"nofollow ugc\">testscript.sh</a></p>"
+  },
+  {
+    "id": "2285294886",
+    "parent": "2284501336",
+    "name": "przemas_k",
+    "date": "2015-10-02T09:41:49Z",
+    "html": "<p>Hi, continuation of investigation ;)<br>I wrote this script you gave me and put in to crontab - script run: (in syslog line with \"<a href=\"http://test.sh\" rel=\"nofollow ugc\">test.sh</a>\" appers)<br>Oct  2 11:30:01 biblioserv CRON[12525]: (root) CMD (root /root/<a href=\"http://test.sh\" rel=\"nofollow ugc\">test.sh</a>)<br>Oct  2 11:31:01 biblioserv CRON[12582]: (root) CMD (root /root/<a href=\"http://test.sh\" rel=\"nofollow ugc\">test.sh</a>)</p><p>but don't create file  /tmp/helloworld.txt what is wrong? (SHELL in corntab for now set =/bin/bash)</p>"
+  },
+  {
+    "id": "2285356761",
+    "parent": "2285294886",
+    "name": "Matteo Mattei",
+    "date": "2015-10-02T10:56:01Z",
+    "html": "<p>OK... so this meanst that there is some issue (or a misconfiguration) of your cron config file.<br>Can you post your entire /etc/crontab file?</p>"
+  },
+  {
+    "id": "2285372611",
+    "parent": "2285356761",
+    "name": "przemas_k",
+    "date": "2015-10-02T11:13:23Z",
+    "html": "<p>Here you are: <br># /etc/crontab: system-wide crontab<br># Unlike any other crontab you don't have to run the `crontab'<br># command to install the new version when you edit this file<br># and files in /etc/cron.d. These files also have username fields,<br># that none of the other crontabs do.</p><p>SHELL=/bin/sh<br>PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin</p><p># m h dom mon dow user  command<br>17 *    * * *   root    cd / &amp;&amp; run-parts --report /etc/cron.hourly<br>25 6    * * *   root    test -x /usr/sbin/anacron || ( cd / &amp;&amp; run-parts --report /etc/cron.daily )<br>47 6    * * 7   root    test -x /usr/sbin/anacron || ( cd / &amp;&amp; run-parts --report /etc/cron.weekly )<br>52 6    1 * *   root    test -x /usr/sbin/anacron || ( cd / &amp;&amp; run-parts --report /etc/cron.monthly )<br>#</p>"
+  },
+  {
+    "id": "2286731359",
+    "parent": "2285372611",
+    "name": "Matteo Mattei",
+    "date": "2015-10-02T20:47:19Z",
+    "html": "<p>Just for curiosity... try to put the script in /etc/cron.daily and let's see what happens.</p>"
+  },
+  {
+    "id": "2290436110",
+    "parent": "2286731359",
+    "name": "przemas_k",
+    "date": "2015-10-05T09:00:01Z",
+    "html": "<p>Not working :/</p>"
+  },
+  {
+    "id": "2290442137",
+    "parent": "2290436110",
+    "name": "Matteo Mattei",
+    "date": "2015-10-05T09:08:28Z",
+    "html": "<p>Are you sure your cron daemon is running?<br>Do you have any other cron job configured?</p>"
+  },
+  {
+    "id": "2290597629",
+    "parent": "2290442137",
+    "name": "przemas_k",
+    "date": "2015-10-05T11:40:21Z",
+    "html": "<p>Yes I have logwatch - logwatch generates a report and send it to me by e-mail. It works ok<br>In cron.hourly also is added a KOHA ILS script - this is also work ok. </p>"
+  },
+  {
+    "id": "2291820388",
+    "parent": "2290597629",
+    "name": "Matteo Mattei",
+    "date": "2015-10-05T21:01:27Z",
+    "html": "<p>ok but if you have tried to create a simple script that only touch a file in /tmp and you don't see it, it means that there is something that is not working with your cron syntax or your cron daemon. The backup script itself should not be involved... if you want I can try to help you, just drop me an email or add me to skype/gtalk.</p>"
+  },
+  {
+    "id": "3145760309",
+    "parent": null,
+    "name": "xcmdt",
+    "date": "2017-02-09T12:41:59Z",
+    "html": "<p>Hi Matteo,<br>I followed your tutorial and got a Permission Denied when the crontab fire.<br>I had to change the file permission to 760. <br>Is that correct? Or am I doing something wrong?</p>"
+  },
+  {
+    "id": "3149177300",
+    "parent": "3145760309",
+    "name": "Matteo Mattei",
+    "date": "2017-02-11T10:26:53Z",
+    "html": "<p>Yes, you are right! I updated the file permission in the article ;-)<br>Thanks!</p>"
+  },
+  {
+    "id": "3149184416",
+    "parent": "3149177300",
+    "name": "xcmdt",
+    "date": "2017-02-11T10:38:15Z",
+    "html": "<p>Thanks for the response.<br>Now the file is fire but I got another error:</p><p>ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)<br>mysqldump: Got error: 1045: Access denied for user 'root'@'localhost' (using password: NO) when trying to connect</p><p>I am not using the password cause I don't know it. So I remove the \"-p ${DB_PASSWORD}\" from the script.<br>When I manually execute the file everything works fine.</p><p>Do you know why?</p>"
+  },
+  {
+    "id": "3149195515",
+    "parent": "3149184416",
+    "name": "Matteo Mattei",
+    "date": "2017-02-11T10:56:25Z",
+    "html": "<p>Yes, if you don't have a password set for mysql root user you can safely omit that part.</p>"
+  },
+  {
+    "id": "3149198166",
+    "parent": "3149195515",
+    "name": "xcmdt",
+    "date": "2017-02-11T11:00:40Z",
+    "html": "<p>So, why I got the error then?</p>"
+  },
+  {
+    "id": "3149209146",
+    "parent": "3149198166",
+    "name": "Matteo Mattei",
+    "date": "2017-02-11T11:17:56Z",
+    "html": "<p>I wrote you on skype ;-)</p>"
+  },
+  {
+    "id": "3671456049",
+    "parent": null,
+    "name": "Jean-Francois Tellier",
+    "date": "2017-12-20T19:51:09Z",
+    "html": "<p>Hello Matteo,<br>I found your script to backup a MySQL DB. Is it possible to add a variable to backup a specific DB name?</p>"
+  },
+  {
+    "id": "3671505287",
+    "parent": "3671456049",
+    "name": "Matteo Mattei",
+    "date": "2017-12-20T20:21:43Z",
+    "html": "<p>For backing up a single database you can use this line:<br>mysqldump --opt -u${DB_USER} -p${DB_PASSWORD} \"${DB_NAME}\" | gzip &gt; dump_$(date +%F_%T).sql.gz<br>So basically you have to set DB_NAME variable, avoid the for loop and use only the above line.</p>"
+  },
+  {
+    "id": "3671554192",
+    "parent": "3671505287",
+    "name": "Jean-Francois Tellier",
+    "date": "2017-12-20T20:52:10Z",
+    "html": "<p>Thank you. Other question, are you familiar with cPanel? Because I tried to include your script at the user level at /home/username/<a href=\"http://backup_db_script.sh\" rel=\"nofollow ugc\">backup_db_script.sh</a>  Is it possible to run a shell script from here?</p><p>Here is my cron (cPanel user control panel): */5 * * *  username   /home/username/<a href=\"http://backup_db_script.sh\" rel=\"nofollow ugc\">backup_db_script.sh</a></p><p>Best Regards,</p>"
+  },
+  {
+    "id": "3672387157",
+    "parent": "3671554192",
+    "name": "Matteo Mattei",
+    "date": "2017-12-21T11:29:36Z",
+    "html": "<p>As long as you use msyql root credentials to access databases it should work.<br>You only need to change BACKUP_FOLDER variable so that the \"username\" can access to write dumps.<br>It must point to a folder writeable by your user.</p>"
+  },
+  {
+    "id": "3673446050",
+    "parent": "3672387157",
+    "name": "Jean-Francois Tellier",
+    "date": "2017-12-21T20:54:22Z",
+    "html": "<p>Hello Mateo,<br>Thank you again, I am testing the script. I putted it here:<br>[root@server ~]# ls<br><a href=\"http://backup_db_usrname.sh\" rel=\"nofollow ugc\">backup_db_usrname.sh</a></p><p>Here's the code:<br>-----------<br>#!/bin/bash</p><p>DB_USER=\"root\"<br>DB_PASSWORD=\"rootpassw\"<br>DB_NAME=\"username_databasename\"<br>MAIL_NOTIFICATION=\"e***@gmail.com\"<br>BACKUP_FOLDER=\"/home/username/mysql_backup_test\"<br>NUM_COPIES=7</p><p>mysqldump --opt -u${DB_USER} -p${DB_PASSWORD} \"${DB_NAME}\" | gzip &gt; dump_$(date +%F_%T).sql.gz</p><p>mkdir -p ${BACKUP_FOLDER}/ALL_DATABASES<br>cd ${BACKUP_FOLDER}/ALL_DATABASES<br>mysqldump --opt -u${DB_USER} -p${DB_PASSWORD} --events --ignore-table=mysql.event --all-databases | gzip &gt; all_$(date +%F_%T).sql.gz || mail -s \"error backing up all databases\" ${MAIL_NOTIFICATION}<br>while [ `ls all_* | wc -l` -gt ${NUM_COPIES} ]<br>do<br>    FIRST=`ls -t all_* | tail -n1`<br>    rm -f \"${FIRST}\"<br>done<br>-------<br>My cron job is in crontab:<br>*/5 * * * root /root/<a href=\"http://backup_db_usrname.sh\" rel=\"nofollow ugc\">backup_db_usrname.sh</a></p><p>Is the directory path for BACKUP_FOLDER is OK: <br>[root@sp64 /]# cd home/username/mysql_backup_test/<br>[root@sp64 mysql_backup_test]#</p><p>Because the script didn't start.</p><p>Regards</p>"
+  },
+  {
+    "id": "3673532792",
+    "parent": "3673446050",
+    "name": "Matteo Mattei",
+    "date": "2017-12-21T21:56:44Z",
+    "html": "<p>Try to execute it manually with the unprivileged user before setting up a cronjob and see if there are some errors.<br>Let me know.</p>"
+  },
+  {
+    "id": "3726695566",
+    "parent": null,
+    "name": "Flyinglake",
+    "date": "2018-01-26T01:01:33Z",
+    "html": "<p>Thanks for sharing! A very good example!</p>"
+  },
+  {
+    "id": "4766508205",
+    "parent": null,
+    "name": "subham singh",
+    "date": "2020-01-22T14:01:23Z",
+    "html": "<p>this cron is not working for sh file</p>"
+  },
+  {
+    "id": "4768098016",
+    "parent": "4766508205",
+    "name": "Matteo Mattei",
+    "date": "2020-01-23T17:49:33Z",
+    "html": "<p>Why don't use bash instead of sh?</p>"
+  },
+  {
+    "id": "5336483525",
+    "parent": null,
+    "name": "Luca Guazzoni",
+    "date": "2021-04-09T17:37:41Z",
+    "html": "<p>Buonasera Matteo,<br>sto provando ad utilizzare la prima parte di script in quanto, se provo ad inserire tutto, mi dice che non riesce a fare il backup della tabella user ma questo è un problema marginale. Mi serve fare il backup solo della tabella destinata al salvataggio dei dati di produzione del cliente.<br>Ho aggiustato la parte di script nel nome (serverdb_* invece di dump_*) e la parte di salvataggio funziona benissimo. Non mi funziona il loop while per verificare se il numero di backup è superiore a {NUM_COPIES} e quindi cancellare il più vecchio.<br>A parte i parametri, qui omessi, lo script che sto utilizzando è il seguente. Hai qualche idea del perché non funzioni?:</p><p><code>echo \"processing ${db}\"<br>[ -d \"${BACKUP_FOLDER}/${db}\" ] || mkdir -p \"${BACKUP_FOLDER}/${db}\"<br>cd \"${BACKUP_FOLDER}/${db}\"<br>mysqldump --opt -u${DB_USER} -p${DB_PASSWORD} \"${DB_NAME}\" | gzip &gt; serverdb_$(date +%F_%T).sql.gz || mail -s \"errore salvataggio backup database ${db}\" ${MAIL_NOTIFICATION}<br>while [ `ls serverdb_* | wc -l` -gt ${NUM_COPIES} ]<br>do<br>FIRST= `ls -t serverdb_* | tail -n1 `<br>rm -f \"${FIRST}\"<br>done</code></p><p>Grazie</p>"
+  },
+  {
+    "id": "5337252922",
+    "parent": "5336483525",
+    "name": "Matteo Mattei",
+    "date": "2021-04-10T10:10:50Z",
+    "html": "<p>Ciao Luca,<br>nel pezzi di codice che hai incollato non vedo la dichiarazione della variabile NUM_COPIES, molto probabilmente e' per quello che ti fallisce.<br>Puoi incollare l'intero contenuto dello script (mascherando ovviamente i dati sensibili)?</p>"
+  },
+  {
+    "id": "5339464857",
+    "parent": "5337252922",
+    "name": "Luca Guazzoni",
+    "date": "2021-04-12T08:14:20Z",
+    "html": "<p>DB_USER=\"root\"<br>DB_PASSWORD=\"******\"<br>DB_NAME=\"******\"<br>MAIL_NOTIFICATION=\"xxx\"<br>BACKUP_FOLDER=\"/backup/mysqlbackup/\"<br>NUM_COPIES=\"7\"</p><p><code><br>echo \"processing ${db}\"<br>[ -d \"${BACKUP_FOLDER}/${db}\" ] || mkdir -p \"${BACKUP_FOLDER}/${db}\"<br>cd \"${BACKUP_FOLDER}/${db}\"<br>mysqldump --opt -u${DB_USER} -p${DB_PASSWORD} \"${DB_NAME}\" | gzip &gt; serverdb_$(date +%F_%T).sql.gz || mail -s \"errore salvataggio backup${db}\" ${MAIL_NOTIFICATION}<br>    while [ `ls serverdb_* | wc -l` -gt ${NUM_COPIES} ]<br>    do<br>        FIRST=`ls -t serverdb_* | tail -n1 `<br>        rm -f \"${FIRST}\"<br>    done<br><br></code></p>"
+  },
+  {
+    "id": "5350452664",
+    "parent": "5339464857",
+    "name": "Matteo Mattei",
+    "date": "2021-04-19T07:13:06Z",
+    "html": "<p>Lo script mi pare corretto... sicuro di utilizzare bash e non altri tipi di shell?</p>"
+  }
+]

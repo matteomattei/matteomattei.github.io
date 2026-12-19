@@ -1,0 +1,21 @@
+{{- /* IT/EN switch. Links to the translation when there is one, otherwise to the
+       other language's home page. */ -}}
+{{- $page := . -}}
+{{- $current := site.Language.Lang -}}
+<div class="lang-switch" role="group" aria-label="{{ i18n "lang_switch_label" }}">
+{{- range site.Languages -}}
+  {{- $code := .Lang -}}
+  {{- $label := upper $code -}}
+  {{- if eq $code $current -}}
+  <span aria-current="true" lang="{{ $code }}">{{ $label }}</span>
+  {{- else -}}
+    {{- $target := "" -}}
+    {{- range $page.Translations -}}{{- if eq .Language.Lang $code -}}{{- $target = .RelPermalink -}}{{- end -}}{{- end -}}
+    {{- if not $target -}}
+      {{- range site.Home.AllTranslations -}}{{- if eq .Language.Lang $code -}}{{- $target = .RelPermalink -}}{{- end -}}{{- end -}}
+    {{- end -}}
+    {{- if not $target -}}{{- $target = cond (eq $code "en") "/" (printf "/%s/" $code) -}}{{- end -}}
+  <a href="{{ $target }}" hreflang="{{ $code }}">{{ $label }}<span class="visually-hidden"> – {{ i18n "lang_switch_to" }}</span></a>
+  {{- end -}}
+{{- end -}}
+</div>

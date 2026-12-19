@@ -1,0 +1,247 @@
+[
+  {
+    "id": "1725377000",
+    "parent": null,
+    "name": "vin",
+    "date": "2014-12-04T14:11:46Z",
+    "html": "<p>Hi I am trying to crosscompile libcurl to ARM platform, I followed your recomended steps but did not succed. I might have done some wrong configuration, but do not know where to tweak.  could please look in to it.</p><p>here is my env var settings<br>export ROOTDIR=\"${PWD}\"<br>export CROSS_COMPILE=\"arm-elf\"<br>export AR=${CROSS_COMPILE}-ar<br>export AS=${CROSS_COMPILE}-as<br>export LD=${CROSS_COMPILE}-ld<br>export RANLIB=${CROSS_COMPILE}-ranlib<br>export CC=${CROSS_COMPILE}-gcc<br>export NM=${CROSS_COMPILE}-nm</p><p>export LIBS=\"-lssl-lcrypto\"<br>./configure --prefix=${ROOTDIR}/build --target=${CROSS_COMPILE}<br>--host=${CROSS_COMPILE}</p><p>config.log is attached</p>"
+  },
+  {
+    "id": "1731142915",
+    "parent": "1725377000",
+    "name": "Matteo Mattei",
+    "date": "2014-12-08T10:17:02Z",
+    "html": "<p>I don't see the log... can you try to attach it again?<br>However there is an error in your syntax \"-lssl-lcrypto\" should be \"-lssl -lcrypto\".</p>"
+  },
+  {
+    "id": "1839276256",
+    "parent": null,
+    "name": "Stephen Embree",
+    "date": "2015-02-06T21:33:54Z",
+    "html": "<p>Thanks a lot!  It worked great.  Saved me a lot of time.</p>"
+  },
+  {
+    "id": "2132918655",
+    "parent": null,
+    "name": "Matteo Mattei",
+    "date": "2015-07-13T07:23:27Z",
+    "html": "<p>Have you tried to check the config.log file?<br>The \"checking whether the C compiler works... no\" is a symptom of something not well configured.<br>I would suggest to check the type of error reported in the config.log and then rollback the CFLAGS/LDFLAGS since it is the way to configure the curl library to use the openssl and zlib.</p>"
+  },
+  {
+    "id": "2247659129",
+    "parent": null,
+    "name": "Bo Mellberg",
+    "date": "2015-09-11T08:07:56Z",
+    "html": "<p>I'm trying to configure curl with openssl. It seems as if my compiler complains when I include:</p><p>export LIBS=\"-lssl\"</p><p>It says:</p><p>configure: using LIBS: \"-lssl\"<br>configure: LIBS note: LIBS should only be used to specify libraries (-lname).<br>configure: WARNING: Continuing even with errors mentioned immediately above this line.<br>checking for a BSD-compatible install... /usr/bin/install -c<br>checking for arm-uclinuxeabi-gcc... arm-uclinuxeabi-gcc<br>checking whether the C compiler works... no</p><p>Removing the export lets me configure, but there is no ssl-support.</p><p>This is my configure line:</p><p>./configure --build=i386-linux --host=arm-uclinuxeabi --sysconfdir=/etc --prefix=/usr CFLAGS=\"-mthumb -mcpu=cortex-m3 -Os\" CPPFLAGS=\"-I${DESTDIR}/usr/openssl/include\" LDFLAGS=\"-mthumb -mcpu=cortex-m3 -Wl,-elf2flt=-s -Wl,-elf2flt=16384 -static -L${DESTDIR}/usr/openssl/libs\" --with-ssl --disable-shared --disable-libcurl-option</p>"
+  },
+  {
+    "id": "2252475697",
+    "parent": "2247659129",
+    "name": "Matteo Mattei",
+    "date": "2015-09-14T08:51:32Z",
+    "html": "<p>For a uclinux based system I use the following configuration:</p><p>        export OPENSSL_DIR   = $(ROOTDIR)/openssl/EMV-532x<br>export ZLIB_DIR      = $(ROOTDIR)/zlib/EMV-532x<br>export CROSS_COMPILE = m68k-uclinux<br>export CC            = $(CROSS_COMPILE)-gcc<br>export CX            = $(CROSS_COMPILE)-g++<br>export AR            = $(CROSS_COMPILE)-ar<br>export LD            = $(CROSS_COMPILE)-ld<br>export AS            = $(CROSS_COMPILE)-as<br>export CFLAGS        = -Wstrict-prototypes -Wall -Wno-trigraphs -fno-strict-aliasing -mno-strict-align -fno-builtin -w -msoft-float -Os -m5307 -fno-common -fno-rtti<br>export CPPFLAGS      = -Wstrict-prototypes -D__linux__ -Wall -Wno-trigraphs -fno-strict-aliasing -mno-strict-align -fno-builtin -w -msoft-float -Os -m5307 -fno-comm<br>export LDFLAGS       = -Wl,-elf2flt -Wl,-move-rodata -m5307 -L$(OPENSSL_DIR)/lib -L$(ZLIB_DIR)/lib<br>export FLTFLAGS      = -s 32768 -z<br>export LIBS          = -lssl -lcrypto<br>export CONF_OPTS     = --target=$(CROSS_COMPILE) --host=$(CROSS_COMPILE) --build=i586-pc-linux-gnu --enable-shared=no --with-ssl --with-zlib</p><p>Then the configure part:</p><p>./configure --prefix=$(ROOTDIR)/build $(CONF_OPTS)</p><p>Please note that the above is a Makefile syntax and not bash syntax.</p>"
+  },
+  {
+    "id": "2279649118",
+    "parent": null,
+    "name": "Shrabani Das",
+    "date": "2015-09-29T08:10:40Z",
+    "html": "<p>I want to cross compile curl for arm-linux-gnueabi and want to build cul in arm device.For this I give the below command.</p><p>./configure --prefix=/usr/bin --build=i686-pc-linux-gnu --host= arm-linux-gnueabi --target= arm-linux-gnueabi --with-ssl=/usr/bin/openssl</p><p>But I cannot set curl for arm-linux-gnueabi.</p><p>curl version:     7.44.0<br>  Host setup:       i686-pc-linux-gnu<br>  Install prefix:   /usr/bin<br>  Compiler:         gcc<br>  SSL support:      no      (--with-{ssl,gnutls,nss,polarssl,cyassl,axtls,winssl,darwinssl} )<br>  SSH support:      no      (--with-libssh2)<br>  zlib support:     enabled<br>  GSS-API support:  no      (--with-gssapi)<br>  TLS-SRP support:  no      (--enable-tls-srp)<br>  resolver:         default (--enable-ares / --enable-threaded-resolver)<br>  IPv6 support:     enabled<br>  Unix sockets support: enabled<br>  IDN support:      enabled<br>  Build libcurl:    Shared=yes, Static=yes<br>  Built-in manual:  enabled<br>  --libcurl option: enabled (--disable-libcurl-option)<br>  Verbose errors:   enabled (--disable-verbose)<br>  SSPI support:     no      (--enable-sspi)<br>  ca cert bundle:   /etc/ssl/certs/ca-certificates.crt<br>  ca cert path:     no<br>  LDAP support:     enabled (OpenLDAP)<br>  LDAPS support:    enabled<br>  RTSP support:     enabled<br>  RTMP support:     enabled (librtmp)<br>  metalink support: no      (--with-libmetalink)<br>  HTTP2 support:    disabled (--with-nghttp2)<br>  Protocols:        DICT FILE FTP GOPHER HTTP IMAP LDAP POP3 RTMP RTSP SMTP TELNET TFTP</p><p>Kindly guide me pls to cross compile the curl</p>"
+  },
+  {
+    "id": "2280372892",
+    "parent": "2279649118",
+    "name": "Matteo Mattei",
+    "date": "2015-09-29T17:30:36Z",
+    "html": "<p>Don't add spaces between --host= and arm-linux-gnueabi. The same between --target= and arm-linux-gnueabi.<br>Furthermore try to specify libssl include and libraries using CPPFLAGS and LDFLAGS respectively. The parameter --with-ssl does not accept additional values.</p>"
+  },
+  {
+    "id": "2281563317",
+    "parent": "2280372892",
+    "name": "Shrabani Das",
+    "date": "2015-09-30T10:26:16Z",
+    "html": "<p>Toda I again done all the steps as per the guideline and set CPPFLAGS and LDFLAGS and when I give the below command<br>./configure --prefix=${ROOTDIR}/build --target=${CROSS_COMPILE} --host=${CROSS_COMPILE} --build=i686-linux-gnu --with-ssl --with-zlib.</p><p>After that II am getting the below error.</p><p>checking whether to enable maintainer-specific portions of Makefiles... no<br>checking whether to enable debug build options... no<br>checking whether to enable compiler optimizer... (assumed) yes<br>checking whether to enable strict compiler warnings... no<br>checking whether to enable compiler warnings as errors... no<br>checking whether to enable curl debug memory tracking... no<br>checking whether to enable hiding of library internal symbols... yes<br>checking whether to enable c-ares for DNS lookups... no<br>checking for path separator... :<br>checking for sed... /bin/sed<br>checking for grep... /bin/grep<br>checking for egrep... /bin/grep -E<br>checking for a BSD-compatible install... /usr/bin/install -c<br>checking for arm-linux-gnueabi-gcc... arm-linux-gnueabi-gcc<br>checking whether the C compiler works... no<br>configure: error: in `/home/bitcanny/ARMCURL/curl-7.37.1':<br>configure: error: C compiler cannot create executables<br>See `config.log' for more details</p><p>Kindly guide me how to configure curl for arm-linux-gnueabi. I am facing lots of problem to use curl compilation in eclipse.</p>"
+  },
+  {
+    "id": "2281709198",
+    "parent": null,
+    "name": "Shrabani Das",
+    "date": "2015-09-30T11:32:21Z",
+    "html": "<p>Hi Matteo Mattei</p><p>I can cross compile curl using arm-linux-gnueabi-c++ in eclipse in my project. But when I am trying to run the output file to my arm device which is beaglebone black it is showing below error.</p><p>\"/lib/libc.so.6: version `GLIBC_2.17' not found (required by /usr/lib/libcurl.so.4)\"</p><p>do you have any idea how to solve this error.</p>"
+  },
+  {
+    "id": "2281747090",
+    "parent": "2281709198",
+    "name": "Matteo Mattei",
+    "date": "2015-09-30T11:58:45Z",
+    "html": "<p>The issue is that you have cross-compiled your application with a different GLIBC version that is running on your target device... Try to build your app with cross-compiler with a compatible GLIBC version you have in your device.</p>"
+  },
+  {
+    "id": "2281776258",
+    "parent": "2281747090",
+    "name": "Shrabani Das",
+    "date": "2015-09-30T12:23:35Z",
+    "html": "<p>thanks Matteo. Do you have any idea how to check GLIBC version in ubuntu systems. I am runnung eclipse and cross compile curl.How to solve this GLIBC problem.</p>"
+  },
+  {
+    "id": "2282323916",
+    "parent": "2281776258",
+    "name": "Matteo Mattei",
+    "date": "2015-09-30T17:33:19Z",
+    "html": "<p>you can use \"ldd --version\" to know your system GLIBC version.</p>"
+  },
+  {
+    "id": "2283283659",
+    "parent": "2282323916",
+    "name": "Shrabani Das",
+    "date": "2015-10-01T05:31:34Z",
+    "html": "<p>it is showing :ldd (Ubuntu EGLIBC 2.19-0ubuntu6.6) 2.19<br>Copyright (C) 2014 Free Software Foundation, Inc.<br>This is free software; see the source for copying conditions.  There is NO<br>warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.<br>Written by Roland McGrath and Ulrich Drepper.</p><p>but how to check my GLIBC version on my ARM machine. I am using beagle bone black which is using angstrom distribution. So how to update my GLIBC version to there.</p>"
+  },
+  {
+    "id": "2284003564",
+    "parent": "2283283659",
+    "name": "Matteo Mattei",
+    "date": "2015-10-01T16:24:31Z",
+    "html": "<p>Look here to learn how to know the glibc used by your system <a href=\"http://unix.stackexchange.com/questions/120380/what-c-library-version-does-my-system-use\" rel=\"nofollow ugc\">http://unix.stackexchange.c...</a></p>"
+  },
+  {
+    "id": "2334296596",
+    "parent": null,
+    "name": "Thien",
+    "date": "2015-10-30T05:51:05Z",
+    "html": "<p>Hi Matteo Mattei,<br>Did your config but the compiler is:<br>Compiler: gcc</p><p>The result:</p><p>curl version:     7.45.0</p><p>  Host setup:       arm-none-linux-gnueabi</p><p>  Install prefix:   /home/edk/libCurl/build</p><p>  Compiler:         gcc</p><p>  SSL support:      no      (--with-{ssl,gnutls,nss,polarssl,cyassl,axtls,winssl,darwinssl} )</p><p>  SSH support:      no      (--with-libssh2)</p><p>  zlib support:     enabled</p><p>  GSS-API support:  no      (--with-gssapi)</p><p>  TLS-SRP support:  no      (--enable-tls-srp)</p><p>  resolver:         default (--enable-ares / --enable-threaded-resolver)</p><p>  IPv6 support:     no      (--enable-ipv6)</p><p>  Unix sockets support: enabled</p><p>  IDN support:      enabled</p><p>  Build libcurl:    Shared=yes, Static=yes</p><p>  Built-in manual:  enabled</p><p>  --libcurl option: enabled (--disable-libcurl-option)</p><p>  Verbose errors:   enabled (--disable-verbose)</p><p>  SSPI support:     no      (--enable-sspi)</p><p>  ca cert bundle:   no</p><p>  ca cert path:     no</p><p>  LDAP support:     enabled (OpenLDAP)</p><p>  LDAPS support:    enabled</p><p>  RTSP support:     enabled</p><p>  RTMP support:     enabled (librtmp)</p><p>  metalink support: no      (--with-libmetalink)</p><p>  HTTP2 support:    disabled (--with-nghttp2)</p><p>  Protocols:        DICT FILE FTP GOPHER HTTP IMAP LDAP POP3 RTMP RTSP SMTP TELNET TFTP</p><p>Could you please help me to fix this problem ?</p>"
+  },
+  {
+    "id": "2334423169",
+    "parent": "2334296596",
+    "name": "Matteo Mattei",
+    "date": "2015-10-30T09:13:02Z",
+    "html": "<p>It seems you don't have exported CROSS_COMPILE variable. In the previous example I used:</p><p>export CROSS_COMPILE=\"arm-none-linux-gnueabi\"</p><p>But if you don't have arm-none-linux-gnueabi-gcc in your PATH, you have to change CROSS_COMPILE variable to the following:</p><p>export CROSS_COMPILE=\"/path/to/your/cross-compiler/arm-none-linux-gnueabi\"</p>"
+  },
+  {
+    "id": "2334453012",
+    "parent": "2334423169",
+    "name": "Thien",
+    "date": "2015-10-30T09:52:10Z",
+    "html": "<p>Hi,</p><p>it not helpful.</p><p>i changed CROSS_COMPILE = \"/home/edk/impinj_etk/arm-toolchain/arm-none-linux-gnueabi\".</p><p>./config has error:</p><p>error message: checking curl version... 7.37.1</p><p>checking build system type... i586-pc-linux-gnu</p><p>checking host system type... Invalid configuration `/home/edk/impinj_etk/arm-toolchain/arm-none-linux-gnueabi': machine `/home/edk/impinj_etk/arm-toolchain/arm-none' not recognized</p><p>configure: error: /bin/bash ./config.sub /home/edk/impinj_etk/arm-toolchain/arm-none-linux-gnueabi failed</p><p>you can see the screenshot in the attachment.</p>"
+  },
+  {
+    "id": "2334466308",
+    "parent": "2334453012",
+    "name": "Matteo Mattei",
+    "date": "2015-10-30T10:08:52Z",
+    "html": "<p>Sorry, make sure to put your cross compiler in the PATH so that when you type for example \"arm-none-linux-gnueabi-gcc --version\" it prints the version of the compiler. Then use the original sequence I suggest in the post. The error you are having is because of --target and --host parameters passed to the configure that need to know the architecture of the target device (and a path is obviously not valid).</p>"
+  },
+  {
+    "id": "2796841003",
+    "parent": null,
+    "name": "Sansheel Kokne (Sunny)",
+    "date": "2016-07-22T06:52:15Z",
+    "html": "<p>Hello Matteo Mattei,<br>i have followed the steps and i have the build folder tree with the new curl library and application with OpenSSL and Zlib support cross compiled for ARM on my development machine same as you mentioned above.<br>Now, i have to execute this curl on my arm based device. it boots from sdcard.<br>so i wanted to know how to execute curl on the kernel in the sdcard.<br>i would appreciate your help.</p><p>thank you</p>"
+  },
+  {
+    "id": "2800233146",
+    "parent": "2796841003",
+    "name": "Matteo Mattei",
+    "date": "2016-07-24T07:54:26Z",
+    "html": "<p>Just copy the build folder in your SD card and execute curl from there.</p>"
+  },
+  {
+    "id": "3175092517",
+    "parent": null,
+    "name": "Greg Rowe",
+    "date": "2017-02-25T23:28:01Z",
+    "html": "<p>I've found an easier way to do this using OpenSSL 1.1.0e and Curl 7.53.1.  By installing the cross-compiled OpenSSL locally you can tell Curl to build using that version of OpenSSL.  Put your cross compiler in your PATH and do the following:</p><p># OpenSSL<br>$ ./Configure --cross-compile-prefix=arm-none-linux-gnueabi- --prefix=$PWD/install threads linux-armv4<br>$ make &amp;&amp; make install</p><p># Curl<br>$ ./configure --host=arm-none-linux-gnueabi --with-ssl=$(realpath ../openssl/install)<br>$ make</p><p></p>"
+  },
+  {
+    "id": "3410584727",
+    "parent": null,
+    "name": "Giang Do",
+    "date": "2017-07-11T03:17:30Z",
+    "html": "<p>Hello Matteo Mattei</p><p>I want to use curl on EDB9315.<br>I use ubuntu 14.04 64bit to configure curl as your advice.<br>And I copy all file at lib and bin into my board. But it's not run.<br>It shows <br>~ # curl <a href=\"http://google.com\" rel=\"nofollow ugc\">http://google.com</a><br>/bin/curl: 1: Syntax error: \")\" unexpected</p><p>Please advise.</p><p>Thanks a lot !</p>"
+  },
+  {
+    "id": "3411053341",
+    "parent": "3410584727",
+    "name": "Matteo Mattei",
+    "date": "2017-07-11T12:46:50Z",
+    "html": "<p>Are you using the right cross compiler?<br>Can you verify the compiled curl binary is compiled for your architecture using \"file /path/to/curl\" once it is uploaded to the target?</p>"
+  },
+  {
+    "id": "3412486388",
+    "parent": "3411053341",
+    "name": "Giang Do",
+    "date": "2017-07-12T05:41:10Z",
+    "html": "<p>Hi Matteo Mattei <br>All steps that I ran:<br>1. Download zlib, openssl, and curl at Downloads/LIB/ path<br>2. Configure and build zlib<br>cd Downloads/LIB/<br>export ROOTDIR=\"${PWD}\"<br>cd zlib/<br>./configure --prefix=${ROOTDIR}/build/zlib<br>make<br>make install<br>3. Configure and build openssl<br>cd ../openssl/<br>./config --prefix=${ROOTDIR}/build/openssl<br>make<br>make install</p><p>4. Configure and build curl<br>cd ../curl/<br>export CROSS_COMPILE=\"arm-linux-gnueabi\"<br>export CPPFLAGS=\"-I${ROOTDIR}/build/openssl/include -I${ROOTDIR}/build/zlib/include\"<br>export LDFLAGS=\"-L${ROOTDIR}/build/openssl/lib -L${ROOTDIR}/build/zlib/lib\"<br>export AR=${CROSS_COMPILE}-ar<br>export AS=${CROSS_COMPILE}-as<br>export LD=${CROSS_COMPILE}-ld<br>export RANLIB=${CROSS_COMPILE}-ranlib<br>export CC=${CROSS_COMPILE}-gcc<br>export NM=${CROSS_COMPILE}-nm<br>export LIBS=\"-lssl -lcrypto\"<br>./configure --prefix=${ROOTDIR}/build/curl --target=${CROSS_COMPILE} --host=${CROSS_COMPILE} --build=i586-pc-linux-gnu --with-ssl --with-zlib</p><p>the error show<br>checking for recv... no<br>configure: error: Unable to link function recv<br>I don't know how to run curl into my board.<br>Please help me !</p><p>Thanks a lot !</p><p>The config.log<br>==========This file contains any messages produced by compilers while<br>running configure, to aid debugging if configure makes a mistake.</p><p>It was created by curl configure -, which was<br>generated by GNU Autoconf 2.69.  Invocation command line was</p><p>  $ ./configure --prefix=/home/thanhkieu/Downloads/LIB/build/curl --target=arm-linux-gnueabi --host=arm-linux-gnueabi --build=i586-pc-linux-gnu --with-ssl --with-zlib</p><p>## --------- ##<br>## Platform. ##<br>## --------- ##</p><p>hostname = Huy<br>uname -m = x86_64<br>uname -r = 3.16.0-38-generic<br>uname -s = Linux<br>uname -v = #52~14.04.1-Ubuntu SMP Fri May 8 09:43:57 UTC 2015</p><p>/usr/bin/uname -p = unknown<br>/bin/uname -X     = unknown</p><p>/bin/arch              = unknown<br>/usr/bin/arch -k       = unknown<br>/usr/convex/getsysinfo = unknown<br>/usr/bin/hostinfo      = unknown<br>/bin/machine           = unknown<br>/usr/bin/oslevel       = unknown<br>/bin/universe          = unknown</p><p>PATH: /usr/local/sbin<br>PATH: /usr/local/bin<br>PATH: /usr/sbin<br>PATH: /usr/bin<br>PATH: /sbin<br>PATH: /bin<br>PATH: /usr/games<br>PATH: /usr/local/games</p><p>## ----------- ##<br>## Core tests. ##<br>## ----------- ##</p><p>configure:3106: checking whether to enable maintainer-specific portions of Makefiles<br>configure:3115: result: no<br>configure:3139: checking whether make supports nested variables<br>configure:3156: result: yes<br>configure:3169: checking whether to enable debug build options<br>configure:3188: result: no<br>configure:3192: checking whether to enable compiler optimizer<br>configure:3213: result: (assumed) yes<br>configure:3225: checking whether to enable strict compiler warnings<br>configure:3244: result: no<br>configure:3248: checking whether to enable compiler warnings as errors<br>configure:3267: result: no<br>configure:3271: checking whether to enable curl debug memory tracking<br>configure:3290: result: no<br>configure:3304: checking whether to enable hiding of library internal symbols<br>configure:3325: result: yes<br>configure:3336: checking whether to enable c-ares for DNS lookups<br>configure:3358: result: no<br>configure:3362: checking whether to disable dependency on -lrt<br>configure:3378: result: (assumed no)<br>configure:3407: checking for path separator<br>configure:3409: result: :<br>configure:3419: checking for a sed that does not truncate output<br>configure:3483: result: /bin/sed<br>configure:3501: checking whether to build with code coverage support<br>configure:3521: result: no<br>configure:3895: checking for grep<br>configure:3914: found /bin/grep<br>configure:3927: result: /bin/grep<br>configure:3943: checking for egrep<br>configure:3946: result: /bin/grep -E<br>configure:4329: checking for a BSD-compatible install<br>configure:4397: result: /usr/bin/install -c<br>configure:4419: checking for arm-linux-gnueabi-gcc<br>configure:4446: result: arm-linux-gnueabi-gcc<br>configure:4715: checking for C compiler version<br>configure:4724: arm-linux-gnueabi-gcc --version &gt;&amp;5<br>arm-linux-gnueabi-gcc (Ubuntu/Linaro 4.7.3-12ubuntu1) 4.7.3<br>Copyright (C) 2012 Free Software Foundation, Inc.<br>This is free software; see the source for copying conditions.  There is NO<br>warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p><p>configure:4735: $? = 0<br>configure:4724: arm-linux-gnueabi-gcc -v &gt;&amp;5<br>Using built-in specs.<br>COLLECT_GCC=arm-linux-gnueabi-gcc<br>COLLECT_LTO_WRAPPER=/usr/lib/gcc-cross/arm-linux-gnueabi/4.7/lto-wrapper<br>Target: arm-linux-gnueabi<br>Configured with: ../src/configure -v --with-pkgversion='Ubuntu/Linaro 4.7.3-12ubuntu1' --with-bugurl=file:///usr/share/doc/gcc-4.7/README.Bugs --enable-languages=c,c++,go,fortran,objc,obj-c++ --prefix=/usr --program-suffix=-4.7 --enable-shared --enable-linker-build-id --libexecdir=/usr/lib --without-included-gettext --enable-threads=posix --with-gxx-include-dir=/usr/arm-linux-gnueabi/include/c++/4.7.3 --libdir=/usr/lib --enable-nls --with-sysroot=/ --enable-clocale=gnu --enable-libstdcxx-debug --enable-gnu-unique-object --disable-libmudflap --disable-libitm --enable-plugin --with-system-zlib --enable-objc-gc --with-cloog --enable-cloog-backend=ppl --disable-cloog-version-check --disable-ppl-version-check --enable-multiarch --enable-multilib --disable-sjlj-exceptions --with-arch=armv5t --with-float=soft --disable-werror --enable-checking=release --build=x86_64-linux-gnu --host=x86_64-linux-gnu --target=arm-linux-gnueabi --program-prefix=arm-linux-gnueabi- --includedir=/usr/arm-linux-gnueabi/include<br>Thread model: posix<br>gcc version 4.7.3 (Ubuntu/Linaro 4.7.3-12ubuntu1) <br>configure:4735: $? = 0<br>configure:4724: arm-linux-gnueabi-gcc -V &gt;&amp;5<br>arm-linux-gnueabi-gcc: error: unrecognized command line option '-V'<br>arm-linux-gnueabi-gcc: fatal error: no input files<br>compilation terminated.<br>configure:4735: $? = 4<br>configure:4724: arm-linux-gnueabi-gcc -qversion &gt;&amp;5<br>arm-linux-gnueabi-gcc: error: unrecognized command line option '-qversion'<br>arm-linux-gnueabi-gcc: fatal error: no input files<br>compilation terminated.<br>configure:4735: $? = 4<br>configure:4754: checking whether the C compiler works<br>configure:4776: arm-linux-gnueabi-gcc  -I/home/thanhkieu/Downloads/LIB/build/openssl/include -I/home/thanhkieu/Downloads/LIB/build/zlib/include -L/home/thanhkieu/Downloads/LIB/build/openssl/lib -L/home/thanhkieu/Downloads/LIB/build/zlib/lib conftest.c -lssl -lcrypto &gt;&amp;5<br>configure:4780: $? = 0<br>configure:4828: result: yes<br>configure:4831: checking for C compiler default output file name<br>configure:4833: result: a.out<br>configure:4839: checking for suffix of executables<br>configure:4846: arm-linux-gnueabi-gcc -o conftest  -I/home/thanhkieu/Downloads/LIB/build/openssl/include -I/home/thanhkieu/Downloads/LIB/build/zlib/include -L/home/thanhkieu/Downloads/LIB/build/openssl/lib -L/home/thanhkieu/Downloads/LIB/build/zlib/lib conftest.c -lssl -lcrypto &gt;&amp;5<br>configure:4850: $? = 0<br>configure:4872: result: <br>configure:4893: checking whether we are cross compiling<br>configure:4931: result: yes<br>configure:4936: checking for suffix of object files<br>configure:4957: arm-linux-gnueabi-gcc -c  -I/home/thanhkieu/Downloads/LIB/build/openssl/include -I/home/thanhkieu/Downloads/LIB/build/zlib/include conftest.c &gt;&amp;5<br>configure:4961: $? = 0<br>configure:4982: result: o<br>configure:4986: checking whether we are using the GNU C compiler<br>configure:5004: arm-linux-gnueabi-gcc -c  -I/home/thanhkieu/Downloads/LIB/build/openssl/include -I/home/thanhkieu/Downloads/LIB/build/zlib/include conftest.c &gt;&amp;5<br>configure:5004: $? = 0<br>configure:5013: result: yes<br>configure:5022: checking whether arm-linux-gnueabi-gcc accepts -g<br>configure:5041: arm-linux-gnueabi-gcc -c -g -I/home/thanhkieu/Downloads/LIB/build/openssl/include -I/home/thanhkieu/Downloads/LIB/build/zlib/include conftest.c &gt;&amp;5<br>configure:5041: $? = 0<br>configure:5080: result: yes<br>configure:5097: checking for arm-linux-gnueabi-gcc option to accept ISO C89<br>configure:5159: arm-linux-gnueabi-gcc  -c -g -O2 -I/home/thanhkieu/Downloads/LIB/build/openssl/include -I/home/thanhkieu/Downloads/LIB/build/zlib/include conftest.c &gt;&amp;5<br>configure:5159: $? = 0<br>configure:5172: result: none needed<br>configure:5197: checking whether arm-linux-gnueabi-gcc understands -c and -o together<br>configure:5218: arm-linux-gnueabi-gcc -c conftest.c -o conftest2.o<br>configure:5221: $? = 0<br>configure:5218: arm-linux-gnueabi-gcc -c conftest.c -o conftest2.o<br>configure:5221: $? = 0<br>configure:5233: result: yes<br>configure:5256: checking how to run the C preprocessor<br>configure:5287: arm-linux-gnueabi-gcc -E -I/home/thanhkieu/Downloads/LIB/build/openssl/include -I/home/thanhkieu/Downloads/LIB/build/zlib/include conftest.c<br>configure:5287: $? = 0<br>configure:5301: arm-linux-gnueabi-gcc -E -I/home/thanhkieu/Downloads/LIB/build/openssl/include -I/home/thanhkieu/Downloads/LIB/build/zlib/include conftest.c<br>conftest.c:9:28: fatal error: ac_nonexistent.h: No such file or directory<br>compilation terminated.<br>configure:5301: $? = 1<br>configure: failed program was:<br>| /* confdefs.h */<br>| #define PACKAGE_NAME \"curl\"<br>| #define PACKAGE_TARNAME \"curl\"<br>| #define PACKAGE_VERSION \"-\"<br>| #define PACKAGE_STRING \"curl -\"<br>| #define PACKAGE_BUGREPORT \"a suitable curl mailing list: <a href=\"https://curl.haxx.se/mail/\" rel=\"nofollow ugc\">https://curl.haxx.se/mail/</a>\"<br>| #define PACKAGE_URL \"\"<br>| /* end confdefs.h.  */<br>| #include &lt;ac_nonexistent.h&gt;<br>configure:5326: result: arm-linux-gnueabi-gcc -E<br>configure:5346: arm-linux-gnueabi-gcc -E -I/home/thanhkieu/Downloads/LIB/build/openssl/include -I/home/thanhkieu/Downloads/LIB/build/zlib/include conftest.c<br>configure:5346: $? = 0<br>configure:5360: arm-linux-gnueabi-gcc -E -I/home/thanhkieu/Downloads/LIB/build/openssl/include -I/home/thanhkieu/Downloads/LIB/build/zlib/include conftest.c<br>conftest.c:9:28: fatal error: ac_nonexistent.h: No such file or directory<br>compilation terminated.<br>configure:5360: $? = 1<br>configure: failed program was:<br>| /* confdefs.h */<br>================</p>"
+  },
+  {
+    "id": "3412553801",
+    "parent": "3412486388",
+    "name": "Matteo Mattei",
+    "date": "2017-07-12T07:21:46Z",
+    "html": "<p>The \"recv\" error is reported here: <a href=\"https://stackoverflow.com/questions/44343570/cross-compiling-libcurl-for-arm-linux-gnueabihf-unable-to-link-function-recv\" rel=\"nofollow ugc\">https://stackoverflow.com/q...</a><br>So please try to use a different curl version</p>"
+  },
+  {
+    "id": "3415890942",
+    "parent": "3412553801",
+    "name": "Giang Do",
+    "date": "2017-07-14T04:24:29Z",
+    "html": "<p>tks @matteomattei:disqus <br>I rebuild with other version. It's succesful.<br>I file into /lib and /bin of  my board. Then I ran<br>curl -v -&gt; It's OK. Show exactly version.<br>I try with<br>curl <a href=\"http://google.com\" rel=\"nofollow ugc\">http://google.com</a><br>It shows<br>curl: (6) Couldn't resolve host '<a href=\"http://google.com\" rel=\"nofollow ugc\">google.com</a>'<br>I don't know how to resolve it.<br>Please help me !</p><p>Thanks a lot</p>"
+  },
+  {
+    "id": "3416028887",
+    "parent": null,
+    "name": "Giang Do",
+    "date": "2017-07-14T07:48:43Z",
+    "html": "<p>hello Matteo Mattei</p><p>I just complete and other error come with me.<br>I just run<br>./configure --prefix=/home/giangdo/charger/curl-7.47.1/output/ --build=i686-pc-linux-gnu --host=arm-linux --target=arm-linux CC=/usr/local/arm/3.4/bin/arm-linux-gcc --enable-ipv6 --with-zlib --with-{ssl,gnutls,nss,polarssl,mbedtls,cyassl,axtls,winssl,darwinssl}</p><p>After it completes, terminal shows</p><p>configure: Configured to build curl/libcurl:</p><p>  curl version:     7.47.1<br>  Host setup:       arm-unknown-linux-gnu<br>  Install prefix:   /home/giangdo/charger/curl-7.47.1/output<br>  Compiler:         /usr/local/arm/3.4/bin/arm-linux-gcc<br>  SSL support:      no      (--with-{ssl,gnutls,nss,polarssl,mbedtls,cyassl,axtls,winssl,darwinssl} )<br>  SSH support:      no      (--with-libssh2)<br>  zlib support:     no      (--with-zlib)<br>  GSS-API support:  no      (--with-gssapi)<br>  TLS-SRP support:  no      (--enable-tls-srp)<br>  resolver:         default (--enable-ares / --enable-threaded-resolver)<br>  IPv6 support:     enabled<br>  Unix sockets support: enabled<br>  IDN support:      no      (--with-{libidn,winidn})<br>  Build libcurl:    Shared=yes, Static=yes<br>  Built-in manual:  enabled<br>  --libcurl option: enabled (--disable-libcurl-option)<br>  Verbose errors:   enabled (--disable-verbose)<br>  SSPI support:     no      (--enable-sspi)<br>  ca cert bundle:   no<br>  ca cert path:     no<br>  LDAP support:     no      (--enable-ldap / --with-ldap-lib / --with-lber-lib)<br>  LDAPS support:    no      (--enable-ldaps)<br>  RTSP support:     enabled<br>  RTMP support:     no      (--with-librtmp)<br>  metalink support: no      (--with-libmetalink)<br>  PSL support:      no      (libpsl not found)<br>  HTTP2 support:    disabled (--with-nghttp2)<br>  Protocols:        DICT FILE FTP GOPHER HTTP IMAP POP3 RTSP SMTP TELNET TFTP</p><p>============================</p><p>I copy then run but no lucky</p><p>Here's an issue<br>curl <a href=\"http://google.com\" rel=\"nofollow ugc\">google.com</a><br>curl: (6) Couldn't resolve host '<a href=\"http://google.com\" rel=\"nofollow ugc\">google.com</a>'</p><p>Please help me !</p><p>Thanks a lot !</p>"
+  },
+  {
+    "id": "3416039535",
+    "parent": "3416028887",
+    "name": "Matteo Mattei",
+    "date": "2017-07-14T08:03:10Z",
+    "html": "<p>As a first step make sure the /etc/resolv.conf is properly configured on your board and try to resolve <a href=\"http://google.com\" rel=\"nofollow ugc\">google.com</a> with ping and nslookup commands. After that, if the problem persists try to look here: <a href=\"https://ubuntuforums.org/showthread.php?t=2206748\" rel=\"nofollow ugc\">https://ubuntuforums.org/sh...</a></p>"
+  },
+  {
+    "id": "4065787377",
+    "parent": null,
+    "name": "Calvin Chen",
+    "date": "2018-08-29T02:48:15Z",
+    "html": "<p>Hello Matteo Mattei</p><p>The following are my curl configure summary,it seem to support ftps and https. but after make &amp; make install.I ran the curl.It showed <br>\" curl 7.50.0 (arm-arago-linux-gnueabi) libcurl/7.21.2 zlib/1.2.3 Protocols: dict file ftp gopher http imap pop3 rtsp smtp telnet tftp Features: Largefile libz\"<br>Do I lose something on this question,thanks a lot.</p><p>  curl version:     7.50.0<br>  Host setup:       arm-arago-linux-gnueabi<br>  Install prefix:  /home/calvin/Downloads/ConnectedDVR/car_dvr_rdk/target/filesys/opt/dvr<br>  Compiler:        /home/calvin/Downloads/ConnectedDVR/car_dvr_rdk/../ti_tools/linux_devkit/bin/arm-arago-linux-gnueabi-gcc<br>  SSL support:      enabled (OpenSSL)<br>  SSH support:      no      (--with-libssh2)<br>  zlib support:     enabled<br>  GSS-API support:  no      (--with-gssapi)<br>  TLS-SRP support:  no      (--enable-tls-srp)<br>  resolver:         default (--enable-ares / --enable-threaded-resolver)<br>  IPv6 support:     enabled<br>  Unix sockets support: enabled<br>  IDN support:      no      (--with-{libidn,winidn})<br>  Build libcurl:    Shared=yes, Static=yes<br>  Built-in manual:  enabled<br>  --libcurl option: enabled (--disable-libcurl-option)<br>  Verbose errors:   enabled (--disable-verbose)<br>  SSPI support:     no      (--enable-sspi)<br>  ca cert bundle:   no<br>  ca cert path:     no<br>  ca fallback:      no<br>  LDAP support:     no      (--enable-ldap / --with-ldap-lib / --with-lber-lib)<br>  LDAPS support:    no      (--enable-ldaps)<br>  RTSP support:     enabled<br>  RTMP support:     no      (--with-librtmp)<br>  metalink support: no      (--with-libmetalink)<br>  PSL support:      no      (libpsl not found)<br>  HTTP2 support:    disabled (--with-nghttp2)<br>  Protocols:        DICT FILE FTP FTPS GOPHER HTTP HTTPS IMAP IMAPS POP3 POP3S RTSP SMB SMBS SMTP SMTPS TELNET TFTP</p>"
+  },
+  {
+    "id": "4525659314",
+    "parent": null,
+    "name": "mtl256",
+    "date": "2019-07-03T14:33:43Z",
+    "html": "<p>Dear Mr. Mattei,</p><p>Thank you for your helpful tutorial.<br>I'm facing a problem with compiling libCurl using a different compiler and I'm wondering if you can help me solve the issue.</p><p>my setup is as follows:<br>I'm coding for an embedded device that has \"armv71-unknown\" architecture.<br>I develop the code on Ubuntu using netbeans IDE, and I'm using a custom C++ compiler provided by the manufacturer of the embedded device.</p><p>I followed your tutorial and I only changed following line:<br>instead of:<br>$ export CROSS_COMPILE=\"arm-none-linux-gnueabi\"<br>I used:<br>$ export CROSS_COMPILE=\"/home/dir/to/compiler/compilername\"</p><p>The terminal displays:<br>checking host system type... invalid configuration '/home/dir/to/compiler/compilername': machine '/home/dir/to/compiler/compilername' not recognized<br>configure: error: bin/bash ./config.sub /home/dir/to/compiler/compilername failed</p><p>Kindly, could you help me solve the issue?</p><p>Many thanks.</p>"
+  },
+  {
+    "id": "4526773156",
+    "parent": "4525659314",
+    "name": "mtl256",
+    "date": "2019-07-04T09:49:55Z",
+    "html": "<p>Update: I managed to bypass the issue, but now I have the following issue:</p><p>After running the configuration, the terminal shows the following error:</p><p>checking if compiler halts on function prototype mismatch... no<br>configure: error: compiler does not halt on function prototype mismatch.</p><p>any suggestions?</p>"
+  },
+  {
+    "id": "4526951406",
+    "parent": "4526773156",
+    "name": "mtl256",
+    "date": "2019-07-04T13:30:47Z",
+    "html": "<p>Update: I managed to bypass the latest error by commenting-out the line that lets the library checks for function prototype mismatch.<br>Unfortunately, I'm facing a new problem where the log file states the following error:</p><p>Cannot find -lsocket<br>collect2: error: ld returned 1 exit status<br>configure:19678: $? = 1<br>configure: failed program was:<br>| /* confdefs.h */<br>| #define PACKAGE_NAME \"curl\"<br>| #define PACKAGE_TARNAME \"curl\"<br>| #define PACKAGE_VERSION \"-\"<br>| #define PACKAGE_STRING \"curl -\"<br>| #define PACKAGE_BUGREPORT \"a suitable curl mailing list: <a href=\"https://curl.haxx.se/mail/\" rel=\"nofollow ugc\">https://curl.haxx.se/mail/</a>\"<br>| #define PACKAGE_URL \"\"<br>| #define PACKAGE \"curl\"<br>| #define VERSION \"-\"<br>| #define OS \"arm-hisiv300-linux-uclibcgnueabi\"<br>| #define _FILE_OFFSET_BITS 64<br>| #define STDC_HEADERS 1<br>| #define HAVE_SYS_TYPES_H 1<br>| #define HAVE_SYS_STAT_H 1<br>| #define HAVE_STDLIB_H 1<br>| #define HAVE_STRING_H 1<br>| #define HAVE_MEMORY_H 1<br>| #define HAVE_STRINGS_H 1<br>| #define HAVE_INTTYPES_H 1<br>| #define HAVE_STDINT_H 1<br>| #define HAVE_UNISTD_H 1<br>| #define HAVE_DLFCN_H 1<br>| #define LT_OBJDIR \".libs/\"<br>| #define HAVE_LDAP_SSL 1<br>| /* end confdefs.h.  */<br>| <br>| <br>|           /* includes start */<br>| #ifdef HAVE_WINDOWS_H<br>| #  ifndef WIN32_LEAN_AND_MEAN<br>| #    define WIN32_LEAN_AND_MEAN<br>| #  endif<br>| #  include &lt;windows.h&gt;<br>| #  ifdef HAVE_WINSOCK2_H<br>| #    include &lt;winsock2.h&gt;<br>| #  else<br>| #    ifdef HAVE_WINSOCK_H<br>| #      include &lt;winsock.h&gt;<br>| #    endif<br>| #  endif<br>| #endif<br>| /* includes end */<br>|           /* includes start */<br>| #ifdef HAVE_PROTO_BSDSOCKET_H<br>| #  include &lt;proto bsdsocket.h=\"\"&gt;<br>|   struct Library *SocketBase = NULL;<br>| #endif<br>| /* includes end */<br>|           #if !defined(HAVE_WINDOWS_H) &amp;&amp; !defined(HAVE_PROTO_BSDSOCKET_H)<br>|             int connect(int, void*, int);<br>|           #endif<br>| <br>| int main (void)<br>| {<br>| <br>|           if(0 != connect(0, 0, 0))<br>|             return 1;<br>| <br>|  ;<br>|  return 0;<br>| }<br>| <br>configure:19691: result: cannot find connect<br>configure:19693: error: cannot find connect function in libraries.</p><p>any suggestions?</p>"
+  },
+  {
+    "id": "4831504816",
+    "parent": null,
+    "name": "Santaji Suravse",
+    "date": "2020-03-13T14:30:37Z",
+    "html": "<p>Hello  Matteo Mattei,</p><p>I want  to build <a href=\"http://libcrypto.so\" rel=\"nofollow ugc\">libcrypto.so</a> with curl support. what should i do</p>"
+  },
+  {
+    "id": "4982000618",
+    "parent": null,
+    "name": "Gary Berkheiser",
+    "date": "2020-07-06T21:15:35Z",
+    "html": "<p>I arrived here after a long google search.  Following your pointers I set up to build with arm-angstrom-linux-gnueabi as my toolkit.  When I run the configure script, I get an error \"checking for \"/dev/urandom\"... configure: error: cannot check for file existence when cross compiling.\"</p><p>Do you have any suggestions on a work-around for this?</p><p>Thanks in advance.</p>"
+  }
+]

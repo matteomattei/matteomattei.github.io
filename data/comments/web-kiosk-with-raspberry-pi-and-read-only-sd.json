@@ -1,0 +1,359 @@
+[
+  {
+    "id": "2548951032",
+    "parent": null,
+    "name": "TedM",
+    "date": "2016-03-03T08:57:06Z",
+    "html": "<p>Followed this guide (except the read-only part) and it works like a charm! Thanks!</p><p>I have an issue with midori though and would like to know if you know a quick fix for it. I've tried a couple of things but none of them seem to help. Also my google-fu has let me down.</p><p>I use the project for a lobby computer that shows meetings from a gmail account among other things. The login cookies from the google account doesn't seem to survive page reloads or restarts. Every morning the page reloads and we loose the login. After raspberry reboots it's the same thing. Have to login again. I started midori via \"xinit midori\" and set the settings to save cookies even from sites I don't visit and to keep cookies for a year but without luck. As soon as the page reloads I have to login again. The windows computer that this project replaces does autologin even after reboots.</p>"
+  },
+  {
+    "id": "2549008240",
+    "parent": "2548951032",
+    "name": "Matteo Mattei",
+    "date": "2016-03-03T10:12:25Z",
+    "html": "<p>Hi Ted, try to look at <a href=\"https://wiki.xfce.org/midori/faq\" rel=\"nofollow ugc\">https://wiki.xfce.org/midor...</a></p>"
+  },
+  {
+    "id": "2582913518",
+    "parent": null,
+    "name": "Matteo Mattei",
+    "date": "2016-03-22T12:02:03Z",
+    "html": "<p>Great! ;-)</p>"
+  },
+  {
+    "id": "2589116463",
+    "parent": null,
+    "name": "Matteo Mattei",
+    "date": "2016-03-25T19:05:21Z",
+    "html": "<p>I think so... look here: <a href=\"https://wiki.xfce.org/midori/faq#web_applications\" rel=\"nofollow ugc\">https://wiki.xfce.org/midor...</a></p>"
+  },
+  {
+    "id": "2594409605",
+    "parent": null,
+    "name": "Matteo Mattei",
+    "date": "2016-03-29T07:01:53Z",
+    "html": "<p>I never tried iceweasel with my Pi but I would suggest mounting /home/pi using tmpfs. It should work...</p>"
+  },
+  {
+    "id": "2707972726",
+    "parent": null,
+    "name": "carlos",
+    "date": "2016-06-02T10:34:25Z",
+    "html": "<p>thanks for the instructions, is there a way to install vnc and run it on boot to show the current rpi display remotely(so i can help the user remotely)? i tried to install and run x11vnc but with no luck.</p>"
+  },
+  {
+    "id": "2710629324",
+    "parent": "2707972726",
+    "name": "Matteo Mattei",
+    "date": "2016-06-03T17:54:43Z",
+    "html": "<p>Look at <a href=\"http://blog.tonywall.co/2013/07/setting-up-raspberry-pi-for-headless-mode-with-x11vnc/\" rel=\"nofollow ugc\">http://blog.tonywall.co/201...</a></p>"
+  },
+  {
+    "id": "2821137354",
+    "parent": null,
+    "name": "Max Mitchell",
+    "date": "2016-08-04T21:14:39Z",
+    "html": "<p>Thank you for this. Really useful.</p>"
+  },
+  {
+    "id": "2867040220",
+    "parent": null,
+    "name": "John Sibly",
+    "date": "2016-08-30T13:30:52Z",
+    "html": "<p>Great blog post-really clear. I've followed the steps to turn a rpi into read only mode, and the sd card is definitely read only (I can tell from the command line), however when booting into the GUI the Pi is stuck on the log in screen. Entering the correct credential it feels like it's trying to start for a few seconds, but then failing and going back to the log in screen again. If I flip it back into read/write mode it boots in the GUI successfully. Is there an additional step I'm missing to be able to log into the GUI while read only?</p>"
+  },
+  {
+    "id": "2867111552",
+    "parent": "2867040220",
+    "name": "Matteo Mattei",
+    "date": "2016-08-30T14:18:48Z",
+    "html": "<p>Hi John,<br>the guide works if you use midori as the only full-screen web browser without any other X application and no user login. If you need the GUI you will end up using a read-write SD card because there are lot of applications that need to access in write mode to the flash. You might try to mount more partitions as tmpfs but it's an hard work...</p>"
+  },
+  {
+    "id": "2867150411",
+    "parent": "2867111552",
+    "name": "John Sibly",
+    "date": "2016-08-30T14:42:57Z",
+    "html": "<p>Thanks for the feedback Matteo. I'm trying to achieve something very similar-just using Chromium fullscreen (need to support a particular plug in). I'll report back if I find any other useful info.</p>"
+  },
+  {
+    "id": "2867158574",
+    "parent": "2867150411",
+    "name": "Matteo Mattei",
+    "date": "2016-08-30T14:47:53Z",
+    "html": "<p>Sure!!! Let me know if you find some useful info...</p>"
+  },
+  {
+    "id": "3014378627",
+    "parent": null,
+    "name": "FMN",
+    "date": "2016-11-22T08:31:20Z",
+    "html": "<p>Works like a charm! Thanks!<br>Helps my project a lot.</p>"
+  },
+  {
+    "id": "3056749054",
+    "parent": null,
+    "name": "wrt54gl",
+    "date": "2016-12-17T16:45:56Z",
+    "html": "<p>I have been trying to get this to work but it fails. In the log file it says:</p><p>Fatal server error:<br>[    20.393] (EE) parse_vt_settings: Cannot open /dev/tty0 (Permission denied)</p><p>I have tried running: dpkg-reconfigure x11-common<br>and setting it to anybody but still no luck.</p><p>I have not set the filesystem readonly yet.</p>"
+  },
+  {
+    "id": "3189484097",
+    "parent": null,
+    "name": "Devin Walentiny",
+    "date": "2017-03-06T18:56:56Z",
+    "html": "<p>Using the latest Jessie lite, (2017-03-02-raspbian-jessie-lite.img) I'm assuming xorg will need to be installed.</p><p>After installing xorg, I do get the same error that wrt54gl is getting. From what I can see, only root can use start the xserver.</p>"
+  },
+  {
+    "id": "3189548228",
+    "parent": "3189484097",
+    "name": "Matteo Mattei",
+    "date": "2017-03-06T19:34:51Z",
+    "html": "<p>You need to add tty group to pi user. You can use this command:<br>gpasswd -a pi tty<br>After doing it, you need to restart the board.</p>"
+  },
+  {
+    "id": "3196434346",
+    "parent": "3056749054",
+    "name": "Matteo Mattei",
+    "date": "2017-03-10T15:45:24Z",
+    "html": "<p>I updated the article to fix the issue you reported. Basically it is sufficient to add to /etc/rc.local the following line:<br>chgrp g+rw /dev/tty?</p>"
+  },
+  {
+    "id": "3196460617",
+    "parent": "3196434346",
+    "name": "wrt54gl",
+    "date": "2017-03-10T16:01:37Z",
+    "html": "<p>Yes that would do it. I think I did chmod 777 /dev/tty.... Anyhow I got it working.</p>"
+  },
+  {
+    "id": "3227096787",
+    "parent": "3196434346",
+    "name": "Denis Ledoux",
+    "date": "2017-03-28T08:04:44Z",
+    "html": "<p>Just a little notification that, for me, strictly doing `echo \"chmod g+rw /dev/tty?\" &gt;&gt; /etc/rc.local` did not work, because by default the last line of this file is `exit 0`, and therefore by appending this command to the end of the file, it is not executed as it's located after the `exit 0`</p><p>In my case,<br>`sed -i '/^exit 0/c\\chmod g+rw /dev/tty?\\nexit 0' /etc/rc.local`<br>would be more accurate</p><p>Anyway thank you for the solution. I struggled to find one after dist-upgrading my raspberry pis :)</p>"
+  },
+  {
+    "id": "3227709797",
+    "parent": "3227096787",
+    "name": "Matteo Mattei",
+    "date": "2017-03-28T16:43:30Z",
+    "html": "<p>You are right!<br>Post updated, thanks! ;-)</p>"
+  },
+  {
+    "id": "3229177049",
+    "parent": null,
+    "name": "Drac",
+    "date": "2017-03-29T12:01:32Z",
+    "html": "<p>Is this configuration compatible with RPi 3 model B?<br>I have been trying to get this to work but it fails. I got black screen with mous pointer.<br>When I`m switching system to ro, got premission error with Xorg log file.</p>"
+  },
+  {
+    "id": "3229435634",
+    "parent": "3229177049",
+    "name": "Matteo Mattei",
+    "date": "2017-03-29T14:50:52Z",
+    "html": "<p>Yes, as far as I know it works also with RPi 3 but I only have RPi 2 to test it...</p>"
+  },
+  {
+    "id": "3237697200",
+    "parent": null,
+    "name": "Daeir",
+    "date": "2017-04-03T15:03:49Z",
+    "html": "<p>I too have been trying to get this to work, but I run into some trouble. When I've mounted the Filesystem as read only I cannot start the xinit.<br>I get the following error:<br>Cannot move old log file \"/home/pi/.local/share/xorg/Xorg.0.log\" to \"home/pi/.local/share/xorg.0.log.old\"</p><p>as I understand it the xorg wants to make a log file but cannot place it because of the read only. Any way to disable this logging?</p><p>Great tutorial!</p>"
+  },
+  {
+    "id": "3237719375",
+    "parent": "3237697200",
+    "name": "Matteo Mattei",
+    "date": "2017-04-03T15:18:58Z",
+    "html": "<p>Try to create a symlink of /home/pi/.local/share/xorg to /tmp</p>"
+  },
+  {
+    "id": "3239181088",
+    "parent": "3237719375",
+    "name": "Daeir",
+    "date": "2017-04-04T12:53:06Z",
+    "html": "<p>Thanks for your input! The symlink seems to work! Ofc when I reboot, the folder gets deleted and the program get broken. I've seemed to fix the problem by doing the following.</p><p>I've copied the xorg folder and renamed it xorgbackup<br>Then I've moved the original xorg folder to the /tmp folder<br>I've created a symlink in the /home/pi/.local/share/xorg to /tmp/xorg<br>At reboot the xorg folder gets deleted thus breaking the symlink.<br>To fix this, before I run the startkiosk script, i run a command that copies the xorgbackup to the tmp folder and renames it to xorg.</p><p>For now the issue seems to be fixed and the program runs like a baby. I'm starting a durablity test to see whether the construction keeps on running and not create breaking errors.</p><p>Thanks for your input!</p>"
+  },
+  {
+    "id": "3265550238",
+    "parent": null,
+    "name": "Simon",
+    "date": "2017-04-20T21:03:23Z",
+    "html": "<p>The guide is very clear, but it doesn't work for me.<br>On booting I always get the error \"mod probe: FATAL: Module g2d_23 not found\".<br>What is the problem?</p>"
+  },
+  {
+    "id": "3266317918",
+    "parent": "3265550238",
+    "name": "Matteo Mattei",
+    "date": "2017-04-21T06:51:54Z",
+    "html": "<p>The problem you are referring to should be harmless as reported here <a href=\"https://www.raspberrypi.org/forums/viewtopic.php?f=66&amp;t=67334\" rel=\"nofollow ugc\">https://www.raspberrypi.org...</a> and should not block the X server to start</p>"
+  },
+  {
+    "id": "3300195297",
+    "parent": "3239181088",
+    "name": "Jeff",
+    "date": "2017-05-11T12:59:02Z",
+    "html": "<p>I ran into the same issue.  To keep the simlink from being deleted, I changed my /etc/fstab to map /home/pi/.local/share/xorg to /tmp on boot by adding this line:</p><p>/tmp   /home/pi/.local/share/xorg auto ro,bind 0 0</p><p>In a similar vein, I also used the same technique to map wpa_supplicant.conf to the boot partition.  Since the boot partition can be read by any OS, one can remove the SD card from the PI, edit wpa_supplicant.conf with the correct wifi parameters, and then re-install the SD card in the Pi.  This is useful when putting the kiosk in places with different hotspots.</p>"
+  },
+  {
+    "id": "3344869436",
+    "parent": null,
+    "name": "Nathan Andrews",
+    "date": "2017-06-06T17:50:22Z",
+    "html": "<p>After following the guide, my fully updated Jessie shows a failure on boot.  It's related to the /etc/rc.local file, but I'm not able to find what's wrong.</p><p>\"[FAILED] Failed to start /etc/rc.local Compatibility\"</p><p>Running systemctl status rc-local.service as suggested by the error shows an issue I don't understand, namely:</p><p>Active: failed (Result: exit code)<br>Process: 623 ExecStart=/etc/rc.local start (code=exited, status=203/EXEC)</p><p>Can I borrow some insight?</p>"
+  },
+  {
+    "id": "3347008633",
+    "parent": "3344869436",
+    "name": "Matteo Mattei",
+    "date": "2017-06-07T19:52:02Z",
+    "html": "<p>Can you paste your /etc/rc.local ?<br>Maybe it is corrupted...</p>"
+  },
+  {
+    "id": "3510428088",
+    "parent": null,
+    "name": "Adam Reis",
+    "date": "2017-09-10T05:17:29Z",
+    "html": "<p>I've tried to follow this guide with the latest Raspbian release (Stretch), but there seems to be something missing as xset and matchbox are complaining that they are unable to open display \"\". From what I understand, the DISPLAY variable needs to be set to something, but what? I've tried various things but nothing works. How do I know what display to use/configure?</p>"
+  },
+  {
+    "id": "3510534526",
+    "parent": "3510428088",
+    "name": "Matteo Mattei",
+    "date": "2017-09-10T08:18:45Z",
+    "html": "<p>I have not experimented Debian 9 with my raspberry yet... anyway you can try exporting DISPLAY variable in this way:</p><p>export DISPLAY=:0.0</p><p>Let me know if it works.</p>"
+  },
+  {
+    "id": "3510538949",
+    "parent": "3510534526",
+    "name": "Adam Reis",
+    "date": "2017-09-10T08:26:28Z",
+    "html": "<p>I've tried a variety of those but that didn't help. In the end, I figured out that what was missing, was to start the X server using `xstart`. That doesn't seem to be documented in your guide. Perhaps it wasn't necessary in older versions.</p><p>Also, the stuff you had put in `<a href=\"http://startkiosk.sh\" rel=\"nofollow ugc\">startkiosk.sh</a>` now seems like it needs to go in `.xinitrc`</p>"
+  },
+  {
+    "id": "3510546287",
+    "parent": "3510538949",
+    "name": "Matteo Mattei",
+    "date": "2017-09-10T08:39:19Z",
+    "html": "<p>Glad to know you have fixed the issue... I can confirm that with the older versions it was not necessary, \"xinit <a href=\"http://startkiosk.sh\" rel=\"nofollow ugc\">startkiosk.sh</a>\" did everything. Did you just replace xinit with xstart in /home/pi/.bashrc or did you put xstart somewhere else? Let me know so that I can update the guide ;-)</p>"
+  },
+  {
+    "id": "3510549135",
+    "parent": "3510546287",
+    "name": "Adam Reis",
+    "date": "2017-09-10T08:44:32Z",
+    "html": "<p>I put `xstart -- -nocursor` in my `/etc/rc.local` and moved the configuration options to `.xinitrc` in the home directory, that's pretty much it.</p>"
+  },
+  {
+    "id": "3510556445",
+    "parent": "3510549135",
+    "name": "Matteo Mattei",
+    "date": "2017-09-10T08:57:09Z",
+    "html": "<p>OK but under user pi or under user root?<br>I suppose the right line in /etc/rc.local should be something like this:<br>su - pi -c 'xstart -- -nocursor'<br>Do you confirm?</p>"
+  },
+  {
+    "id": "3510558795",
+    "parent": "3510556445",
+    "name": "Adam Reis",
+    "date": "2017-09-10T09:01:19Z",
+    "html": "<p>Yes, user pi. You're right about the command.</p>"
+  },
+  {
+    "id": "3510561440",
+    "parent": "3510558795",
+    "name": "Matteo Mattei",
+    "date": "2017-09-10T09:05:55Z",
+    "html": "<p>Great, I will update the guide with your inputs.<br>Thanks!</p>"
+  },
+  {
+    "id": "3524842356",
+    "parent": "2867150411",
+    "name": "Karim Gillani",
+    "date": "2017-09-19T16:35:58Z",
+    "html": "<p>Did you get chromium fullscreen to work in read only mode?  If so, can you share how?</p>"
+  },
+  {
+    "id": "3526209702",
+    "parent": "3524842356",
+    "name": "John Sibly",
+    "date": "2017-09-20T13:15:47Z",
+    "html": "<p>I'm afraid I gave up in the end-sorry Karim</p>"
+  },
+  {
+    "id": "3577531839",
+    "parent": "3510561440",
+    "name": "Gunner",
+    "date": "2017-10-21T07:21:55Z",
+    "html": "<p>Hello... I am also attempting to make this work on Raspbian (Stretch) Lite.  I ran through the initial guide, then when that didn't work (boots, goes to blank screen for about 2 seconds then exits with last line reading \"xinit: connection to x server lost\".</p><p>So, then I read through this comment and attempted to mimic the changes, but on my setup 'xstart' doesn't seem to be a recognised command option... I get \"-bash: xstart: command not found\"</p><p>I guess I am a bit confused about using '.xinitrc' vs. making an executable script as in the guide... Aperently I am not quite catching the correct change in process .</p>"
+  },
+  {
+    "id": "3610437106",
+    "parent": "3577531839",
+    "name": "Samual",
+    "date": "2017-11-10T23:15:49Z",
+    "html": "<p>Gunner did you ever get this figured out?  Looking at the command I am guessing it is 'startx' rather 'xstart'.</p>"
+  },
+  {
+    "id": "3673757774",
+    "parent": null,
+    "name": "David Lorenzin",
+    "date": "2017-12-22T01:03:46Z",
+    "html": "<p>A guide using Chromium that worked for me: <a href=\"https://die-antwort.eu/techblog/2017-12-setup-raspberry-pi-for-kiosk-mode/\" rel=\"nofollow ugc\">https://die-antwort.eu/tech...</a></p>"
+  },
+  {
+    "id": "3675315874",
+    "parent": null,
+    "name": "David Lorenzin",
+    "date": "2017-12-23T03:59:30Z",
+    "html": "<p>Does Midori support accelerated hw for WebGL ? Thanks</p>"
+  },
+  {
+    "id": "4094680120",
+    "parent": null,
+    "name": "Julian Santana",
+    "date": "2018-09-14T06:35:22Z",
+    "html": "<p>I know this article is kind of old but do you think this will work with raspian stretch?</p>"
+  },
+  {
+    "id": "4094762029",
+    "parent": null,
+    "name": "Julian Santana",
+    "date": "2018-09-14T08:05:25Z",
+    "html": "<p>I got it working with latest release of raspian stretch lite with the help of the comment by Adam Reis. Great Guide thank you!</p>"
+  },
+  {
+    "id": "4095360418",
+    "parent": null,
+    "name": "Julian Santana",
+    "date": "2018-09-14T15:42:59Z",
+    "html": "<p>One question. How do I open the terminal. ctrl alt t doesnt seem to work.</p>"
+  },
+  {
+    "id": "4166229916",
+    "parent": null,
+    "name": "himi",
+    "date": "2018-10-27T23:40:26Z",
+    "html": "<p>I couldn't manage to get chromium+matchbox run with GL-drivers on the lite image. <br>Without GL-drivers it works.<br>On the Image with Desktop ( Stretch  2018-10-09)  however it works. <br>But readonly doesn't work here. That's kind of a problem.</p>"
+  },
+  {
+    "id": "4266229917",
+    "parent": "3239181088",
+    "name": "José Ángel Jiménez",
+    "date": "2019-01-02T17:19:23Z",
+    "html": "<p>I managed to make it work (Openbox window manager + Chromium) by adding to /etc/fstab also these two lines,<br><code>tmpfs /home/pi/.local/share tmpfs defaults,noatime,uid=pi,gid=pi,mode=0755 0 0<br>tmpfs /home/pi/.config tmpfs defaults,noatime,uid=pi,gid=pi,mode=0755 0 0</code></p>"
+  },
+  {
+    "id": "5110320647",
+    "parent": "4266229917",
+    "name": "Simon Cordella",
+    "date": "2020-10-14T19:52:02Z",
+    "html": "<p>Hi, i want to start a python gui. It runs correctly (without read only) with Openbox and i only put \"python3 <a href=\"http://myfile.py\" rel=\"nofollow ugc\">myfile.py</a> &amp;\" to the autorun. I also start the Xserver on boot. I did it with this tutorial: <a href=\"https://desertbot.io/blog/raspberry-pi-4-touchscreen-kiosk-setup\" rel=\"nofollow ugc\">https://desertbot.io/blog/r...</a><br>But i´m not using chrome and i did not installed it. After i did the sd card read only like it is described here I got an error, but i only did the sd-card read only. Not the description with tty.</p><p>I got the same error:Cannot move old log file \"/home/pi/.local/share/xorg/Xorg.0.log\" to \"home/pi/.local/share/xorg.0.log.old\". I also tried it with the Lines of Jose´ and Jeff. Do i have to use tty?</p>"
+  },
+  {
+    "id": "5493926699",
+    "parent": null,
+    "name": "Mike",
+    "date": "2021-08-14T12:35:02Z",
+    "html": "<p>What is the process please for do modification <a href=\"http://startkiosk.sh\" rel=\"nofollow ugc\">startkiosk.sh</a><br>because it is now REAL ONLY ad we can not change CHMO 777 don't work<br>Thank you</p>"
+  }
+]

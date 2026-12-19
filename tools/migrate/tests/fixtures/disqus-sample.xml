@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<disqus xmlns="http://disqus.com" xmlns:dsq="http://disqus.com/disqus-internals">
+  <thread dsq:id="t1">
+    <link>http://matteomattei.com/sample-post</link>
+    <title>Sample post</title>
+    <createdAt>2015-01-01T00:00:00Z</createdAt>
+  </thread>
+  <thread dsq:id="t2">
+    <link>https://www.matteomattei.com/sample-page/?utm=x#comments</link>
+    <title>Sample page</title>
+    <createdAt>2015-01-01T00:00:00Z</createdAt>
+  </thread>
+  <thread dsq:id="t3">
+    <link>http://example.org/elsewhere/</link>
+    <title>Elsewhere</title>
+    <createdAt>2015-01-01T00:00:00Z</createdAt>
+  </thread>
+  <thread dsq:id="t4">
+    <link>http://matteomattei.com/gone-post/</link>
+    <title>Gone</title>
+    <createdAt>2015-01-01T00:00:00Z</createdAt>
+  </thread>
+  <thread dsq:id="t5">
+    <link>http://matteomattei.github.io/sample-post/</link>
+    <title>Sample post (old host)</title>
+    <createdAt>2014-01-01T00:00:00Z</createdAt>
+  </thread>
+  <post dsq:id="p9">
+    <message><![CDATA[<p>Old host comment</p>]]></message>
+    <createdAt>2015-02-01T12:00:00Z</createdAt>
+    <isDeleted>false</isDeleted>
+    <isSpam>false</isSpam>
+    <author><name>Heidi</name></author>
+    <thread dsq:id="t5"/>
+  </post>
+  <post dsq:id="p1">
+    <message><![CDATA[<p>First <b>comment</b></p><script>alert(1)</script>]]></message>
+    <createdAt>2015-02-01T10:00:00Z</createdAt>
+    <isDeleted>false</isDeleted>
+    <isSpam>false</isSpam>
+    <author><email>alice@invented.test</email><name>Alice Example</name><isAnonymous>false</isAnonymous><username>alice_inv</username></author>
+    <ipAddress>192.0.2.1</ipAddress>
+    <thread dsq:id="t1"/>
+  </post>
+  <post dsq:id="p2">
+    <message><![CDATA[<p>Reply to first</p>]]></message>
+    <createdAt>2015-02-02T10:00:00Z</createdAt>
+    <isDeleted>false</isDeleted>
+    <isSpam>false</isSpam>
+    <author><email>bob@invented.test</email><name></name><isAnonymous>true</isAnonymous><username>bob_inv</username></author>
+    <ipAddress>192.0.2.2</ipAddress>
+    <thread dsq:id="t1"/>
+    <parent dsq:id="p1"/>
+  </post>
+  <post dsq:id="p3">
+    <message><![CDATA[<p>Deleted one</p>]]></message>
+    <createdAt>2015-02-03T10:00:00Z</createdAt>
+    <isDeleted>true</isDeleted>
+    <isSpam>false</isSpam>
+    <author><name>Carol</name></author>
+    <thread dsq:id="t1"/>
+  </post>
+  <post dsq:id="p4">
+    <message><![CDATA[<p>Spam one</p>]]></message>
+    <createdAt>2015-02-04T10:00:00Z</createdAt>
+    <isDeleted>false</isDeleted>
+    <isSpam>true</isSpam>
+    <author><name>Mallory</name></author>
+    <thread dsq:id="t1"/>
+  </post>
+  <post dsq:id="p5">
+    <message><![CDATA[<p>Orphaned reply</p>]]></message>
+    <createdAt>2015-02-05T10:00:00Z</createdAt>
+    <isDeleted>false</isDeleted>
+    <isSpam>false</isSpam>
+    <author><name>Dave</name></author>
+    <thread dsq:id="t1"/>
+    <parent dsq:id="p3"/>
+  </post>
+  <post dsq:id="p6">
+    <message><![CDATA[<p>Write to john.doe@example.test or <a href="http://x.test/a@b.test">link</a></p>]]></message>
+    <createdAt>2015-03-01T10:00:00Z</createdAt>
+    <isDeleted>false</isDeleted>
+    <isSpam>false</isSpam>
+    <author><name>erin@example.test</name></author>
+    <thread dsq:id="t2"/>
+  </post>
+  <post dsq:id="p7">
+    <message><![CDATA[<p>Foreign thread</p>]]></message>
+    <createdAt>2015-03-02T10:00:00Z</createdAt>
+    <isDeleted>false</isDeleted>
+    <isSpam>false</isSpam>
+    <author><name>Frank</name></author>
+    <thread dsq:id="t3"/>
+  </post>
+  <post dsq:id="p8">
+    <message><![CDATA[<p>Removed page</p>]]></message>
+    <createdAt>2015-03-03T10:00:00Z</createdAt>
+    <isDeleted>false</isDeleted>
+    <isSpam>false</isSpam>
+    <author><name>Gina</name></author>
+    <thread dsq:id="t4"/>
+  </post>
+  <post dsq:id="p10">
+    <message><![CDATA[<p>No thread</p>]]></message>
+    <createdAt>2015-03-04T10:00:00Z</createdAt>
+    <isDeleted>false</isDeleted>
+    <isSpam>false</isSpam>
+    <author><name>Ivan</name></author>
+    <thread dsq:id="missing"/>
+  </post>
+</disqus>

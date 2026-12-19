@@ -1,0 +1,11 @@
+{{- /* Breadcrumb trail of a post: Blog (language home) › Topic › Post.
+       Returns a slice of (dict "name" "item") with absolute URLs. Shared by
+       the BreadcrumbList JSON-LD (seo/jsonld.html) and the visible trail
+       (breadcrumbs.html), so both always carry the same names and URLs.
+       Context: the page. */ -}}
+{{- $crumbs := slice (dict "name" (i18n "nav_blog") "item" site.Home.Permalink) -}}
+{{- with partial "page-topic.html" . -}}
+  {{- $crumbs = $crumbs | append (dict "name" (i18n (printf "topic_%s" .)) "item" (printf "topics/%s/" . | absLangURL)) -}}
+{{- end -}}
+{{- $crumbs = $crumbs | append (dict "name" .Title "item" .Permalink) -}}
+{{- return $crumbs -}}

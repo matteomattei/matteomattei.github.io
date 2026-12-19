@@ -1,0 +1,9 @@
+{
+  "files": {
+    "simple_messagebox.py": {
+      "content": "import sys\n\nif sys.version_info < (3,0):\n        import Tkinter as tkinter\n        import tkMessageBox as mbox\nelse:\n        import tkinter\n        import tkinter.messagebox as mbox\n\nwindow = tkinter.Tk()\nwindow.wm_withdraw()\nmbox.showinfo('my app','my message')",
+      "filename": "simple_messagebox.py"
+    }
+  },
+  "id": "b2205a6b480b5a9faa8e"
+}

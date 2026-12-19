@@ -1,0 +1,148 @@
+/* Design tokens: colour, type, spacing. Fonts are self-hosted in /fonts/. */
+
+@font-face {
+  font-family: "Abril Fatface";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/abril-fatface-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Abril Fatface";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/abril-fatface-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Source Sans 3 is a variable font: one file per subset serves 400-700. */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/source-sans-3-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Brand */
+  --petrol: #033649;
+  --plum: #3A1F4D;
+  --deep-blue: #1B2A5C;
+  --red: #E5322D;          /* brand red: photo ring, accents on light ground */
+  /* Same red nudged brighter for the initials and the active-menu bar on the
+     dark mastheads: #E5322D is 2.96:1 on petrol, this is >= 3.26:1 on all three
+     (WCAG large-text AA). */
+  --red-on-dark: #EE3B35;
+  --red-strong: #C8261F;   /* buttons: white text needs the darker red */
+  --ink: #14232B;
+  --text: #3C4A52;
+  --muted: #56656D;
+  --paper: #FFFFFF;
+  --rule: #E3E8EA;
+  --code-bg: #0E2731;
+
+  /* Topic chips (dark ink text on all three) */
+  --chip-linux: #F2A541;
+  --chip-programming: #3BB4C1;
+  --chip-ai: #E86A92;
+
+  /* Topic light tints */
+  --tint-linux: #FFF4E2;
+  --tint-programming: #E6F4F6;
+  --tint-ai: #FCE8EF;
+  --tint-help: #FDEBEA;
+
+  /* Per-page topic: generic pages and Linux share petrol */
+  --masthead-bg: var(--petrol);
+  --masthead-soft: #C9DCE3;  /* secondary text on the masthead, tinted per hue */
+  --topic-chip: var(--chip-linux);
+  --topic-tint: var(--tint-linux);
+
+  /* Type */
+  --font-name: "Abril Fatface", Georgia, serif;
+  --font-text: "Source Sans 3", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.6vw, 1.5625rem);
+  --text-2xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-name: clamp(2rem, 1.5rem + 2vw, 2.625rem);
+
+  /* Space */
+  --gutter: clamp(1.25rem, 0.5rem + 3.6vw, 3.5rem);
+  --space-1: 0.375rem;
+  --space-2: 0.75rem;
+  --space-3: 1.25rem;
+  --space-4: 2rem;
+  --nav-h: 3.5rem; /* height of the pinned menu bar */
+  --space-5: 3rem;
+  --measure: 68ch;
+  --page-max: 75rem;
+  --radius: 12px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --focus: var(--red-strong);
+}
+
+[data-topic="linux"] {
+  --masthead-bg: var(--petrol);
+  --masthead-soft: #C9DCE3;
+  --topic-chip: var(--chip-linux);
+  --topic-tint: var(--tint-linux);
+}
+[data-topic="programming"] {
+  --masthead-bg: var(--deep-blue);
+  --masthead-soft: #CAD6F5;
+  --topic-chip: var(--chip-programming);
+  --topic-tint: var(--tint-programming);
+}
+[data-topic="ai"] {
+  --masthead-bg: var(--plum);
+  --masthead-soft: #E3CFEF;
+  --topic-chip: var(--chip-ai);
+  --topic-tint: var(--tint-ai);
+}

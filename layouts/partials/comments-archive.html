@@ -1,0 +1,29 @@
+{{- /* Read-only archive of the old Disqus comments. Context: any page.
+       English pages show the thread; other languages link to it.
+       The thread lookup lives in comments-data.html (shared with seo/jsonld.html). */ -}}
+{{- $page := . -}}
+{{- $data := partial "comments-data.html" $page -}}
+{{- $en := $data.en -}}
+{{- $comments := $data.comments -}}
+{{- $count := len $comments -}}
+{{- if gt $count 0 -}}
+  {{- if eq $page $en }}
+<section class="comments" id="comments" aria-labelledby="comments-title">
+  <h2 id="comments-title">{{ i18n "comments_archive" }} <span class="comments__count">{{ $count }}</span></h2>
+  {{- /* Ids present in this thread: a reply whose parent is missing goes to the top level. */ -}}
+  {{- $ids := dict -}}
+  {{- range $comments }}{{ $ids = merge $ids (dict .id .name) }}{{ end }}
+  <ol class="comments__list">
+    {{- range $comments }}
+    {{- if or (not .parent) (not (index $ids .parent)) }}
+    {{ partial "comment-node.html" (dict "c" . "all" $comments "names" $ids "depth" 1) }}
+    {{- end }}
+    {{- end }}
+  </ol>
+</section>
+  {{- else }}
+<p class="comments-elsewhere" id="comments">
+  <a href="{{ $en.RelPermalink }}#comments" hreflang="en">{{ i18n "comments_in_english" $count }}</a>
+</p>
+  {{- end }}
+{{- end -}}

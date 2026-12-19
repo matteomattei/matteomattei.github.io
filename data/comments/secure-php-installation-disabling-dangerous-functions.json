@@ -1,0 +1,58 @@
+[
+  {
+    "id": "2977259139",
+    "parent": null,
+    "name": "Ashak",
+    "date": "2016-10-31T09:20:03Z",
+    "html": "<p>Hello,<br>I want to copy  mysql table from database to another database in php</p>"
+  },
+  {
+    "id": "2977366530",
+    "parent": "2977259139",
+    "name": "Matteo Mattei",
+    "date": "2016-10-31T11:11:07Z",
+    "html": "<p>Hello, sorry but I don't understand what you need... Do you need to migrate a table from a database to another database?</p>"
+  },
+  {
+    "id": "2977368758",
+    "parent": "2977366530",
+    "name": "Ashak",
+    "date": "2016-10-31T11:13:55Z",
+    "html": "<p>yes  I want to copy table structure and data from one database to another database</p>"
+  },
+  {
+    "id": "2977384467",
+    "parent": "2977368758",
+    "name": "Matteo Mattei",
+    "date": "2016-10-31T11:32:03Z",
+    "html": "<p>You can use this query:<br>CREATE TABLE new_table_name AS SELECT * FROM old_table_name;</p>"
+  },
+  {
+    "id": "2977388513",
+    "parent": "2977384467",
+    "name": "Ashak",
+    "date": "2016-10-31T11:36:31Z",
+    "html": "<p>Yes its working but my question is (i  want copy that table to another database)</p>"
+  },
+  {
+    "id": "2977392483",
+    "parent": "2977384467",
+    "name": "Ashak",
+    "date": "2016-10-31T11:41:13Z",
+    "html": "<p>thank you so much for your support. the following query is working. thank you sir<br>CREATE TABLE dbnew.table AS SELECT * FROM dbold.table</p>"
+  },
+  {
+    "id": "2978984782",
+    "parent": null,
+    "name": "Ashak",
+    "date": "2016-11-01T10:05:17Z",
+    "html": "<p>Hai</p><p>how make filter option with check box in html tables</p>"
+  },
+  {
+    "id": "2980790968",
+    "parent": "2978984782",
+    "name": "Matteo Mattei",
+    "date": "2016-11-02T11:33:18Z",
+    "html": "<p>The question seems not related to the article... have you already tried to search on google?</p>"
+  }
+]

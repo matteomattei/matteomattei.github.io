@@ -1,0 +1,16 @@
+{{- /* One 404 for both languages: the web server serves /404.html for every
+       missing path, Italian ones included, so the copy is English with an
+       Italian line and links to both homes. */ -}}
+{{ define "main" }}
+<div class="page">
+  <section class="doc not-found" aria-labelledby="page-title">
+    <h1 id="page-title">Page not found</h1>
+    <p>The page you are looking for doesn't exist, or it has moved. Try the blog, or write to me if you think a link here is broken.</p>
+    <ul class="not-found__links">
+      <li><a class="button" href="/">Go to the blog</a></li>
+      <li><a href="/contacts/">Write to me</a></li>
+    </ul>
+    <p class="not-found__it" lang="it">Pagina non trovata. <a href="/it/" hreflang="it">Vai al blog in italiano</a> oppure <a href="/it/contacts/" hreflang="it">scrivimi</a>.</p>
+  </section>
+</div>
+{{ end }}

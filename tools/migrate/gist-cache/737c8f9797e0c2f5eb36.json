@@ -1,0 +1,9 @@
+{
+  "files": {
+    "mysu.py": {
+      "content": "#!/usr/bin/env python\n\nimport sys,pwd,os\n\npw = pwd.getpwnam(sys.argv[1])\nos.initgroups(sys.argv[1],pw.pw_gid)\nenv={\"TERM\":\"xterm\",\"USER\":pw.pw_name,\"HOME\":pw.pw_dir,\"SHELL\":pw.pw_shell,\"LOGNAME\":pw.pw_name,\"PATH\":\"/usr/bin:/bin:/opt/bin\"};\nos.setgid(pw.pw_gid);\nos.setuid(pw.pw_uid);\nos.execve(sys.argv[2],[],env);",
+      "filename": "mysu.py"
+    }
+  },
+  "id": "737c8f9797e0c2f5eb36"
+}

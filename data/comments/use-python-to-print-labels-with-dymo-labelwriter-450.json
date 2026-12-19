@@ -1,0 +1,149 @@
+[
+  {
+    "id": "3194624542",
+    "parent": null,
+    "name": "michael20202",
+    "date": "2017-03-09T16:08:10Z",
+    "html": "<p>Can we make this work on MacOS too? Would be really sweet.</p>"
+  },
+  {
+    "id": "3194644044",
+    "parent": "3194624542",
+    "name": "Matteo Mattei",
+    "date": "2017-03-09T16:20:19Z",
+    "html": "<p>I don't know how to do on MacOS given I never had a mac ;-)<br>Anyway if you find a way to do it, please let me know! I would be more than happy to add this information to the post...</p>"
+  },
+  {
+    "id": "3833582357",
+    "parent": null,
+    "name": "Matt",
+    "date": "2018-03-31T23:23:43Z",
+    "html": "<p>Your description of your code pertaining to the IsVariable property and names of those two fields does not match your code. In my.label you only have one field where IsVariable is set to True (TEXT4) and in your python code you set TEXT2 and TEXT4.</p><p>Thanks for this though! The code still works.</p>"
+  },
+  {
+    "id": "3844945909",
+    "parent": "3833582357",
+    "name": "Matteo Mattei",
+    "date": "2018-04-08T16:42:07Z",
+    "html": "<p>You are right! I copied and pasted the code from a real project I worked on.<br>I fiexd the gist snippets, thanks! ;-)</p>"
+  },
+  {
+    "id": "3885303616",
+    "parent": null,
+    "name": "Petros Papadopoulos",
+    "date": "2018-05-04T06:18:13Z",
+    "html": "<p>hello, <br>Very good solution... worked for me fine the last 6 months, but now the command in line 30 (\"labelCom = Dispatch('Dymo.DymoAddIn')\", takes about 20 seconds to execute... any idea??</p>"
+  },
+  {
+    "id": "3885354900",
+    "parent": null,
+    "name": "Petros Papadopoulos",
+    "date": "2018-05-04T07:48:26Z",
+    "html": "<p>Hi,<br>I use you rr solution but at the command at line 32 it takes about 20 seconds to execute.. any idea why it takes so long ?</p>"
+  },
+  {
+    "id": "3885364315",
+    "parent": null,
+    "name": "Petros Papadopoulos",
+    "date": "2018-05-04T08:03:50Z",
+    "html": "<p>I write a question and after 1 minute the question is not there</p>"
+  },
+  {
+    "id": "3885364704",
+    "parent": null,
+    "name": "Petros Papadopoulos",
+    "date": "2018-05-04T08:04:29Z",
+    "html": "<p>line 30 and line 34 take about 20 seconds to execute at my site</p>"
+  },
+  {
+    "id": "3885364800",
+    "parent": null,
+    "name": "Petros Papadopoulos",
+    "date": "2018-05-04T08:04:38Z",
+    "html": "<p>any idea why ?</p>"
+  },
+  {
+    "id": "3885920877",
+    "parent": "3885303616",
+    "name": "Matteo Mattei",
+    "date": "2018-05-04T16:42:05Z",
+    "html": "<p>Very strange... did you try to disable the firewall and antivirus?<br>The dispatch command belongs to win32com library, so at this point I am wondering what version of python and win32com library you have.</p>"
+  },
+  {
+    "id": "3885921915",
+    "parent": "3885364315",
+    "name": "Matteo Mattei",
+    "date": "2018-05-04T16:42:47Z",
+    "html": "<p>All comments are moderated so I have to approve them before publishing...</p>"
+  },
+  {
+    "id": "3886782774",
+    "parent": null,
+    "name": "Petros Papadopoulos",
+    "date": "2018-05-05T06:49:11Z",
+    "html": "<p>after upgrading dymo software tp the latest version the problem is solved</p>"
+  },
+  {
+    "id": "3916315334",
+    "parent": null,
+    "name": "Barrett Sweet",
+    "date": "2018-05-25T02:24:02Z",
+    "html": "<p>I gave this a try.  It keeps printing the last label I printed from the Dymo program.  I am unable to get it to print the text from the script.  Any ideas?</p>"
+  },
+  {
+    "id": "4056668076",
+    "parent": null,
+    "name": "John Cartmell",
+    "date": "2018-08-23T21:27:17Z",
+    "html": "<p>This is very handy.  Thank you for posting it.  When I try running the Python script I am getting an error that says \"class not registered\" on this statement: labelCom = Dispatch('Dymo.DymoAddIn').  I have the Dymo SDK installed, but I am guessing I need to do something to let Python access the right DLL...any thoughts?  Thank you.</p>"
+  },
+  {
+    "id": "4525977464",
+    "parent": "4056668076",
+    "name": "Marc Fortier",
+    "date": "2019-07-03T18:21:24Z",
+    "html": "<p>I have the same problem, did you solve it ?</p>"
+  },
+  {
+    "id": "4598853559",
+    "parent": "4525977464",
+    "name": "Karl Edler",
+    "date": "2019-08-31T15:20:11Z",
+    "html": "<p>I also have the same problem:</p><p>Traceback (most recent call last):<br>  File \"C:\\Users\\Karl Edler\\AppData\\Local\\Programs\\Python\\Python37-32\\lib\\site-packages\\win32com\\client\\<a href=\"http://dynamic.py\" rel=\"nofollow ugc\">dynamic.py</a>\", line 89, in _GetGoodDispatch<br>    IDispatch = pythoncom.connect(IDispatch)<br>pywintypes.com_error: (-2147221005, 'Invalid class string', None, None)</p><p>During handling of the above exception, another exception occurred:</p><p>Traceback (most recent call last):<br>  File \"C:\\Users\\Karl Edler\\Desktop\\AutoDispenserSW\\<a href=\"http://printLabel.py\" rel=\"nofollow ugc\">printLabel.py</a>\", line 33, in &lt;module&gt;<br>    labelCom = Dispatch('Dymo.DymoAddIn')<br>  File \"C:\\Users\\Karl Edler\\AppData\\Local\\Programs\\Python\\Python37-32\\lib\\site-packages\\win32com\\client\\<a href=\"http://__init__.py\" rel=\"nofollow ugc\">__init__.py</a>\", line 95, in Dispatch<br>    dispatch, userName = dynamic._GetGoodDispatchAndUserName(dispatch,userName,clsctx)<br>  File \"C:\\Users\\Karl Edler\\AppData\\Local\\Programs\\Python\\Python37-32\\lib\\site-packages\\win32com\\client\\<a href=\"http://dynamic.py\" rel=\"nofollow ugc\">dynamic.py</a>\", line 114, in _GetGoodDispatchAndUserName<br>    return (_GetGoodDispatch(IDispatch, clsctx), userName)<br>  File \"C:\\Users\\Karl Edler\\AppData\\Local\\Programs\\Python\\Python37-32\\lib\\site-packages\\win32com\\client\\<a href=\"http://dynamic.py\" rel=\"nofollow ugc\">dynamic.py</a>\", line 91, in _GetGoodDispatch<br>    IDispatch = pythoncom.CoCreateInstance(IDispatch, None, clsctx, pythoncom.IID_IDispatch)<br>pywintypes.com_error: (-2147221005, 'Invalid class string', None, None)</p>"
+  },
+  {
+    "id": "5008668743",
+    "parent": "4056668076",
+    "name": "Jose",
+    "date": "2020-07-28T09:59:37Z",
+    "html": "<p>This script uses dlls associated with the Dymo Label v8.7 software. You need to have this software installed. I too had this issue and it was solved after installing Dymo Label v8.7 (<a href=\"https://www.dymo.com/en-US/dymo-label-software-v87-windows)\" rel=\"nofollow ugc\">https://www.dymo.com/en-US/...</a>, hope this helps :)</p>"
+  },
+  {
+    "id": "5176019047",
+    "parent": null,
+    "name": "Jason Shaw",
+    "date": "2020-12-03T21:56:52Z",
+    "html": "<p>HI, thank you so much for posting this. It is incredibly helpful!  We have several different label sizes for different applications. Instead of switching labels all the time, we set up a second printer. I tried creating a new routine to call the different printer name (eg selectPrinter = '2inch' labelCom.SelectPrinter(selectPrinter)<br>But the script still calls the other printer. It is only printing to the printer named 'DYMO LabelWriter 450' even though the script is calling to use the printer named '2inch'. Do you have an idea why this isn't working as we hoped? Thanks! Jason</p>"
+  },
+  {
+    "id": "5489136849",
+    "parent": null,
+    "name": "Rustam Rana",
+    "date": "2021-08-10T18:01:18Z",
+    "html": "<p>Hey I used a code like this for my workplace but I can't get it to work when I switch printers. I'm using the same model printers, the Dymo LabelWriter 450 Turbo, but I can't get this code to work if with multiple printers.</p>"
+  },
+  {
+    "id": "5520738202",
+    "parent": "3916315334",
+    "name": "Orestis",
+    "date": "2021-09-03T17:10:22Z",
+    "html": "<p>I had the same problem untill i renamed the text object name , and then for some reason it worked ! Try doing the same.</p>"
+  },
+  {
+    "id": "6192127612",
+    "parent": null,
+    "name": "Samwell Jackson",
+    "date": "2023-05-24T03:33:07Z",
+    "html": "<p>Hey Matteo, thanks for sharing. Still valuable years later for a quickly integrating with some older printers. Did a quick look into this to see what it would take to integrate the dual/450 Twin Turbo, and its actually simple after changing the printer name. For anyone else that might be looking for a quick \"fix\" too for these cheap dymo printers.</p><p><code><br><br>selectPrinter = 'DYMO LabelWriter 450'<br>to<br>selectPrinter = 'DYMO LabelWriter 450 Twin Turbo'<br><br><br>labelCom.Print(1,False) #prints on left side on duo printer, and single printers<br>to<br>labelCom.Print2(1,False,1) #prints on right side on duo printer<br></code></p><p>PG 11 of SDK doc</p>"
+  }
+]

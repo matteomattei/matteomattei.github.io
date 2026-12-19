@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $isTopics := eq .Data.Plural "topics" }}
+<div class="page">
+  <div class="layout">
+    <div class="feed">
+      <header class="list-head">
+        <h1>{{ i18n (cond $isTopics "topics_title" "tags_title") }}</h1>
+      </header>
+      {{- with .Data.Terms.ByCount }}
+      <ul class="term-list">
+        {{- range . }}
+        {{- $name := .Name }}
+        <li>
+          {{- if and $isTopics (in (slice "linux" "programming" "ai") $name) }}
+          <a class="chip chip--{{ $name }}" href="{{ .Page.RelPermalink }}">{{ i18n (printf "topic_%s" $name) }} <span class="visually-hidden">(</span>{{ .Count }}<span class="visually-hidden">)</span></a>
+          {{- else }}
+          <a href="{{ .Page.RelPermalink }}">{{ .Name }} <span class="count">{{ .Count }}</span></a>
+          {{- end }}
+        </li>
+        {{- end }}
+      </ul>
+      {{- else }}
+      {{ partial "empty-state.html" . }}
+      {{- end }}
+    </div>
+    {{ partial "sidebar.html" . }}
+  </div>
+</div>
+{{ end }}

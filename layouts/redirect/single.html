@@ -1,0 +1,4 @@
+{{- /* Legacy /pageN/ -> /page/N/ (or the last page when N is past the end). */ -}}
+{{- $target := partial "legacy-page-target.html" . -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}"><head><meta charset="utf-8"><title>{{ $target | absURL }}</title><link rel="canonical" href="{{ $target | absURL }}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={{ $target | absURL }}"></head><body><a href="{{ $target | absURL }}">{{ $target | absURL }}</a></body></html>

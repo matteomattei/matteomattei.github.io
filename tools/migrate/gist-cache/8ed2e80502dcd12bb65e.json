@@ -1,0 +1,9 @@
+{
+  "files": {
+    "mysu.c": {
+      "content": "#include <stdio.h>\n#include <unistd.h>\n#include <sys/types.h>\n#include <pwd.h>\n\nint main(int argc, char* argv[])\n{\n    if(argc != 3)\n    {\n        printf(\"Usage: %s [USERNAME] [COMMAND]\\n\",argv[0]);\n        return 1;\n    }\n    char *env[16];\n    char envc[16][64];\n    struct passwd *pw = getpwnam(argv[1]);\n    if(pw==NULL)\n    {\n        printf(\"User %s does not exists!\\n\",argv[1]);\n        return 1;\n    }\n\n    sprintf(env[0]=envc[0],\"TERM=xterm\");\n    sprintf(env[1]=envc[1],\"USER=%s\",pw->pw_name);\n    sprintf(env[2]=envc[2],\"HOME=%s\",pw->pw_dir);\n    sprintf(env[3]=envc[3],\"SHELL=%s\",pw->pw_shell);\n    sprintf(env[4]=envc[4],\"LOGNAME=%s\",pw->pw_name);\n    sprintf(env[5]=envc[5],\"PATH=/usr/bin:/bin:/opt/bin\");\n    env[6]=0;\n\n    initgroups(argv[1],pw->pw_gid);\n    setgid(pw->pw_gid);\n    setuid(pw->pw_uid);\n    execve(argv[2],NULL,env);\n\n    return 0;\n}",
+      "filename": "mysu.c"
+    }
+  },
+  "id": "8ed2e80502dcd12bb65e"
+}

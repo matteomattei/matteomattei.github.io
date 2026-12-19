@@ -1,0 +1,12 @@
+{{- /* Shown when a list has no posts in the current language. */ -}}
+{{- $target := "/" -}}
+{{- $hreflang := "" -}}
+{{- if ne site.Language.Lang "en" -}}
+  {{- range site.Home.AllTranslations -}}{{- if eq .Language.Lang "en" -}}{{- $target = .RelPermalink -}}{{- end -}}{{- end -}}
+  {{- $hreflang = "en" -}}
+{{- end }}
+<section class="empty" aria-labelledby="empty-title">
+  <h2 id="empty-title">{{ i18n "empty_title" }}</h2>
+  <p>{{ i18n "empty_body" }}</p>
+  <p><a href="{{ $target }}"{{ with $hreflang }} hreflang="{{ . }}"{{ end }}>{{ i18n "empty_link" }}</a></p>
+</section>

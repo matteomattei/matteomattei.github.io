@@ -1,0 +1,68 @@
+{{- /* Share bar: plain links to each network's share page, no third-party
+       script. URL and text are encoded with urlquery; "+" becomes "%20"
+       because mail clients read "+" in a mailto: literally.
+       The copy and native-share buttons stay hidden until the inline script
+       confirms the browser supports them. Context: the post. */ -}}
+{{- $url := .Permalink -}}
+{{- $title := .Title -}}
+{{- $u := replace (urlquery $url) "+" "%20" -}}
+{{- $t := replace (urlquery $title) "+" "%20" -}}
+{{- $both := replace (urlquery (printf "%s %s" $title $url)) "+" "%20" -}}
+{{- $body := replace (urlquery (printf "%s\n\n%s" $title $url)) "+" "%20" -}}
+{{- $links := slice
+  (dict "id" "linkedin" "name" "LinkedIn" "href" (printf "https://www.linkedin.com/sharing/share-offsite/?url=%s" $u))
+  (dict "id" "facebook" "name" "Facebook" "href" (printf "https://www.facebook.com/sharer/sharer.php?u=%s" $u))
+  (dict "id" "x" "name" "X" "href" (printf "https://x.com/intent/post?url=%s&text=%s" $u $t))
+  (dict "id" "whatsapp" "name" "WhatsApp" "href" (printf "https://wa.me/?text=%s" $both))
+  (dict "id" "telegram" "name" "Telegram" "href" (printf "https://t.me/share/url?url=%s&text=%s" $u $t))
+  (dict "id" "reddit" "name" "Reddit" "href" (printf "https://www.reddit.com/submit?url=%s&title=%s" $u $t))
+-}}
+<section class="share" id="share" aria-labelledby="share-title" data-url="{{ $url }}" data-title="{{ $title }}">
+  <h2 id="share-title">{{ i18n "share_title" }}</h2>
+  <ul class="share__list">
+    {{- range $links }}
+    <li><a class="share__item" href="{{ .href | safeURL }}" target="_blank" rel="noopener noreferrer nofollow">{{ partial "share-icon.html" .id }}<span>{{ .name }}</span></a></li>
+    {{- end }}
+    <li><a class="share__item" href="{{ printf "mailto:?subject=%s&body=%s" $t $body | safeURL }}" rel="nofollow">{{ partial "share-icon.html" "email" }}<span>{{ i18n "share_email" }}</span></a></li>
+    <li><button class="share__item" type="button" data-share-copy data-done="{{ i18n "share_copied" }}" data-fail="{{ i18n "share_copy_failed" }}" hidden>{{ partial "share-icon.html" "link" }}{{ partial "share-icon.html" "check" }}<span data-share-label>{{ i18n "share_copy" }}</span></button></li>
+    <li><button class="share__item" type="button" data-share-native hidden>{{ partial "share-icon.html" "share" }}<span>{{ i18n "share_more" }}</span></button></li>
+  </ul>
+  <span class="visually-hidden" aria-live="polite" data-share-status></span>
+</section>
+<script>
+(function () {
+  var bar = document.getElementById("share");
+  var copy = bar.querySelector("[data-share-copy]");
+  var label = copy.querySelector("[data-share-label]");
+  var status = bar.querySelector("[data-share-status]");
+  var idle = label.textContent;
+  var timer;
+  function say(text, done) {
+    label.textContent = text;
+    status.textContent = text;
+    copy.classList.toggle("is-done", done);
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      label.textContent = idle;
+      status.textContent = "";
+      copy.classList.remove("is-done");
+    }, 2000);
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    copy.hidden = false;
+    copy.addEventListener("click", function () {
+      navigator.clipboard.writeText(bar.dataset.url).then(
+        function () { say(copy.dataset.done, true); },
+        function () { say(copy.dataset.fail, false); });
+    });
+  }
+  var more = bar.querySelector("[data-share-native]");
+  if (navigator.share) {
+    more.hidden = false;
+    more.addEventListener("click", function () {
+      navigator.share({ title: bar.dataset.title, url: bar.dataset.url })
+        .catch(function () { /* closing the share sheet rejects: nothing to do */ });
+    });
+  }
+})();
+</script>

@@ -1,0 +1,158 @@
+/* Base: reset, body type, links, focus, browser surfaces, shared pieces. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* Anchored headings land below the pinned menu bar. */
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: color-mix(in srgb, var(--masthead-bg) 55%, white) var(--paper);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  font-kerning: normal;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4 { line-height: 1.2; margin: 0; text-wrap: balance; color: var(--ink); }
+p { margin: 0; text-wrap: pretty; }
+img { max-width: 100%; height: auto; display: block; }
+code, kbd, pre, samp { font-family: var(--font-code); font-size: 0.9em; }
+
+::selection { background: color-mix(in srgb, var(--red) 22%, white); color: var(--ink); }
+
+a {
+  color: var(--ink);
+  text-decoration-color: color-mix(in srgb, var(--red) 70%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--red-strong); }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: var(--space-2);
+  z-index: 10;
+  padding: var(--space-1) var(--space-2);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  border-radius: 6px;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease-out);
+}
+.skip-link:focus { transform: translateY(0); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+main { flex: 1; }
+
+/* Topic chip: dark ink on the bright topic colours (contrast > 7:1). */
+.chip {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--rule);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.chip--linux { background: var(--chip-linux); }
+.chip--programming { background: var(--chip-programming); }
+.chip--ai { background: var(--chip-ai); }
+
+a.chip { transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out); }
+a.chip:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px -3px rgba(20, 35, 43, 0.45);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta__minutes, .meta__updated { white-space: nowrap; }
+.meta time + .meta__updated::before,
+.meta__updated + .meta__minutes::before,
+.meta time + .meta__minutes::before {
+  content: "·";
+  margin-right: var(--space-2);
+  speak: never;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.5rem 0.875rem;
+  border-radius: 8px;
+  background: var(--red-strong);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.button:hover {
+  color: #fff;
+  background: #A81E18;
+  box-shadow: 0 6px 14px -8px rgba(168, 30, 24, 0.9);
+}
+
+.site-footer {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--gutter);
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.site-footer__inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* On very narrow screens the reading time wraps under the date: drop the dot. */
+@media (max-width: 379.98px) {
+  .meta time + .meta__updated::before,
+.meta__updated + .meta__minutes::before,
+.meta time + .meta__minutes::before { content: none; }
+}

@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- partial "seo-lint.html" . -}}
+<div class="page">
+  <article class="post" aria-labelledby="post-title">
+    <header class="post-head">
+      {{ partial "breadcrumbs.html" . }}
+      {{ partial "post-meta.html" . }}
+      <h1 class="post-head__title" id="post-title">{{ .Title }}</h1>
+      {{ partial "post-tags.html" . }}
+    </header>
+    {{- /* A paragraph holding only a code-styled file name, right before a
+           code block, is that block's caption (converted multi-file gists). */ -}}
+    {{- $body := .Content | replaceRE `<p><code>([^<]+)</code></p>(\s*)(<div class="highlight"|<pre)` `<p class="code-caption"><code>$1</code></p>$2$3` }}
+    <div class="prose">
+      {{ $body | safeHTML }}
+    </div>
+    <footer class="post-foot">
+      {{ partial "share.html" . }}
+      {{ partial "help-box.html" . }}
+      {{ partial "related.html" . }}
+      {{ partial "post-nav.html" . }}
+      {{ partial "comments-archive.html" . }}
+    </footer>
+  </article>
+</div>
+{{ end }}

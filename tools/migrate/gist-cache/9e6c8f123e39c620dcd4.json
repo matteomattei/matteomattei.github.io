@@ -1,0 +1,9 @@
+{
+  "files": {
+    "uboot_extract.py": {
+      "content": "#!/usr/bin/env python\n\nimport sys\n\ndef toNumber(buf):\n    \"\"\" Convert string in number \"\"\"\n    size = 0\n    for b in buf: size=size*256+ord(b)\n    return size\n\nif len(sys.argv)!=2:\n    sys.stdout.write('Usage %s uboot_image_file\\n' % sys.argv[0])\n    sys.exit(1)\n\nf = open(sys.argv[1],'rb')\nf.seek(64) # skip image header\n\nparts = []\n\n# get file size of all images\nwhile True:\n    buf = f.read(4)\n    size = toNumber(buf)\n    if size==0: break\n    parts.append(size)\n\ni = 0\nfor size in parts:\n    pattern = 'file%d.img' % i\n    p = open(pattern, 'wb')\n    buf = f.read(size)\n    p.write(buf)\n    p.close()\n    if size%4 != 0:\n        # 4 byte padding\n        f.read(4-(size%4))\n    i+=1\n\nf.close()",
+      "filename": "uboot_extract.py"
+    }
+  },
+  "id": "9e6c8f123e39c620dcd4"
+}

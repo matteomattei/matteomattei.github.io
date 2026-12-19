@@ -1,0 +1,16 @@
+[
+  {
+    "id": "4081430462",
+    "parent": null,
+    "name": "Nomenjanahary",
+    "date": "2018-09-06T20:51:41Z",
+    "html": "<p>Thanks, it's great!</p>"
+  },
+  {
+    "id": "4548594625",
+    "parent": null,
+    "name": "Johnson Mercy I.",
+    "date": "2019-07-22T01:52:17Z",
+    "html": "<p>Very helpful! I take that both the TransferCompleteCallback() at line 10 and your Ajax success callbacks serve same purpose just that the latter displays a response (same pdf file) from the server while the previous displays a local (same pdf) file right?</p><p>Please can you make a codepen of this demo?</p><p><b>UPDATE:</b><br>Sorry i took a very good at the Php script to understand it returns actually the names of the file and not the files themselves.</p><p>Fine! Please do you know how i can display the thumbnail of a selected PDF file before uploading which is the reason i visited?</p><p><b>UPDATE 2:</b><br>I think i got something and i also thought i could share it here. I finally found a method in this <a href=\"https://usefulangle.com/post/87/javascript-preview-pdf-during-upload\" rel=\"nofollow ugc\"><i><b><u>ARTICLE</u></b></i></a>:  Using <a href=\"https://mozilla.github.io/pdf.js/\" rel=\"nofollow ugc\"><u><i><b>Mozilla PDF.js</b></i></u></a> to display PDF thumbnails prior to upload.</p><p>Thanks Matteo :-)</p>"
+  }
+]

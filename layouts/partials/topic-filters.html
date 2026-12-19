@@ -1,0 +1,14 @@
+{{- /* Context: the active filter: "all" or a topic. Only topics with posts in this
+       language are listed, so no filter leads to a missing page. */ -}}
+{{- $active := . -}}
+{{- $terms := site.Taxonomies.topics -}}
+<nav aria-label="{{ i18n "filter_label" }}">
+  <ul class="filters">
+    <li><a class="chip chip--all" href="{{ "" | relLangURL }}"{{ if eq $active "all" }} aria-current="page"{{ end }}>{{ i18n "all_topics" }}</a></li>
+    {{- range slice "linux" "programming" "ai" }}
+    {{- if index $terms . }}
+    <li><a class="chip chip--{{ . }}" href="{{ printf "topics/%s/" . | relLangURL }}"{{ if eq $active . }} aria-current="page"{{ end }}>{{ i18n (printf "topic_%s" .) }}</a></li>
+    {{- end }}
+    {{- end }}
+  </ul>
+</nav>

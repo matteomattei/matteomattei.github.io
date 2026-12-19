@@ -1,0 +1,65 @@
+[
+  {
+    "id": "3030418059",
+    "parent": null,
+    "name": "Joey Harris",
+    "date": "2016-12-02T00:35:54Z",
+    "html": "<p>Matteo, THANK YOU! this guide was fantastic, and I got everything up and running so easily with it. (This is my first go with Linux) So for your dev environment, I know this is almost a year old now, so your wget local management lines aren't working any more. Anything you would suggest as an alternative? Thanks again!</p>"
+  },
+  {
+    "id": "3032868061",
+    "parent": "3030418059",
+    "name": "Matteo Mattei",
+    "date": "2016-12-03T13:38:40Z",
+    "html": "<p>Links updated! Thanks for your comment ;-)</p>"
+  },
+  {
+    "id": "3225929206",
+    "parent": null,
+    "name": "Tapiocapioca",
+    "date": "2017-03-27T17:01:11Z",
+    "html": "<p>I am trying to use your guide but I am receiving this error:</p><p>ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using │ password: YES)</p><p>What's can I do?</p>"
+  },
+  {
+    "id": "3225973483",
+    "parent": "3225929206",
+    "name": "Matteo Mattei",
+    "date": "2017-03-27T17:28:43Z",
+    "html": "<p>I guess you might have inserted some typos in the password input. This can explain the issue you have. I would suggest you to try to reset your mysql root password.</p>"
+  },
+  {
+    "id": "3225986779",
+    "parent": "3225973483",
+    "name": "Tapiocapioca",
+    "date": "2017-03-27T17:36:43Z",
+    "html": "<p>Thank you about your answer. :) </p>"
+  },
+  {
+    "id": "3390722994",
+    "parent": null,
+    "name": "Mr660",
+    "date": "2017-06-29T00:39:07Z",
+    "html": "<p>Great guide man!<br>But i got an error with vsftpd ( i think ) when i try to connect to server using root i get an error:<br>OOPS: cannot change directory:/nonexistent<br>i thought its something to $USER variable but i change it in conf file to \"root\" and it didnt help out. Any ideas? :/</p>"
+  },
+  {
+    "id": "3391002050",
+    "parent": "3390722994",
+    "name": "Matteo Mattei",
+    "date": "2017-06-29T05:54:06Z",
+    "html": "<p>Why should you use root to access the server via FTP? Root should be used only for maintenance and only via SSH that is more secure. Anyway look at vsftp virtual users: <a href=\"http://www.matteomattei.com/virtual-users-on-vsftpd/\" rel=\"nofollow ugc\">http://www.matteomattei.com...</a></p>"
+  },
+  {
+    "id": "3541234501",
+    "parent": null,
+    "name": "Niko",
+    "date": "2017-09-28T20:44:42Z",
+    "html": "<p>First of all, this is a great article. And to be honest, it's one of rare articles on the web, that actually guide you to the really ovesome server. Year ago, i was in need, to set up really reliable web server on Linux OS. I found this article and immediately research every single suggested package, installed and... \"uptime\": allmost a year. It works like a charm.<br>This server run's as a web server for small web sites, mostly on Joomla. So, therefore i'v made some minor changes and adjustments (switch from memcache to memcached - used sock instead port, mpm_prefork to mpm_worker, mod_fastcgi, php5-fpm, added really optimized configuration for Joomla into varnish, and other stuff to make server faster like mod_deflate, headers, expires etc..., and some preinstallation preparations like RAID 10, changed chunk size of raid partition and bonding 2 NIC's).<br>Now i need to set up a mail server on this running server machine, that each user could use it's own domain for their e-mail adress. I know, that postfix is MTA, and that i have heirloom-mailx as MDA to send and recieve mails via terminal. But i need web-client, so that user can log on like into Gmail. <br>What is the easiest way to achieve that. Can i somehow use allready installed heirloom-mailx, or can i install second MDA with web interface. I prefer to use installed postfix (need for mailing option in joomla).<br>Any suggestion for best program? (dovecot, cyrus, courier or something else)<br>How to implement without any huge problem?<br>Clients likes \"fancy\" look ;)</p><p>P.S. Thank you, especially for the scripts at the bottom of the article :)</p>"
+  },
+  {
+    "id": "3543559529",
+    "parent": "3541234501",
+    "name": "Matteo Mattei",
+    "date": "2017-09-30T10:05:21Z",
+    "html": "<p>Hi Niko, thanks for your comments! ;-)<br>For the mail server I would suggest this configuration:<br>postfix (MTA) + dovecot (IMAP) + roundcube (webmail)</p>"
+  }
+]

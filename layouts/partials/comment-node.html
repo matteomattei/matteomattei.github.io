@@ -1,0 +1,33 @@
+{{- /* One archived comment and its replies. Context: dict
+       "c" comment, "all" thread, "names" id->name, "depth" 1..3, "flat" bool.
+       Replies nest up to depth 3; deeper ones are listed at depth 3, after
+       their parent, with the name they answer. */ -}}
+{{- $maxDepth := 3 -}}
+{{- $c := .c -}}
+{{- $depth := .depth -}}
+{{- $replies := where .all "parent" $c.id -}}
+{{- $nest := lt $depth $maxDepth -}}
+{{- $isAuthor := eq $c.name "Matteo Mattei" -}}
+<li class="comment{{ if $isAuthor }} comment--author{{ end }}" id="comment-{{ $c.id }}">
+  <article class="comment__body">
+    <header class="comment__head">
+      <span class="comment__name">{{ $c.name }}</span>
+      {{- if $isAuthor }} <span class="comment__badge">{{ i18n "comment_author" }}</span>{{ end }}
+      {{- if .flat }} <span class="comment__to">{{ i18n "comment_reply_to" (index .names $c.parent) }}</span>{{ end }}
+      <time datetime="{{ $c.date }}">{{ time.AsTime $c.date | time.Format ":date_long" }}</time>
+    </header>
+    <div class="comment__text">{{ $c.html | safeHTML }}</div>
+  </article>
+  {{- if and $replies $nest }}
+  <ol class="comments__replies">
+    {{- range $replies }}
+    {{ partial "comment-node.html" (dict "c" . "all" $.all "names" $.names "depth" (add $depth 1)) }}
+    {{- end }}
+  </ol>
+  {{- end }}
+</li>
+{{- if and $replies (not $nest) }}
+{{- range $replies }}
+{{ partial "comment-node.html" (dict "c" . "all" $.all "names" $.names "depth" $depth "flat" true) }}
+{{- end }}
+{{- end }}

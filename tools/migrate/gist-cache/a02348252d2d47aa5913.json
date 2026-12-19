@@ -1,0 +1,9 @@
+{
+  "files": {
+    "mysql_backup.sh": {
+      "content": "#!/bin/bash\n\nDB_USER=\"root\"\nDB_PASSWORD=\"yourdbrootpassword\"\nMAIL_NOTIFICATION=\"matteo.mattei@gmail.com\"\nBACKUP_FOLDER=\"/root/mysql_backup\"\nNUM_COPIES=7\n\nfor db in $(mysql -u${DB_USER} -p${DB_PASSWORD} -e 'show databases;' | grep -Ev \"^(Database|mysql|information_schema)$\")\ndo\n    echo \"processing ${db}\"\n    [ -d \"${BACKUP_FOLDER}/${db}\" ] || mkdir -p \"${BACKUP_FOLDER}/${db}\"\n    cd \"${BACKUP_FOLDER}/${db}\"\n    mysqldump --opt -u${DB_USER} -p${DB_PASSWORD} \"${db}\" | gzip > dump_$(date +%F_%T).sql.gz || mail -s \"error backing up database ${db}\" ${MAIL_NOTIFICATION}\n    while [ `ls dump_* | wc -l` -gt ${NUM_COPIES} ]\n    do\n        FIRST=`ls -t dump_* | tail -n1`\n        rm -f \"${FIRST}\"\n    done\ndone\n\nmkdir -p ${BACKUP_FOLDER}/ALL_DATABASES\ncd ${BACKUP_FOLDER}/ALL_DATABASES\nmysqldump --opt -u${DB_USER} -p${DB_PASSWORD} --events --ignore-table=mysql.event --all-databases | gzip > all_$(date +%F_%T).sql.gz || mail -s \"error backing up all databases\" ${MAIL_NOTIFICATION}\nwhile [ `ls all_* | wc -l` -gt ${NUM_COPIES} ]\ndo\n    FIRST=`ls -t all_* | tail -n1`\n    rm -f \"${FIRST}\"\ndone",
+      "filename": "mysql_backup.sh"
+    }
+  },
+  "id": "a02348252d2d47aa5913"
+}

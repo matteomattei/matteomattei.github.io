@@ -1,0 +1,18 @@
+{{- /* Generic content page (About, Personal, Publications, Sponsors...).
+       Context: the page. Shows the archived comments when the page has any. */ -}}
+{{- $comments := partial "comments-archive.html" . }}
+<div class="page">
+  <article class="post doc" aria-labelledby="page-title">
+    <header class="post-head">
+      <h1 class="post-head__title" id="page-title">{{ .Title }}</h1>
+    </header>
+    <div class="prose">
+      {{ .Content }}
+    </div>
+    {{- with trim $comments " \n" }}
+    <footer class="post-foot">
+      {{ . | safeHTML }}
+    </footer>
+    {{- end }}
+  </article>
+</div>

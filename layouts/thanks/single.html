@@ -1,0 +1,10 @@
+{{- /* Landing page after the contact form (FormSubmit `_next`). */ -}}
+{{ define "main" }}
+<div class="page">
+  <section class="doc thanks" aria-labelledby="page-title">
+    <h1 id="page-title">{{ i18n "contact_thanks_title" }}</h1>
+    <p>{{ i18n "contact_thanks_body" }}</p>
+    <p><a class="button" href="{{ "" | relLangURL }}">{{ i18n "contact_thanks_back" }}</a></p>
+  </section>
+</div>
+{{ end }}

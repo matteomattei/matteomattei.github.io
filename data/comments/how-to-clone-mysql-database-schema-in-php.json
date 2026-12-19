@@ -1,0 +1,177 @@
+[
+  {
+    "id": "1427122024",
+    "parent": null,
+    "name": "Cory",
+    "date": "2013-01-28T01:57:37Z",
+    "html": "<p>Very nice and clean Matteo...</p><p>Thanks for sharing this nice snippet!</p>"
+  },
+  {
+    "id": "1427122022",
+    "parent": null,
+    "name": "Paul Marti",
+    "date": "2014-01-28T18:36:41Z",
+    "html": "<p>3 years later, I used your code, thank you very much. It's brilliant.</p>"
+  },
+  {
+    "id": "1427122031",
+    "parent": null,
+    "name": "George",
+    "date": "2014-03-12T13:46:36Z",
+    "html": "<p>Great piece of code, really helped me migrate a large schema with a not-so-reliable- Internet connection. Is it possible to use the to migrate data as well?</p>"
+  },
+  {
+    "id": "1427122036",
+    "parent": "1427122031",
+    "name": "Matteo Mattei",
+    "date": "2014-03-13T19:14:03Z",
+    "html": "<p>Thanks George!<br>I already wrote a script to dump also the db content but I need time to write an article on how to use it. I will let you informed.</p>"
+  },
+  {
+    "id": "1427122037",
+    "parent": null,
+    "name": "suresh",
+    "date": "2014-03-31T15:07:55Z",
+    "html": "<p>The Code is really awesome and so simple but how to do it without auto increment.</p>"
+  },
+  {
+    "id": "1594308757",
+    "parent": null,
+    "name": "Mahesh",
+    "date": "2014-09-18T09:09:39Z",
+    "html": "<p>Nice one ,but  on line number 7 it should be</p><p>$DB_DST_PASS='password';  which is now</p><p>$DB_DST__PASS='password';</p><p>cheers</p>"
+  },
+  {
+    "id": "1594339508",
+    "parent": "1594308757",
+    "name": "Matteo Mattei",
+    "date": "2014-09-18T09:58:33Z",
+    "html": "<p>Yes, there was a typo... I just fixed it! ;-)<br>Thanks!!!</p>"
+  },
+  {
+    "id": "2312555988",
+    "parent": null,
+    "name": "Balázs",
+    "date": "2015-10-17T20:22:28Z",
+    "html": "<p>Hi Matteo! Does this code exist for mysqli..? I've transformed your code to mysqli, but it's not bullet-proof, since I'm not a pro.</p>"
+  },
+  {
+    "id": "2313321323",
+    "parent": "2312555988",
+    "name": "Matteo Mattei",
+    "date": "2015-10-18T10:43:08Z",
+    "html": "<p>Hi Balázs, if you have written the same code for mysqli please share with me and we can review it together before posting, so that everyone can use it in the future! ;-)</p>"
+  },
+  {
+    "id": "2691000080",
+    "parent": null,
+    "name": "James Stormes",
+    "date": "2016-05-23T16:11:34Z",
+    "html": "<p>Outstanding!   Thank you.</p>"
+  },
+  {
+    "id": "2691133624",
+    "parent": "2691000080",
+    "name": "Matteo Mattei",
+    "date": "2016-05-23T17:19:56Z",
+    "html": "<p>You are welcome!</p>"
+  },
+  {
+    "id": "2910478042",
+    "parent": null,
+    "name": "Charles H.",
+    "date": "2016-09-22T14:07:47Z",
+    "html": "<p>Will this delete the data in the destination database? I have a staging mysql server with test data, and a production server with the real stuff. Will this keep the real data intact even if I add new columns?</p>"
+  },
+  {
+    "id": "2910511989",
+    "parent": "2910478042",
+    "name": "Matteo Mattei",
+    "date": "2016-09-22T14:28:05Z",
+    "html": "<p>No, it does not. As you can see at lines 37-38 the script also creates the destination database...</p>"
+  },
+  {
+    "id": "2911033515",
+    "parent": "2910511989",
+    "name": "Charles H.",
+    "date": "2016-09-22T19:25:28Z",
+    "html": "<p>Thanks for the quick response. So by creating the database it will delete everything on the destination server?</p>"
+  },
+  {
+    "id": "2911106356",
+    "parent": "2911033515",
+    "name": "Matteo Mattei",
+    "date": "2016-09-22T20:07:14Z",
+    "html": "<p>In case the destination database already exists the script fails with die(mysql_error()) at line 38. To do what you need you have to change some logic of the above script and try to use ALTER TABLE instead of CREATE TABLE to insert new columns in case the tables already exist.</p>"
+  },
+  {
+    "id": "2950058301",
+    "parent": "2313321323",
+    "name": "Richard  Maurer",
+    "date": "2016-10-14T12:19:27Z",
+    "html": "<p>Hi Guys,</p><p>I know this topic has probably been closed already - however I found the code of Matteo and wanted to update it for mysqli. It works like a charm - you can find it here:</p><p><a href=\"http://richard-maurer.com/how-to-clone-mysql-database-schema-in-php-using-mysqli/\" rel=\"nofollow ugc\">http://richard-maurer.com/h...</a></p>"
+  },
+  {
+    "id": "2960117457",
+    "parent": null,
+    "name": "Abdullah",
+    "date": "2016-10-20T13:07:07Z",
+    "html": "<p>Great :) <br>Code is running in the right direction. But one more thing, Is it possible to create a new user of MYSQL, and assign the newly made database to this user ? Please answer ASAP</p>"
+  },
+  {
+    "id": "2960313942",
+    "parent": "2960117457",
+    "name": "Matteo Mattei",
+    "date": "2016-10-20T15:02:16Z",
+    "html": "<p>Yes it is possibile. Anyway you can always create the new user and database before and then use those values at lines 9-12</p>"
+  },
+  {
+    "id": "2960352040",
+    "parent": "2960313942",
+    "name": "Abdullah",
+    "date": "2016-10-20T15:23:09Z",
+    "html": "<p>Yes I've done it. Thanks for the reply Matteo Mattei :)</p>"
+  },
+  {
+    "id": "3160072886",
+    "parent": null,
+    "name": "abdulqadir",
+    "date": "2017-02-17T11:57:13Z",
+    "html": "<p>how to create database schema structure and data use php script</p>"
+  },
+  {
+    "id": "3174151765",
+    "parent": "3160072886",
+    "name": "Matteo Mattei",
+    "date": "2017-02-25T09:06:18Z",
+    "html": "<p>You can refer to this post: <a href=\"http://www.matteomattei.com/how-to-backup-mysql-data-and-schema-in-php/\" rel=\"nofollow ugc\">http://www.matteomattei.com...</a></p>"
+  },
+  {
+    "id": "3212404586",
+    "parent": null,
+    "name": "haitham ikkawy",
+    "date": "2017-03-19T22:09:50Z",
+    "html": "<p>is it possible to clone a database schema + data</p>"
+  },
+  {
+    "id": "3212960554",
+    "parent": "3212404586",
+    "name": "Matteo Mattei",
+    "date": "2017-03-20T10:03:23Z",
+    "html": "<p><a href=\"http://www.matteomattei.com/how-to-backup-mysql-data-and-schema-in-php/\" rel=\"nofollow ugc\">http://www.matteomattei.com...</a></p>"
+  },
+  {
+    "id": "3416191455",
+    "parent": null,
+    "name": "Sanjay",
+    "date": "2017-07-14T10:32:35Z",
+    "html": "<p>I have sql server database and there are data......i need to fetch those data in MYSQL server...Do anyone have any ideas??</p>"
+  },
+  {
+    "id": "5022787148",
+    "parent": null,
+    "name": "Nikunj Savaliya",
+    "date": "2020-08-08T16:03:09Z",
+    "html": "<p>I have also views, functions and triggers. please help me to clone database with these too.</p>"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1427121999",
+    "parent": null,
+    "name": "freeswitch guy",
+    "date": "2011-05-04T19:44:08Z",
+    "html": "<p>Hi Matteo,</p><p>I am trying to follow this post on setting up vsftpd to create a single user account for a single domain but I am getting an error when trying to login. My ftp client says login incorrect and i check the vsftpd logs and i get FAIL LOGIN error.</p><p>Are there more steps to getting this setup? I am basicly looking for a guide to create an ftp server and add users that can login and access their own apache root dir so they can upload files to their web server. Let me know if you can help me out with this. Thanks</p><p>Jon</p>"
+  },
+  {
+    "id": "1427122056",
+    "parent": "1427121999",
+    "name": "Matteo Mattei",
+    "date": "2011-05-05T17:33:06Z",
+    "html": "<p>Hi Jon,</p><p>if you only need to setup a single user account for a single domain you only need to follow the first part of this article. The second part is about virtual users for special rights on specific directories.</p><p>Anyway, make sure to have well configured pam to manage the authentication. I can also suggest you to look at the vsftpd logs in order to understand what's wrong with your setup. The logs are usually self explains.</p><p>Let me know if you are able to solve this issue.</p>"
+  },
+  {
+    "id": "1427122000",
+    "parent": null,
+    "name": "Luigi",
+    "date": "2013-08-02T23:20:57Z",
+    "html": "<p>Ciao Matteo, ho provato a configurare vsftpd per far accedere ogni utente nella propria home ma dopo il comando PWD il server chiude la connessione. Non mi interessa l'autenticazione PAM</p>"
+  },
+  {
+    "id": "1427122058",
+    "parent": "1427122000",
+    "name": "Matteo Mattei",
+    "date": "2013-08-09T13:17:28Z",
+    "html": "<p>Hai provato a controllare i log?</p>"
+  }
+]

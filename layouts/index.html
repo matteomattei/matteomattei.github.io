@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+<div class="page">
+  {{- if $posts }}
+  {{ partial "topic-filters.html" "all" }}
+  {{- end }}
+  <div class="layout">
+    <div class="feed">
+      {{- if $posts }}
+      {{- $pager := partial "list-pager.html" . }}
+      {{- if eq $pager.PageNumber 1 }}
+      {{ partial "post-item.html" (dict "page" (index $posts 0) "featured" true) }}
+      {{- end }}
+      {{- with $pager.Pages }}
+      <ul class="post-list">
+        {{- range . }}
+        {{ partial "post-item.html" (dict "page" . "featured" false) }}
+        {{- end }}
+      </ul>
+      {{- end }}
+      {{ partial "pager.html" $pager }}
+      {{- else }}
+      {{ partial "empty-state.html" . }}
+      {{- end }}
+    </div>
+    {{ partial "sidebar.html" . }}
+  </div>
+</div>
+{{ end }}

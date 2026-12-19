@@ -1,0 +1,23 @@
+[
+  {
+    "id": "3263402144",
+    "parent": null,
+    "name": "Sagi",
+    "date": "2017-04-19T16:52:19Z",
+    "html": "<p>did you try it with files biggrer than 4GB ?</p>"
+  },
+  {
+    "id": "3265427288",
+    "parent": "3263402144",
+    "name": "Matteo Mattei",
+    "date": "2017-04-20T19:47:28Z",
+    "html": "<p>No I didn't try with a such big file but if it does not work it is a limitation of the pc RAM given the file is entirely read in ram to generate the hash</p>"
+  },
+  {
+    "id": "3767473119",
+    "parent": null,
+    "name": "gerardw",
+    "date": "2018-02-20T15:53:59Z",
+    "html": "<p>Works for any size, using 100MB (0x6400000) memory buffer:<br></p><blockquote><br> with open(filename, 'rb') as f:<br>            crc = 0<br>            while True:<br>                b = <a href=\"http://f.read\" rel=\"nofollow ugc\">f.read</a>(0x6400000)<br>                if len(b) == 0:<br>                    break<br>                crc = binascii.crc32(b, crc)<br></blockquote>"
+  }
+]

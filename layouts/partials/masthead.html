@@ -1,0 +1,72 @@
+{{- /* Masthead. Context: the page. Its colour comes from --masthead-bg, set by
+       data-topic on <body> (see baseof.html and partials/page-topic.html). */ -}}
+{{- $page := . -}}
+{{- $lang := site.Language.Lang -}}
+{{- $isIT := eq $lang "it" -}}
+{{- $path := .RelPermalink -}}
+
+{{- /* Menu. Every entry has an Italian twin under /it/. */ -}}
+{{- $items := slice
+  (dict "key" "nav_blog" "url" ("" | relLangURL) "blog" true)
+  (dict "key" "nav_archive" "url" ("posts/" | relLangURL))
+  (dict "key" "nav_projects" "url" ("projects/" | relLangURL))
+  (dict "key" "nav_about" "url" ("about/" | relLangURL))
+  (dict "key" "nav_personal" "url" ("personal/" | relLangURL))
+  (dict "key" "nav_contacts" "url" ("contacts/" | relLangURL))
+-}}
+{{- $inBlog := or .IsHome (and (eq .Section "posts") (not (eq .RelPermalink ("posts/" | relLangURL)))) (in (slice "term" "taxonomy") .Kind) -}}
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <div class="masthead__row">
+      <img class="masthead__photo" src="/public/site_images/matteo_5.jpg" alt="{{ i18n "photo_alt" }}" width="92" height="92"{{ if .IsHome }} fetchpriority="high"{{ end }}>
+      <div class="masthead__id">
+        {{- $name := `<span>M</span>atteo <span>M</span>attei` | safeHTML }}
+        {{- if .IsHome }}
+        <h1 class="masthead__name"><a href="{{ "" | relLangURL }}" aria-current="page">{{ $name }}</a></h1>
+        {{- else }}
+        <p class="masthead__name"><a href="{{ "" | relLangURL }}">{{ $name }}</a></p>
+        {{- end }}
+        <p class="masthead__bio">{{ i18n "site_bio" }}</p>
+      </div>
+      <div class="masthead__tools">
+        {{ partial "lang-switch.html" . }}
+        <ul class="social" aria-label="{{ i18n "social_label" }}">
+          <li><a href="https://www.linkedin.com/in/matteomattei/" aria-label="{{ i18n "social_linkedin" }}" rel="me">{{ partial "icon.html" "linkedin" }}</a></li>
+          <li><a href="https://github.com/matteomattei" aria-label="{{ i18n "social_github" }}" rel="me">{{ partial "icon.html" "github" }}</a></li>
+          <li><a href="{{ partial "feed-url.html" . }}" aria-label="{{ i18n "social_rss" }}">{{ partial "icon.html" "rss" }}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="site-nav" aria-label="{{ i18n "nav_label" }}">
+  <div class="site-nav__inner">
+      <ul>
+        {{- range $items }}
+        {{- $current := eq $path .url -}}
+        {{- $active := or $current (and .blog $inBlog) (and (not .blog) (hasPrefix $path .url)) }}
+        <li><a href="{{ .url }}"{{ if $current }} aria-current="page"{{ else if $active }} class="is-active"{{ end }}>{{ i18n .key }}</a></li>
+        {{- end }}
+      </ul>
+  </div>
+</nav>
+<script>
+/* Mobile menu: fade the right edge while more items are off-screen,
+   and bring the current item into view. */
+(function () {
+  var ul = document.querySelector('.site-nav ul');
+  if (!ul) return;
+  function update() {
+    var more = ul.scrollWidth - ul.clientWidth - ul.scrollLeft > 4;
+    ul.classList.toggle('has-more', more);
+  }
+  var cur = ul.querySelector('[aria-current], .is-active');
+  if (cur && cur.offsetLeft + cur.offsetWidth > ul.clientWidth) {
+    ul.scrollLeft = cur.offsetLeft - 24;
+  }
+  ul.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>

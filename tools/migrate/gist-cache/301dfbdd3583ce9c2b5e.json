@@ -1,0 +1,9 @@
+{
+  "files": {
+    "mysql_csv_export.php": {
+      "content": "<?php\n$link = mysql_connect($mysql_host,$mysql_user,$mysql_pass) or die('Could not connect: '.mysql_error());\nmysql_select_db($mysql_db,$link) or die('Could not select database: '.$mysql_db);\n\n$query = \"SELECT * FROM $tablename ORDER BY id\";\n$result = mysql_query($query) or die(\"Error executing query: \".mysql_error());\n$row = mysql_fetch_assoc($result);\n$line = \"\";\n$comma = \"\";\nforeach($row as $name => $value)\n{\n  $line .= $comma . '\"' . str_replace('\"', '\"\"', $name) . '\"';\n  $comma = \";\";\n}\n$line .= \"\\n\";\n$out = $line;\n\nmysql_data_seek($result, 0);\n\nwhile($row = mysql_fetch_assoc($result))\n{\n  $line = \"\";\n  $comma = \"\";\n  foreach($row as $value)\n  {\n    $line .= $comma . '\"' . str_replace('\"', '\"\"', $value) . '\"';\n    $comma = \";\";\n  }\n  $line .= \"\\n\";\n  $out.=$line;\n}\nheader(\"Content-type: text/csv\");\nheader(\"Content-Disposition: attachment; filename=listino.csv\");\necho $out;\nexit;\n?>",
+      "filename": "mysql_csv_export.php"
+    }
+  },
+  "id": "301dfbdd3583ce9c2b5e"
+}

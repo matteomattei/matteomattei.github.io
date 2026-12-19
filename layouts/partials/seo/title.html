@@ -1,0 +1,29 @@
+{{- /* Page title for <title>, og:title and twitter:title.
+       Context: (dict "page" <page> "pageNum" <0, or the pager number when > 1>). */ -}}
+{{- $p := .page -}}
+{{- $brand := site.Title -}}
+{{- $maxLen := 60 -}}
+{{- $title := $p.Title -}}
+{{- if $p.IsHome -}}
+  {{- $title = i18n "seo_home_title" -}}
+{{- else if eq $p.Kind "404" -}}
+  {{- $title = i18n "not_found_title" -}}
+{{- else if in (slice "section" "taxonomy" "term") $p.Kind -}}
+  {{- $title = partial "list-heading.html" $p -}}
+{{- else -}}
+  {{- /* A page named like its translation (a project's proper name) gets its
+         section's localized name, so the EN and IT titles differ. */ -}}
+  {{- $section := $p.CurrentSection -}}
+  {{- range $p.Translations -}}
+    {{- if and (eq .Title $p.Title) $section (ne $section $p) (not $section.IsHome) -}}
+      {{- $title = printf "%s · %s" $p.Title $section.Title -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $p.Params.seoTitle -}}{{- $title = . -}}{{- end -}}
+{{- with .pageNum -}}{{- $title = printf "%s · %s" $title (i18n "page_number" .) -}}{{- end -}}
+{{- if not $p.IsHome -}}
+  {{- $branded := printf "%s · %s" $title $brand -}}
+  {{- if le (strings.RuneCount $branded) $maxLen -}}{{- $title = $branded -}}{{- end -}}
+{{- end -}}
+{{- return $title -}}

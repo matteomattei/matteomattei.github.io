@@ -1,0 +1,18 @@
+{{- /* Context: dict "page" <post> "featured" <bool>. */ -}}
+{{- $p := .page -}}
+{{- $topic := partial "page-topic.html" $p -}}
+{{- if .featured }}
+<article class="featured"{{ with $topic }} data-topic="{{ . }}"{{ end }} aria-labelledby="featured-title">
+  {{ partial "post-meta.html" $p }}
+  <h2 class="post-title" id="featured-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+  {{ with $p.Description }}<p>{{ . }}</p>{{ end }}
+</article>
+{{- else }}
+<li class="post-item">
+  <article>
+    {{ partial "post-meta.html" $p }}
+    <h2 class="post-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    {{ with $p.Description }}<p>{{ . }}</p>{{ end }}
+  </article>
+</li>
+{{- end }}

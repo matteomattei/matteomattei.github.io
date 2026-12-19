@@ -1,0 +1,18 @@
+# Categories that make a post "programming". Everything else is "linux".
+programming:
+  - php
+  - python
+  - nodejs
+  - javascript
+  - jquery
+  - html5
+  - ajax
+  - c/c++
+  - qt
+  - pyside
+  - erlang
+  - algorithms
+  - py2exe
+  - tk
+  - thread
+  - cryptography

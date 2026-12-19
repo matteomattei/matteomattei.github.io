@@ -1,0 +1,79 @@
+[
+  {
+    "id": "1427121958",
+    "parent": null,
+    "name": "Krystyn",
+    "date": "2011-02-07T05:23:58Z",
+    "html": "<p>Does this only work if your email address is registered with google apps?  What if I just want it to go to my gmail inbox, or use another email address created in bluehost?</p>"
+  },
+  {
+    "id": "1427122011",
+    "parent": "1427121958",
+    "name": "Matteo Mattei",
+    "date": "2011-02-07T12:40:34Z",
+    "html": "<p>If you have registered your mail address directly with bluehost you should not have any problem sending mails...</p>"
+  },
+  {
+    "id": "1427121959",
+    "parent": null,
+    "name": "inspired",
+    "date": "2011-03-25T05:01:20Z",
+    "html": "<p>YOU, my dear, are a lifesaver! I did what other blogs said but didn't work... Thank you!! :)</p>"
+  },
+  {
+    "id": "1427121964",
+    "parent": null,
+    "name": "Adam",
+    "date": "2011-05-28T10:18:25Z",
+    "html": "<p>I tried this solution and it isn't working for me, perhaps because my problem is more complex, or perhaps because I'm just missing something. I am in the process of setting up a Wordpress site on a subdomain of the format <a href=\"http://sub.mydomain.com\" rel=\"nofollow ugc\">http://sub.mydomain.com</a> and I would like for the emails coming from this site to come from an address at my primary domain (i***@mydomain.com). I have tried changing the MX Entry settings on both the primary domain and the subdomain and I'm still getting \"u***@boxXXX.bluehost.com\" as the From address. Any suggestions, or am I missing something really obvious?</p>"
+  },
+  {
+    "id": "1427122013",
+    "parent": "1427121964",
+    "name": "Matteo Mattei",
+    "date": "2011-05-28T11:37:56Z",
+    "html": "<p>Yes, I think your problem is a little more complex... anyway, you can try to:<br>&lt;ul&gt;<br>&lt;li&gt;login to your cpanel&lt;/li&gt;<br>&lt;li&gt;go to Mail -&gt; Email Accounts&lt;/li&gt;<br>&lt;li&gt;create two email address: i***@yourdomain.tld and w***@yourdomain.tld&lt;/li&gt;<br>&lt;li&gt;configure the mail from plugin accordingly&lt;/li&gt;<br>&lt;/ul&gt;</p><p>It's only an idea, I don't really know if it works.<br>However, keep me informed...</p>"
+  },
+  {
+    "id": "1427121963",
+    "parent": null,
+    "name": "Amanda",
+    "date": "2011-07-17T09:08:15Z",
+    "html": "<p>What I had to do was set up my email in Apps (changing MX records, etc. as required), then go to Bluehost's cPanel &gt; Email Accounts, then add an account for each address I set up in Google Apps. (I doubled-checked to make sure my MX records were still pointing at Google after this.)</p><p>Adding the addresses to your bluehost accounts, even though they won't actually work there, seems to make them \"trusted\", and allows you to send with those addresses. I didn't have to install any plugins aside from the one I already use for my forms. It should work for non-WordPress sites too.</p>"
+  },
+  {
+    "id": "1427122017",
+    "parent": "1427121963",
+    "name": "Michelle Byrne",
+    "date": "2012-11-23T10:39:55Z",
+    "html": "<p>Amanda and Mattheo, thanks for life saving tips! <br>I tried Mattheo's method but it didn't work, then I add the email in the email apps as per your recommendation..<br>End result, it works like a charm now! The email's 'from name' is edited from the 'mail from' plugin so thanks again to both of you!</p><p>Michelle</p>"
+  },
+  {
+    "id": "1427122202",
+    "parent": "1427122017",
+    "name": "Pooja",
+    "date": "2012-12-26T00:42:21Z",
+    "html": "<p>That's an apt answer to an itnerseting question</p>"
+  },
+  {
+    "id": "1427121968",
+    "parent": "1427121963",
+    "name": "Natalie",
+    "date": "2013-10-31T23:07:26Z",
+    "html": "<p>I followed the above instructions and it still wasn't working. But after following Amanda's suggestion of adding the emails to Bluehost email it worked! Thanks!</p>"
+  },
+  {
+    "id": "1427121967",
+    "parent": null,
+    "name": "Daniele",
+    "date": "2013-11-12T10:21:41Z",
+    "html": "<p>Ciao Matteo,<br>complimenti per la chiarezza dell'articolo, it's working like a charm :-)<br>Grazie<br>Daniele</p>"
+  },
+  {
+    "id": "1427121969",
+    "parent": null,
+    "name": "tree trimming tampa",
+    "date": "2014-04-15T15:36:13Z",
+    "html": "<p>Wow, marvelous blog format! How long have you ever been running a <br>blog for? you make blogging glance easy. The entire look of <br>your web site is fantastic, as smartly as the <br>content!</p>"
+  }
+]

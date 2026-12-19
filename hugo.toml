@@ -1,0 +1,121 @@
+baseURL = "https://www.matteomattei.com/"
+title = "Matteo Mattei"
+publishDir = "_site"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+taxonomies = { tag = "tags", topic = "topics" }
+disablePathToLower = true
+# A {{< ref >}} or relref to a missing page fails the build.
+refLinksErrorLevel = "ERROR"
+
+[mediaTypes."application/atom+xml"]
+  suffixes = ["xml"]
+
+[outputFormats.atom]
+  mediaType = "application/atom+xml"
+  baseName = "atom"
+  isPlainText = false
+  noUgly = true
+
+[outputFormats.rssfeed]
+  mediaType = "application/rss+xml"
+  baseName = "feed"
+  noUgly = true
+
+[outputFormats.rssfeedr]
+  mediaType = "application/rss+xml"
+  baseName = "feed.R"
+  noUgly = true
+
+# Nginx 301 rules for every alias and legacy /pageN/ URL (layouts/index.redirects.conf).
+[mediaTypes."text/plain"]
+  suffixes = ["conf"]
+
+[outputFormats.redirects]
+  mediaType = "text/plain"
+  baseName = "nginx-redirects"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html"]
+  taxonomy = ["html"]
+  term = ["html"]
+
+[frontmatter]
+  lastmod = ["lastmod", "date"]
+
+[pagination]
+  pagerSize = 10
+
+# Related posts (partials/related.html): same tags first, then topic, then date.
+[related]
+  includeNewer = true
+  threshold = 60
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "topics"
+    weight = 60
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+# Post images stay served from /public/posts_images/ (static), and are also
+# mounted as assets so the image render hook can read their size. Declaring
+# a mount drops the default one for that root, so assets/ is listed again.
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/public/posts_images"
+    target = "assets/posts_images"
+
+[params]
+  # Keep equal to pagination.pagerSize (read by the legacy /pageN/ redirects).
+  pagerSize = 10
+  # Term pages with fewer posts than this (in their language) get
+  # noindex,follow and stay out of the sitemap. Use this one value everywhere.
+  seoMinTermPosts = 3
+
+[params.author]
+  name = "Matteo Mattei"
+  url = "https://www.matteomattei.com/about/"
+  image = "/public/logo_professtional.jpg"
+  jobTitle = "Computer engineer"
+  sameAs = [
+    "https://www.linkedin.com/in/matteomattei/",
+    "https://github.com/matteomattei",
+  ]
+
+[languages.en]
+  weight = 1
+  languageName = "English"
+  contentDir = "content"
+  [languages.en.params]
+    ogLocale = "en_US"
+  # A language-level [outputs] replaces the global one, so it repeats the
+  # html-only list for section, taxonomy and term.
+  [languages.en.outputs]
+    home = ["html", "rss", "atom", "rssfeed", "rssfeedr", "redirects"]
+    section = ["html"]
+    taxonomy = ["html"]
+    term = ["html"]
+
+[languages.it]
+  weight = 2
+  languageName = "Italiano"
+  contentDir = "content"
+  [languages.it.params]
+    ogLocale = "it_IT"
+
+[markup.highlight]
+  noClasses = false
+  lineNos = false
+
+[markup.goldmark.renderer]
+  unsafe = true

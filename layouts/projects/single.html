@@ -1,0 +1,29 @@
+{{- /* Project page: hero screenshot, description, Flickr album (front matter
+       `album`, lazy-loaded iframe) and the archived comments, if any. */ -}}
+{{ define "main" }}
+{{- $comments := partial "comments-archive.html" . }}
+<div class="page">
+  <article class="post doc" aria-labelledby="page-title">
+    <header class="post-head">
+      <p class="meta"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+      <h1 class="post-head__title" id="page-title">{{ .Title }}</h1>
+    </header>
+    {{- with .Params.image_url }}
+    <img class="project-hero" src="{{ . }}" alt="{{ i18n "project_image_alt" $.Title }}" fetchpriority="high">
+    {{- end }}
+    <div class="prose">
+      {{ .Content }}
+      {{- with .Params.album }}
+      <div class="embed-container">
+        <iframe src="https://www.flickr.com/photos/matteomattei/sets/{{ . }}/player/" title="{{ i18n "project_album_title" $.Title }}" loading="lazy" allowfullscreen></iframe>
+      </div>
+      {{- end }}
+    </div>
+    {{- with trim $comments " \n" }}
+    <footer class="post-foot">
+      {{ . | safeHTML }}
+    </footer>
+    {{- end }}
+  </article>
+</div>
+{{ end }}

@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="page">
+  <div class="doc">
+    <header class="list-head">
+      <h1>{{ .Title }}</h1>
+      {{- with .Content }}<div class="list-head__intro">{{ . }}</div>{{ end }}
+    </header>
+    <ul class="project-list">
+      {{- range .Pages.ByTitle }}
+      {{- $summary := .Description | default (.Summary | plainify | truncate 160) }}
+      <li class="project-item">
+        <img class="project-item__thumb" src="{{ .Params.image_url | default "/public/site_images/default_project.png" }}" alt="" width="160" height="100" loading="lazy" decoding="async">
+        <div class="project-item__text">
+          <h2 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <p>{{ $summary }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</div>
+{{ end }}

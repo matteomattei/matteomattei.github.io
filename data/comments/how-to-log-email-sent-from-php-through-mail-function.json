@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1427121671",
+    "parent": null,
+    "name": "asimas",
+    "date": "2013-12-10T12:46:37Z",
+    "html": "<p>Last command in the script phpsendmail is wrong.</p><p>Line 35: return shell_exec($cmd);</p><p>in the script you use $cmd not $command</p>"
+  },
+  {
+    "id": "1427121678",
+    "parent": "1427121671",
+    "name": "Matteo Mattei",
+    "date": "2013-12-10T12:50:40Z",
+    "html": "<p>You are right! Thanks for having highlighted the typo.<br>I have just fixed it.</p>"
+  }
+]

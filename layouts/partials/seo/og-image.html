@@ -1,0 +1,57 @@
+{{- /* Social card image. Context: the page. Returns an image resource.
+       1. front matter `images`: its first entry (page resource, else asset);
+       2. posts: a generated 1200x630 card with the title and a bar in the
+          topic colour;
+       3. everything else: the site card of the page's language.
+       Base and bars come from tools/og/make_base.py; the font is
+       assets/og/font.ttf (Noto Sans Bold, OFL). */ -}}
+{{- $img := false -}}
+{{- with .Params.images -}}
+  {{- $first := index . 0 -}}
+  {{- $img = or ($.Resources.Get $first) (resources.Get $first) -}}
+  {{- if not $img -}}
+    {{- warnf "%s: images[0] %q not found in the page bundle or assets/; using the generated card" $.File.Path $first -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $img -}}
+  {{- $isPost := and (eq .Kind "page") (eq .Section "posts") -}}
+  {{- $title := cond $isPost .Title (i18n "seo_home_title") -}}
+  {{- $topic := cond $isPost (partial "page-topic.html" .) "" -}}
+  {{- $bar := resources.Get (printf "og/bar-%s.png" (or $topic "site")) -}}
+  {{- $font := resources.Get "og/font.ttf" -}}
+
+  {{- /* Wrap by character count (Noto Sans Bold at 64px fits about 29
+         characters in the 1040px text column); at most 5 lines. */ -}}
+  {{- $maxChars := 28 -}}
+  {{- $maxLines := 5 -}}
+  {{- $lines := slice -}}
+  {{- $line := "" -}}
+  {{- range split $title " " -}}
+    {{- $next := cond (eq $line "") . (printf "%s %s" $line .) -}}
+    {{- if and (gt (strings.RuneCount $next) $maxChars) (ne $line "") -}}
+      {{- $lines = $lines | append $line -}}
+      {{- $line = . -}}
+    {{- else -}}
+      {{- $line = $next -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $lines = $lines | append $line -}}
+  {{- if gt (len $lines) $maxLines -}}
+    {{- $lines = first $maxLines $lines -}}
+    {{- $last := index $lines (sub $maxLines 1) -}}
+    {{- $lines = (first (sub $maxLines 1) $lines) | append (printf "%s…" $last) -}}
+  {{- end -}}
+
+  {{- $size := 64 -}}
+  {{- $spacing := 14 -}}
+  {{- $lineHeight := add (math.Round (mul $size 1.36)) $spacing -}}
+  {{- $blockHeight := mul (len $lines) $lineHeight -}}
+  {{- $top := math.Max 60 (div (sub 520 $blockHeight) 2) | int -}}
+
+  {{- $img = resources.Get "og/base.png" | images.Filter
+    (images.Overlay $bar 0 0)
+    (images.Text (delimit $lines "\n") (dict "color" "#ffffff" "size" $size "linespacing" $spacing "x" 80 "y" $top "font" $font))
+    (images.Text "matteomattei.com" (dict "color" "#9fb7c2" "size" 30 "x" 80 "y" 540 "font" $font))
+  -}}
+{{- end -}}
+{{- return $img -}}

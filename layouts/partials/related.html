@@ -1,0 +1,19 @@
+{{- /* Up to 4 related posts in the page's language ([related] in hugo.toml).
+       Context: the post. */ -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- with first 4 ($posts.Related .) }}
+<section class="related" aria-labelledby="related-title">
+  <h2 id="related-title">{{ i18n "related_title" }}</h2>
+  <ul class="related__list">
+    {{- range . }}
+    <li class="related__item">
+      <div class="meta">
+        {{ with .Params.topic }}{{ partial "topic-chip.html" . }}{{ end }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      </div>
+      <a class="related__title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end -}}

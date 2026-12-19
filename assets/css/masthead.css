@@ -1,0 +1,179 @@
+/* Masthead: full-width band coloured by the page's topic (--masthead-bg). */
+
+.masthead {
+  --focus: #fff;
+  background: var(--masthead-bg);
+  color: #fff;
+  padding: var(--space-4) var(--gutter) 1.25rem;
+}
+.masthead__inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+.masthead__row {
+  display: flex;
+  align-items: center;
+  gap: 1.625rem;
+}
+
+.masthead__photo {
+  flex: none;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  outline: 4px solid var(--red);
+  outline-offset: 0;
+  background: color-mix(in srgb, var(--masthead-bg) 70%, white);
+}
+
+.masthead__id { min-width: 0; }
+
+.masthead__name {
+  font-family: var(--font-name);
+  font-weight: 400;
+  font-size: var(--text-name);
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+  margin: 0;
+}
+.masthead__name a { color: #fff; text-decoration: none; }
+.masthead__name a:hover { color: #fff; }
+.masthead__name span { color: var(--red-on-dark); }
+
+.masthead__bio {
+  margin-top: var(--space-1);
+  max-width: 52ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  /* Tinted from the masthead hue, never a flat grey. */
+  color: var(--masthead-soft);
+}
+
+.masthead__tools {
+  margin-left: auto;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+/* Language switch: current language marked red, the other one a link. */
+.lang-switch {
+  display: inline-flex;
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.lang-switch > * {
+  padding: 0.25rem 0.625rem;
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.14);
+}
+.lang-switch [aria-current] { background: var(--red-strong); }
+.lang-switch a:hover { background: rgba(255, 255, 255, 0.28); color: #fff; }
+.lang-switch a:focus-visible { outline-offset: -3px; }
+
+.social {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 8px;
+  color: var(--masthead-soft);
+  transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+.social a:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+.social svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+
+/* Main menu: its own band right under the masthead, pinned to the top
+   while scrolling. The active item gets a red bar underneath. */
+.site-nav {
+  --focus: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--masthead-bg);
+  padding: 0.5rem var(--gutter) 0;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+.site-nav__inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+.site-nav ul {
+  display: flex;
+  gap: 1.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav a {
+  position: relative;
+  display: block;
+  padding: 0.25rem 0 0.75rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-lg);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--red-on-dark);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+.site-nav a:hover::after { transform: scaleX(0.4); }
+.site-nav a[aria-current="page"]::after,
+.site-nav a.is-active::after { transform: scaleX(1); }
+.site-nav a:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 767.98px) {
+  .masthead { padding-top: var(--space-3); padding-bottom: var(--space-2); }
+  .masthead__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    position: relative;
+  }
+  .masthead__photo { width: 76px; height: 76px; margin: 4px; }
+  .masthead__tools {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  .site-nav { padding: 0.25rem 0 0; }
+  .site-nav ul {
+    gap: 1.375rem;
+    overflow-x: auto;
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+  }
+  /* More items off-screen: fade the right edge so the menu reads as scrollable. */
+  .site-nav ul.has-more {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
+  }
+  .site-nav ul::-webkit-scrollbar { display: none; }
+  .site-nav a { font-size: var(--text-base); }
+}

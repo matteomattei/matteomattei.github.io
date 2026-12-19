@@ -1,0 +1,16 @@
+[
+  {
+    "id": "5410626081",
+    "parent": null,
+    "name": "Mick Parry",
+    "date": "2021-06-06T20:59:18Z",
+    "html": "<p>this command...</p><p>openssl verify -CAfile server-ca-crt.pem server-crt.pem</p><p>...produces:<br>error 18 at 0 depth lookup: self signed certificate<br>error server-crt.pem: verification failed</p><p>also, when i run node client.js, i get:<br>TLS Socket ERROR (Error: self signed certificate)</p>"
+  },
+  {
+    "id": "5518025591",
+    "parent": null,
+    "name": "Sushanth",
+    "date": "2021-09-01T15:57:55Z",
+    "html": "<p>Any CURL command to connect to server, would be helpful</p>"
+  }
+]

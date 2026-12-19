@@ -1,0 +1,12 @@
+{{- /* Archived Disqus comments of a page. Context: any page.
+       Returns (dict "en" <English translation or nil> "comments" <slice>).
+       The data key comes from the English translation's path
+       ("/a/b/" -> "a-b"), so the Italian page finds the English thread. */ -}}
+{{- $en := cond (eq .Language.Lang "en") . nil -}}
+{{- range .Translations -}}{{- if eq .Language.Lang "en" -}}{{- $en = . -}}{{- end -}}{{- end -}}
+{{- $comments := slice -}}
+{{- with $en -}}
+  {{- $key := replace (trim .RelPermalink "/") "/" "-" -}}
+  {{- with $key -}}{{- with index site.Data.comments . -}}{{- $comments = . -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- return (dict "en" $en "comments" $comments) -}}

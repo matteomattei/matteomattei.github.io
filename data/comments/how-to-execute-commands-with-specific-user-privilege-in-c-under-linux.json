@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1427122054",
+    "parent": null,
+    "name": "Maliek",
+    "date": "2014-01-03T08:13:00Z",
+    "html": "<p>thanks god. I am trying to anranstedd how all these works about queues with python. I have to build a simple system which allows a user to submit jobs to a queue (or queues). Jobs from the queue should be executed on one of a number of worker machines in an appropriate order. The problem is that I cant find any information on internet relaited to that. I have found more informations about the network-part of this project and I have developed a server/client where they sent and receive messages, all in python, between two machines in the same network. I want to see an example of code as yours but where you can use it to do something real, not a test. i.e. renaming files or something else, I don't know.I have much more question is there anyway we can chat on gmail or skype? thanks in advance</p>"
+  },
+  {
+    "id": "1427122051",
+    "parent": null,
+    "name": "Matteo Mattei",
+    "date": "2014-01-13T16:05:20Z",
+    "html": "<p>Hi Maliek,<br>you can contact me on Gtalk (m***@gmail.com) or Skype (spaghettilinux)</p>"
+  },
+  {
+    "id": "1711593138",
+    "parent": null,
+    "name": "Trishul",
+    "date": "2014-11-25T11:40:43Z",
+    "html": "<p>The below one works fine, thanks Matteo !!</p><p>#include &lt;unistd.h&gt;<br>#include &lt;stdio.h&gt;<br>#include &lt;pwd.h&gt;</p><p>int main(void)<br>{<br>    char *argv[] = { \"/bin/sh\",  \"<a href=\"http://abc.sh\" rel=\"nofollow ugc\">abc.sh</a>\", 0 };<br>    char *envp[] =<br>    {<br>        \"HOME=/\",<br>        \"PATH=/bin:/usr/bin\",<br>        \"USER=trishul\",<br>        0<br>    };<br>    struct passwd *pw = getpwnam(\"trishul\");<br>    initgroups(\"trishul\",pw-&gt;pw_gid);<br>    setgid(pw-&gt;pw_gid);<br>    setuid(pw-&gt;pw_uid);</p><p>    execve(argv[0], &amp;argv[0], envp);<br>    fprintf(stderr, \"Oops!\\n\");<br>    return -1;<br>}</p>"
+  },
+  {
+    "id": "4597317818",
+    "parent": null,
+    "name": "Svetoslav Marinov",
+    "date": "2019-08-30T07:12:51Z",
+    "html": "<p>warning: null argument where non-null required (argument 2) [-Wnonnull]<br>     execve(argv[2],NULL,env);</p>"
+  }
+]

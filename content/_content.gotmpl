@@ -1,0 +1,7 @@
+{{- /* Legacy Jekyll pagination URLs (/page2/ ... ) as redirect pages; the list comes from the captured legacy URLs. */ -}}
+{{- if eq .Site.Language.Lang "en" -}}
+  {{- range findRE `(?m)^/page[0-9]+/$` (os.ReadFile "tools/migrate/legacy-urls.txt") -}}
+    {{- $n := strings.TrimSuffix "/" (strings.TrimPrefix "/page" .) -}}
+    {{- $.AddPage (dict "path" (printf "legacy-page%s" $n) "title" (printf "Page %s" $n) "type" "redirect" "kind" "page" "outputs" (slice "html") "url" . "params" (dict "page" $n) "sitemap" (dict "disable" true)) -}}
+  {{- end -}}
+{{- end -}}

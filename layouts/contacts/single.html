@@ -1,0 +1,70 @@
+{{- /* Contact page: FormSubmit form plus the details from the content file.
+       The post title arrives as ?from= (see partials/help-box.html); the inline
+       script only ever writes it with textContent and .value, never as HTML. */ -}}
+{{ define "main" }}
+{{- $thanks := site.GetPage "/thanks" -}}
+{{- $next := cond (ne $thanks nil) $thanks.Permalink ("thanks/" | absLangURL) -}}
+<div class="page">
+  <div class="doc contact">
+    <header class="list-head contact__head">
+      <h1 id="page-title">{{ .Title }}</h1>
+      {{- with .Params.intro }}<p>{{ . }}</p>{{ end }}
+    </header>
+
+    <section class="contact__form" aria-labelledby="contact-form-title">
+      <h2 id="contact-form-title" class="visually-hidden">{{ i18n "contact_form_title" }}</h2>
+      <p class="contact__about" id="contact-about" hidden>
+        <span class="contact__about-label">{{ i18n "contact_about" }}</span>
+        <span id="contact-about-text"></span>
+      </p>
+      <form id="contact-form" class="form" action="https://formsubmit.co/matteo.mattei@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="matteomattei.com: contact">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="{{ $next }}">
+        <input type="hidden" name="from" value="">
+        <div class="form__honey" aria-hidden="true">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form__field">
+          <label for="contact-name">{{ i18n "contact_name" }}</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="200" data-error="{{ i18n "contact_error_name" }}">
+        </div>
+        <div class="form__field">
+          <label for="contact-email">{{ i18n "contact_email" }}</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="contact-email-note" data-error="{{ i18n "contact_error_email" }}">
+          <p class="form__note" id="contact-email-note">{{ i18n "contact_reply_note" }}</p>
+        </div>
+        <div class="form__field">
+          <label for="contact-message">{{ i18n "contact_message" }}</label>
+          <textarea id="contact-message" name="message" rows="8" required maxlength="10000" data-error="{{ i18n "contact_error_message" }}"></textarea>
+        </div>
+        <button class="button form__submit" type="submit">{{ i18n "contact_send" }}</button>
+      </form>
+    </section>
+
+    <aside class="contact__details prose" aria-labelledby="page-title">
+      {{ .Content }}
+    </aside>
+  </div>
+</div>
+<script>
+(function () {
+  var form = document.getElementById("contact-form");
+  form.addEventListener("invalid", function (e) {
+    var f = e.target;
+    f.setCustomValidity("");
+    if (!f.validity.valid && f.dataset.error) f.setCustomValidity(f.dataset.error);
+  }, true);
+  form.addEventListener("input", function (e) { e.target.setCustomValidity(""); });
+  var from = (new URLSearchParams(location.search).get("from") || "")
+    .replace(/[\u0000-\u001F\u007F]+/g, " ").trim().slice(0, 200);
+  if (!from) return;
+  document.getElementById("contact-about-text").textContent = from;
+  document.getElementById("contact-about").hidden = false;
+  form.elements.from.value = from;
+  form.elements._subject.value = "matteomattei.com: " + from;
+})();
+</script>
+{{ end }}
