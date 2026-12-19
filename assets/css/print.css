@@ -1,0 +1,25 @@
+/* Print: keep only the article. Used for printing guides and for the CV PDF
+   (printed from /about/). */
+@media print {
+  @page { margin: 16mm 14mm; }
+  html { scroll-padding-top: 0; }
+  html { font-size: 10pt; }
+  body { background: #fff; color: #000; line-height: 1.4; }
+  .prose > * + * { margin-top: 0.5em; }
+  .prose h2 { margin-top: 1.2em; }
+  .prose li + li { margin-top: 0.15em; }
+  /* The CV PDF is titled with the name, not "About me". */
+  body:has(#download-cv) .post-head__title,
+  body:has(#scarica-il-cv) .post-head__title { font-size: 0; }
+  body:has(#download-cv) .post-head__title::after,
+  body:has(#scarica-il-cv) .post-head__title::after { content: "Matteo Mattei"; font-size: 2rem; }
+  .skip-link, .masthead, .site-nav, .site-footer, .sidebar,
+  .breadcrumbs, .share, .post-help, .related, .post-nav,
+  .comments, .comments-elsewhere,
+  #download-cv, #download-cv + ul, #scarica-il-cv, #scarica-il-cv + ul { display: none !important; }
+  .page, .post, .prose { max-width: none; margin: 0; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  pre { white-space: pre-wrap; break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  li { break-inside: avoid; }
+}

@@ -60,5 +60,6 @@
   (resources.Get "css/share.css")
   (resources.Get "css/pages.css")
   (resources.Get "css/chroma.css")
+  (resources.Get "css/print.css")
   | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
