@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="t d">
+  <title id="t">Path of a web request</title>
+  <desc id="d">The browser reaches Nginx through the firewall, Nginx hands PHP requests to the site's PHP-FPM pool over a Unix socket, and PHP queries MariaDB. Certbot renews the Nginx certificates.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#E5322D"/>
+    </marker>
+  </defs>
+  <rect width="900" height="340" fill="#FFFFFF"/>
+  <g font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <!-- firewall band -->
+    <rect x="150" y="44" width="150" height="206" rx="10" fill="none" stroke="#E5322D" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="225" y="34" font-size="14" font-weight="700" fill="#E5322D">ufw firewall</text>
+    <text x="225" y="236" font-size="13" fill="#E5322D">only 22, 80, 443</text>
+
+    <!-- boxes -->
+    <rect x="20" y="100" width="130" height="90" rx="8" fill="#FFFFFF" stroke="#033649" stroke-width="2.5"/>
+    <text x="85" y="140" font-size="18" font-weight="700" fill="#14232B">Browser</text>
+    <text x="85" y="164" font-size="13" fill="#14232B">example.com</text>
+
+    <rect x="320" y="100" width="150" height="90" rx="8" fill="#033649"/>
+    <text x="395" y="138" font-size="18" font-weight="700" fill="#FFFFFF">Nginx</text>
+    <text x="395" y="160" font-size="13" fill="#FFFFFF">TLS, static files</text>
+    <text x="395" y="178" font-size="13" fill="#FFFFFF">server block</text>
+
+    <rect x="510" y="100" width="170" height="90" rx="8" fill="#033649"/>
+    <text x="595" y="138" font-size="18" font-weight="700" fill="#FFFFFF">PHP-FPM 8.4</text>
+    <text x="595" y="160" font-size="13" fill="#FFFFFF">one pool per site</text>
+    <text x="595" y="178" font-size="13" fill="#FFFFFF">dedicated user</text>
+
+    <rect x="720" y="100" width="160" height="90" rx="8" fill="#033649"/>
+    <text x="800" y="138" font-size="18" font-weight="700" fill="#FFFFFF">MariaDB 11.8</text>
+    <text x="800" y="160" font-size="13" fill="#FFFFFF">one database and</text>
+    <text x="800" y="178" font-size="13" fill="#FFFFFF">user per site</text>
+
+    <!-- arrows -->
+    <line x1="152" y1="145" x2="318" y2="145" stroke="#E5322D" stroke-width="2.5" marker-end="url(#a)"/>
+    <line x1="472" y1="145" x2="508" y2="145" stroke="#E5322D" stroke-width="2.5" marker-end="url(#a)"/>
+    <line x1="682" y1="145" x2="718" y2="145" stroke="#E5322D" stroke-width="2.5" marker-end="url(#a)"/>
+
+    <text x="85" y="216" font-size="13" fill="#14232B">HTTPS</text>
+    <text x="490" y="218" font-size="12" fill="#14232B">Unix</text>
+    <text x="490" y="233" font-size="12" fill="#14232B">socket</text>
+    <text x="700" y="218" font-size="12" fill="#14232B">Unix</text>
+    <text x="700" y="233" font-size="12" fill="#14232B">socket</text>
+
+    <!-- certbot -->
+    <rect x="320" y="274" width="150" height="46" rx="8" fill="#FFFFFF" stroke="#033649" stroke-width="2.5"/>
+    <text x="395" y="302" font-size="16" font-weight="700" fill="#14232B">Certbot</text>
+    <line x1="395" y1="272" x2="395" y2="194" stroke="#033649" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a)"/>
+    <text x="500" y="302" font-size="13" fill="#14232B" text-anchor="start">issues and renews certificates</text>
+  </g>
+</svg>
