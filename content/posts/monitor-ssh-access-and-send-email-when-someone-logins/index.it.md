@@ -14,6 +14,7 @@ tags:
 - ssh
 - rsyslog
 - python
+lastmod: 2026-12-21
 ---
 
 Per monitorare gli accessi SSH possiamo affidarci a **rsyslog**, dato che tutti gli accessi SSH vengono registrati in /var/log/auth.log.
@@ -81,3 +82,5 @@ Ora riavvia rsyslog e verifica che tutto funzioni come previsto.
 ```
 
 Fammi sapere i tuoi casi d'uso e se questo articolo ti è stato utile!
+
+Se stai configurando un server da zero, trovi tutti i passi nella guida [Setup completo di un web server con Debian 13 (Trixie)](/it/full-web-server-setup-with-debian-13-trixie/).

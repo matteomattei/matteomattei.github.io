@@ -20,7 +20,10 @@ tags:
 - ssl
 - letsencrypt
 - sftp
+lastmod: 2026-12-21
 ---
+
+> **Note:** an updated version of this guide for [Debian 13 (Trixie)](/full-web-server-setup-with-debian-13-trixie/) is available.
 
 ## Setup bash and update the system
 
