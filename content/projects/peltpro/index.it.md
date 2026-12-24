@@ -1,7 +1,7 @@
 ---
 title: "Peltpro"
 description: "Peltpro è una web application sviluppata per misurare e controllare le pelli. Si può usare per gestire consegne e fatture e per calcolare i difetti delle pelli."
-image_url: "https://c7.staticflickr.com/8/7429/27166329302_ea92eb218d.jpg"
+image_url: "/public/site_images/projects/peltpro.jpg"
 album: "72157668128956900"
 url: /it/projects/peltpro/
 ---

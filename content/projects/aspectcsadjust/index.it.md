@@ -1,7 +1,7 @@
 ---
 title: "AspectCSAdjust"
 description: "Un tool desktop per fare il parsing e manipolare l'output del software chimico ASpectCS."
-image_url: "https://farm6.staticflickr.com/5587/14795342345_ee7ec1d963_o.png"
+image_url: "/public/site_images/projects/aspectcsadjust.png"
 url: /it/projects/aspectcsadjust/
 ---
 

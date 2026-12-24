@@ -1,7 +1,7 @@
 ---
 title: "Archimede Chemical Software"
 description: "Archimede Chemical Software è una web application sviluppata per i laboratori chimici. Si può usare per la gestione delle analisi, il controllo qualità, i sigilli, le specifiche tecniche, i certificati di analisi e molto altro."
-image_url: "https://c1.staticflickr.com/9/8852/28108282660_462c11d23f_o.png"
+image_url: "/public/site_images/projects/archimede.png"
 album: "72157645556920630"
 url: /it/projects/archimede/
 ---

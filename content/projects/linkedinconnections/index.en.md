@@ -1,7 +1,7 @@
 ---
 title: "LinkedInConnections"
 description: "LinkedInConnections is a simple web application for managing, highlighting and listing your LinkedIn contacts."
-image_url: "https://c1.staticflickr.com/9/8877/27646189283_bfe9255441_o.png"
+image_url: "/public/site_images/projects/linkedinconnections.png"
 album: "72157670291864541"
 url: /projects/linkedinconnections/
 ---

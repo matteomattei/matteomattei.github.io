@@ -1,7 +1,7 @@
 ---
 title: "Peltpro"
 description: "Peltpro is a web application developed for measuring and controlling leathers. It can be used for deliveries and invoices management, and for calculating defects on leathers."
-image_url: "https://c7.staticflickr.com/8/7429/27166329302_ea92eb218d.jpg"
+image_url: "/public/site_images/projects/peltpro.jpg"
 album: "72157668128956900"
 url: /projects/peltpro/
 ---

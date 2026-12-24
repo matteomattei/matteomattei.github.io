@@ -1,7 +1,7 @@
 ---
 title: "Colposcopia Emilia Romagna"
 description: "A medical web application and portal for doctors of Regione Emilia Romagna."
-image_url: "https://farm3.staticflickr.com/2934/14793212924_596a589007_o.png"
+image_url: "/public/site_images/projects/colposcopia-emilia-romagna.png"
 album: "72157646073390604"
 url: /projects/colposcopia-emilia-romagna/
 ---
