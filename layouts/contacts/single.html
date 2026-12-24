@@ -1,4 +1,5 @@
-{{- /* Contact page: FormSubmit form plus the details from the content file.
+{{- /* Contact page: the form posts to /api/contact (the web server mails it to
+       info@matteomattei.com) plus the details from the content file.
        The post title arrives as ?from= (see partials/help-box.html); the inline
        script only ever writes it with textContent and .value, never as HTML. */ -}}
 {{ define "main" }}
@@ -17,10 +18,8 @@
         <span class="contact__about-label">{{ i18n "contact_about" }}</span>
         <span id="contact-about-text"></span>
       </p>
-      <form id="contact-form" class="form" action="https://formsubmit.co/40450b1b213f34597a48243a1d3ed33f" method="POST">
+      <form id="contact-form" class="form" action="/api/contact" method="POST">
         <input type="hidden" name="_subject" value="matteomattei.com: contact">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="{{ $next }}">
         <input type="hidden" name="from" value="">
         <div class="form__honey" aria-hidden="true">
